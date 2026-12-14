@@ -2,12 +2,18 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
-from dataclasses import dataclass
+import platform
+import subprocess
+import sys
+from dataclasses import asdict, dataclass
+from datetime import UTC, datetime
 from pathlib import Path
 
 import numpy as np
 
+from tr_callqa import __version__
 from tr_callqa.audio.channel import simulate_telephone_channel
 from tr_callqa.audio.tts import ToneTTS, TTSBackend
 from tr_callqa.audio.wav import write_pcm16
@@ -21,12 +27,61 @@ AUDIO_MODES = ("tone", "none", "clips")
 class GenerateConfig:
     n_calls: int = 10
     seed: int = 7
-    audio_mode: str = "tone"
+    audio_mode: str = "none"
     sample_rate: int = 16_000
     gap_s: float = 0.35
     snr_db: float = 20.0
     packet_loss_rate: float = 0.01
     clean_probability: float = 0.55
+
+
+def _git_commit() -> str | None:
+    try:
+        result = subprocess.run(
+            ["git", "rev-parse", "HEAD"],
+            capture_output=True,
+            text=True,
+            timeout=5,
+            check=False,
+        )
+    except (FileNotFoundError, subprocess.TimeoutExpired):
+        return None
+    return result.stdout.strip() or None
+
+
+def _manifest_hash() -> str | None:
+    manifest = Path(__file__).resolve().parents[3] / "data" / "manifests" / "sources.yaml"
+    if not manifest.exists():
+        return None
+    return hashlib.sha256(manifest.read_bytes()).hexdigest()
+
+
+def _run_metadata(config: GenerateConfig) -> dict:
+    return {
+        "created_at": datetime.now(UTC).isoformat(),
+        "config": asdict(config),
+        "package_version": __version__,
+        "python": sys.version,
+        "platform": platform.platform(),
+        "numpy": np.__version__,
+        "git_commit": _git_commit(),
+        "manifest_sha256": _manifest_hash(),
+    }
+
+
+def _validate_config(config: GenerateConfig) -> None:
+    if config.n_calls < 0:
+        raise ValueError("n_calls must be >= 0")
+    if config.seed < 0:
+        raise ValueError("seed must be >= 0")
+    if not 0.0 <= config.packet_loss_rate <= 1.0:
+        raise ValueError("packet_loss_rate must be in [0, 1]")
+    if not 0.0 <= config.clean_probability <= 1.0:
+        raise ValueError("clean_probability must be in [0, 1]")
+    if config.sample_rate <= 0:
+        raise ValueError("sample_rate must be positive")
+    if config.gap_s < 0.0:
+        raise ValueError("gap_s must be >= 0")
 
 
 def _render_turns(
@@ -59,6 +114,7 @@ def generate_calls(
     out_dir: str | Path,
     tts_backend: TTSBackend | None = None,
 ) -> list[Call]:
+    _validate_config(config)
     if config.audio_mode not in AUDIO_MODES:
         raise ValueError(f"audio_mode must be one of {AUDIO_MODES}")
     if config.audio_mode == "clips" and tts_backend is None:
@@ -114,6 +170,10 @@ def generate_calls(
         )
 
     write_calls_jsonl(calls, out / "calls.jsonl")
+    (out / "run.json").write_text(
+        json.dumps(_run_metadata(config), ensure_ascii=False, indent=2),
+        encoding="utf-8",
+    )
     return calls
 
 

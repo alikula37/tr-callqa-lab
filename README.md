@@ -105,4 +105,4 @@ See [`ETHICS.md`](ETHICS.md). The system is designed for **human-in-the-loop coa
 
 ## License
 
-Code: Apache-2.0. Original rubrics and synthetic artifacts: CC BY 4.0 unless stated otherwise. Third-party datasets keep their own licenses.
+Code: Apache-2.0. Original rubrics and synthetic artifacts: CC BY 4.0 unless stated otherwise; see [`NOTICE`](NOTICE). Third-party datasets keep their own licenses.

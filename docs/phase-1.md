@@ -18,7 +18,7 @@ The lab needs a controlled cold start without real customer data. Synthetic call
 - Default audio is a deterministic tone, not a speech model. It exercises the pipeline without pretending to be a benchmark.
 - Real speech can be plugged in through `WavClipTTS` or a future TTS adapter with a clear license.
 - Three sources are excluded: `issai/Turkish_Speech_Corpus` (YouTube-sourced), `veripazari/tr-full-dataset` (88-source re-license), and `Anilosan15/Synthetic_Turkish_TTS_Data` (TTS service terms/non-commercial ambiguity).
-- Defect injection is heuristic and labeled in the manifest. It is not a substitute for human labels.
+- Defect injection is heuristic and labeled in `calls.jsonl`. It is not a substitute for human labels.
 
 ## Verification
 
@@ -29,7 +29,7 @@ python -m pytest -q
 python -m ruff check .
 ```
 
-Expected: three downloadable sources, excluded sources refused, 12 calls generated, 45+ tests pass.
+Expected: three downloadable sources, excluded sources refused, 12 calls generated, and all tests pass.
 
 ## Known limits
 

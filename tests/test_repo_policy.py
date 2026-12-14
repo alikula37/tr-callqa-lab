@@ -34,6 +34,7 @@ MEDIA_SUFFIXES = {
 }
 
 PHONE_RE = re.compile(r"\+90\s?\d{3}\s?\d{3}\s?\d{2}\s?\d{2}")
+LOCAL_PHONE_RE = re.compile(r"\b0\s?5\d{2}\s?\d{3}\s?\d{2}\s?\d{2}\b")
 TCKN_RE = re.compile(r"\b[1-9]\d{10}\b")
 EMAIL_RE = re.compile(r"\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b")
 
@@ -85,6 +86,7 @@ def test_no_obvious_pii_patterns() -> None:
             continue
         for pattern, label in (
             (PHONE_RE, "phone"),
+            (LOCAL_PHONE_RE, "local_phone"),
             (TCKN_RE, "tckn"),
             (EMAIL_RE, "email"),
         ):

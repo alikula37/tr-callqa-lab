@@ -27,6 +27,22 @@ def resample_linear(x: np.ndarray, src_sr: int, dst_sr: int) -> np.ndarray:
     return np.interp(t_dst, t_src, signal).astype(np.float32)
 
 
+def lowpass_fft(x: np.ndarray, sample_rate: int, cutoff_hz: float) -> np.ndarray:
+    """Low-pass with an FFT mask, used before decimation to avoid aliasing."""
+    signal = np.asarray(x, dtype=np.float32)
+    if signal.size == 0:
+        return signal.copy()
+
+    cutoff_hz = min(cutoff_hz, sample_rate / 2.0 - 1.0)
+    if cutoff_hz <= 0.0:
+        return np.zeros_like(signal)
+
+    spectrum = np.fft.rfft(signal)
+    freqs = np.fft.rfftfreq(signal.size, d=1.0 / sample_rate)
+    spectrum[freqs > cutoff_hz] = 0.0
+    return np.fft.irfft(spectrum, n=signal.size).astype(np.float32)
+
+
 def bandpass_fft(
     x: np.ndarray,
     sample_rate: int,
@@ -84,11 +100,18 @@ def packet_loss(
 
 
 def mu_law_quantize(x: np.ndarray, mu: float = 255.0) -> np.ndarray:
-    """Apply mu-law companding and 8-bit quantization."""
+    """Apply mu-law companding and 8-bit quantization.
+
+    Digital silence must stay silent. A naive implementation rounds 0 to the
+    positive midpoint, which becomes a full-scale DC signal after peak
+    normalization.
+    """
     signal = np.clip(np.asarray(x, dtype=np.float32), -1.0, 1.0)
+    silence = np.abs(signal) < 1e-12
     compressed = np.sign(signal) * np.log1p(mu * np.abs(signal)) / np.log1p(mu)
     quantized = np.round((compressed + 1.0) * 127.5) / 127.5 - 1.0
     expanded = np.sign(quantized) * ((1.0 + mu) ** np.abs(quantized) - 1.0) / mu
+    expanded[silence] = 0.0
     return expanded.astype(np.float32)
 
 
@@ -100,14 +123,21 @@ def simulate_telephone_channel(
     loss_rate: float = 0.01,
 ) -> tuple[np.ndarray, int]:
     """Return narrowband audio and its sample rate."""
+    signal = np.asarray(x, dtype=np.float32)
+    if signal.size == 0:
+        return signal.copy(), TARGET_SAMPLE_RATE
+    if not np.isfinite(signal).all():
+        raise ValueError("input audio contains non-finite samples")
+
     rng = np.random.default_rng(seed)
-    signal = resample_linear(x, sample_rate, TARGET_SAMPLE_RATE)
+    # Anti-alias before 16 kHz -> 8 kHz decimation.
+    signal = lowpass_fft(signal, sample_rate, cutoff_hz=3400.0)
+    signal = resample_linear(signal, sample_rate, TARGET_SAMPLE_RATE)
     signal = bandpass_fft(signal, TARGET_SAMPLE_RATE)
     signal = add_noise(signal, snr_db=snr_db, rng=rng)
     signal = packet_loss(signal, TARGET_SAMPLE_RATE, loss_rate=loss_rate, rng=rng)
     signal = mu_law_quantize(signal)
 
     peak = float(np.max(np.abs(signal))) if signal.size else 0.0
-    if peak > 0.0:
-        signal = 0.9 * signal / peak
+    signal = 0.9 * signal / peak if peak > 1e-6 else np.zeros_like(signal)
     return signal.astype(np.float32), TARGET_SAMPLE_RATE

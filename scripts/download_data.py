@@ -42,13 +42,24 @@ def select_sources(sources: list[dict], source_id: str, include_excluded: bool) 
     return selected
 
 
-def download_one(source: dict, out_root: Path, dry_run: bool) -> dict:
+def download_one(
+    source: dict,
+    out_root: Path,
+    dry_run: bool,
+    revision_override: str | None = None,
+    downloader=None,
+) -> dict:
     access = source["access"]
     if access.get("method") != "hf_hub":
         return {"id": source["id"], "status": "skipped", "reason": "not an hf_hub source"}
 
     identifier = access["identifier"]
-    revision = access.get("revision") or "main"
+    revision = revision_override or access.get("revision")
+    if not revision:
+        raise SystemExit(
+            f"{source['id']} has no pinned revision. "
+            "Pass --revision <commit-sha> only after clearing the rights."
+        )
     patterns = source.get("download", {}).get("allow_patterns")
     target = out_root / source["id"]
 
@@ -62,12 +73,14 @@ def download_one(source: dict, out_root: Path, dry_run: bool) -> dict:
             "target": str(target),
         }
 
-    try:
-        from huggingface_hub import snapshot_download
-    except ImportError as exc:
-        raise SystemExit("huggingface-hub is required: uv sync --extra data") from exc
+    if downloader is None:
+        try:
+            from huggingface_hub import snapshot_download
+        except ImportError as exc:
+            raise SystemExit("huggingface-hub is required: uv sync --extra data") from exc
+        downloader = snapshot_download
 
-    snapshot_download(
+    downloader(
         repo_id=identifier,
         repo_type="dataset",
         revision=revision,
@@ -91,16 +104,36 @@ def main() -> int:
     parser.add_argument("--manifest", type=Path, default=DEFAULT_MANIFEST)
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--include-excluded", action="store_true")
+    parser.add_argument("--revision", default=None, help="override revision for every source")
     args = parser.parse_args()
 
     sources = load_sources(args.manifest)
     selected = select_sources(sources, args.source, args.include_excluded)
     args.out.mkdir(parents=True, exist_ok=True)
 
-    results = [download_one(source, args.out, args.dry_run) for source in selected]
+    results = [
+        download_one(
+            source,
+            args.out,
+            args.dry_run,
+            revision_override=args.revision,
+        )
+        for source in selected
+    ]
     record = args.out / "download_manifest.json"
+    history = []
+    if record.exists():
+        try:
+            history = json.loads(record.read_text(encoding="utf-8")).get("sources", [])
+        except json.JSONDecodeError:
+            history = []
+    history.extend(results)
     record.write_text(
-        json.dumps({"sources": results}, ensure_ascii=False, indent=2),
+        json.dumps(
+            {"run_at": datetime.now(UTC).isoformat(), "sources": history},
+            ensure_ascii=False,
+            indent=2,
+        ),
         encoding="utf-8",
     )
     print(f"wrote {record}")

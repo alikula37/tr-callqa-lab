@@ -34,7 +34,7 @@ If you use or publish results from these datasets, cite the sources above and th
 
 ## Operational rules
 
-1. `data/manifests/sources.yaml` must record `license.status` (`verified`, `declared_only`, `mixed`, `excluded`).
+1. `data/manifests/sources.yaml` must record `license.status` (`verified`, `declared_only`, `mixed`, `conflicting`, `invalid`). Excluded sources use `conflicting` or `invalid`.
 2. Pin a dataset revision/commit hash. Licenses and file contents change.
 3. CI must reject commits containing `*.wav`, `*.flac`, `*.parquet`, or dataset JSON files.
 4. Never put real customer calls or PII in this repository.

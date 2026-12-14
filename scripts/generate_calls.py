@@ -1,8 +1,8 @@
 """Generate synthetic Turkish call-center calls.
 
 Examples:
+    python scripts/generate_calls.py --n 50
     python scripts/generate_calls.py --n 12 --audio-mode tone
-    python scripts/generate_calls.py --n 50 --audio-mode none
 """
 
 from __future__ import annotations
@@ -30,7 +30,7 @@ def main() -> int:
     parser.add_argument("--out", type=Path, default=ROOT / "data" / "processed" / "synthetic_calls")
     parser.add_argument("--n", type=int, default=12)
     parser.add_argument("--seed", type=int, default=7)
-    parser.add_argument("--audio-mode", choices=["tone", "none", "clips"], default="tone")
+    parser.add_argument("--audio-mode", choices=["tone", "none", "clips"], default="none")
     parser.add_argument("--snr-db", type=float, default=20.0)
     parser.add_argument("--packet-loss", type=float, default=0.01)
     parser.add_argument("--clean-probability", type=float, default=0.55)
@@ -38,14 +38,22 @@ def main() -> int:
     parser.add_argument("--customer-clips", type=Path, default=None)
     args = parser.parse_args()
 
+    if args.n < 0:
+        parser.error("--n must be >= 0")
+    if args.seed < 0:
+        parser.error("--seed must be >= 0")
+    if not 0.0 <= args.packet_loss <= 1.0:
+        parser.error("--packet-loss must be in [0, 1]")
+    if not 0.0 <= args.clean_probability <= 1.0:
+        parser.error("--clean-probability must be in [0, 1]")
+
     backend = None
     if args.audio_mode == "clips":
-        backend = WavClipTTS(
-            clips={
-                "agent": _clips(args.agent_clips),
-                "customer": _clips(args.customer_clips),
-            }
-        )
+        agent_clips = _clips(args.agent_clips)
+        customer_clips = _clips(args.customer_clips)
+        if not agent_clips or not customer_clips:
+            parser.error("--audio-mode clips requires non-empty --agent-clips and --customer-clips")
+        backend = WavClipTTS(clips={"agent": agent_clips, "customer": customer_clips})
 
     config = GenerateConfig(
         n_calls=args.n,

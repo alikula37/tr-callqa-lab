@@ -119,7 +119,7 @@ SCENARIOS: dict[str, Scenario] = {
             ),
             (
                 "agent",
-                "Merhaba, size uygun seçenekleri birlikte inceleyelim. Önce kimliğinizi doğrulamak için hattın sahibinin adını ve son dört hanesini paylaşabilir misiniz?",
+                "Merhaba, bütçenizin sizin için önemli olduğunu anlıyorum; size uygun seçenekleri birlikte inceleyelim. Önce kimliğinizi doğrulamak için hattın sahibinin adını ve son dört hanesini paylaşabilir misiniz?",
             ),
             ("customer", "Adım Ayşe, son dört hane 1188."),
             (
@@ -149,7 +149,7 @@ SCENARIOS: dict[str, Scenario] = {
             ),
             (
                 "agent",
-                "Merhaba, ödeme konusunu hemen kontrol edelim. Güvenlik için hattın sahibinin doğum tarihini ve son dört hanesini paylaşabilir misiniz?",
+                "Merhaba, bu tür bir çift çekim endişe verici; sizi anlıyorum. Ödeme konusunu hemen kontrol edelim. Güvenlik için hattın sahibinin doğum tarihini ve son dört hanesini paylaşabilir misiniz?",
             ),
             ("customer", "Doğum tarihim 12 Mart 1990, son dört hane 6502."),
             (
@@ -208,7 +208,7 @@ SCENARIOS: dict[str, Scenario] = {
             ),
             (
                 "agent",
-                "Merhaba, taşıma sürecini adım adım anlatabilirim. Önce kimliğinizi doğrulamak için hattın sahibinin adını ve son dört hanesini alabilir miyim?",
+                "Merhaba, geçiş süreci kafa karıştırıcı olabilir; sizi anlıyorum. Taşıma sürecini adım adım anlatabilirim. Önce kimliğinizi doğrulamak için hattın sahibinin adını ve son dört hanesini alabilir miyim?",
             ),
             ("customer", "Adım Mehmet, son dört hane 2244."),
             (
@@ -268,40 +268,53 @@ def apply_defects(
     defects: list[str],
     seed: int = 0,
 ) -> list[Turn]:
-    """Apply deterministic quality defects to an agent's turns."""
+    """Apply deterministic quality defects to an agent's turns.
+
+    `premature_close` truncates the dialogue, so it is applied last; otherwise
+    later defects can index past the truncated list.
+    """
     rng = random.Random(seed)
     result = list(turns)
-    agent_indices = [i for i, turn in enumerate(result) if turn.role == "agent"]
-    if not agent_indices:
-        return result
+    ordered = [defect for defect in defects if defect != "premature_close"]
+    if "premature_close" in defects:
+        ordered.append("premature_close")
 
-    for defect in defects:
+    for defect in ordered:
+        agent_indices = [index for index, turn in enumerate(result) if turn.role == "agent"]
+        if not agent_indices:
+            break
+
         if defect == "missing_verification":
-            for i in agent_indices:
-                result[i] = Turn(
-                    role=result[i].role,
-                    text=_remove_verification(result[i].text),
+            for index in agent_indices:
+                result[index] = Turn(
+                    role=result[index].role,
+                    text=_remove_verification(result[index].text),
                 )
         elif defect == "missing_empathy":
-            for i in agent_indices:
-                result[i] = Turn(
-                    role=result[i].role,
-                    text=_remove_empathy(result[i].text),
+            for index in agent_indices:
+                result[index] = Turn(
+                    role=result[index].role,
+                    text=_remove_empathy(result[index].text),
                 )
         elif defect == "wrong_policy":
-            i = rng.choice(agent_indices)
-            result[i] = Turn(role=result[i].role, text=_wrong_policy(result[i].text))
+            index = rng.choice(agent_indices)
+            result[index] = Turn(
+                role=result[index].role,
+                text=_wrong_policy(result[index].text),
+            )
         elif defect == "premature_close":
-            last_agent = agent_indices[0]
-            result = result[: last_agent + 2]
-            if result and result[-1].role == "agent":
-                result[-1] = Turn(
-                    role="agent",
-                    text=result[-1].text + " Başka bir şey var mı?",
-                )
+            first_agent = agent_indices[0]
+            result = result[: first_agent + 1]
+            result[-1] = Turn(
+                role="agent",
+                text=result[-1].text + " Başka bir şey var mı? İyi günler.",
+            )
         elif defect == "overtalk":
-            i = rng.choice(agent_indices)
-            result[i] = Turn(role=result[i].role, text=_overtalk(result[i].text))
+            index = rng.choice(agent_indices)
+            result[index] = Turn(
+                role=result[index].role,
+                text=_overtalk(result[index].text),
+            )
 
     return result
 

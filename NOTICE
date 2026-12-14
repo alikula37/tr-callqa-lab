@@ -1,0 +1,12 @@
+tr-callqa-lab
+Copyright 2026 alikula37
+
+Code is licensed under the Apache License, Version 2.0.
+
+Original rubrics, synthetic scenarios, and synthetic artifacts created in this
+repository are licensed under Creative Commons Attribution 4.0 International
+(CC BY 4.0) unless a file says otherwise:
+https://creativecommons.org/licenses/by/4.0/
+
+Third-party datasets are not redistributed. They keep their own licenses; see
+DATA_LICENSES.md and data/manifests/sources.yaml.

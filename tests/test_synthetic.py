@@ -1,6 +1,7 @@
 import json
 
 import numpy as np
+import pytest
 
 from tr_callqa.audio.wav import read_pcm16
 from tr_callqa.data.synthetic import (
@@ -70,3 +71,26 @@ def test_invalid_audio_mode(tmp_path) -> None:
         assert "audio_mode" in str(exc)
     else:
         raise AssertionError("expected ValueError")
+
+
+def test_run_metadata_is_written(tmp_path) -> None:
+    generate_calls(GenerateConfig(n_calls=1, seed=1, audio_mode="none"), tmp_path)
+    metadata = json.loads((tmp_path / "run.json").read_text(encoding="utf-8"))
+    assert metadata["config"]["n_calls"] == 1
+    assert metadata["package_version"] == "0.1.0"
+    assert len(metadata["manifest_sha256"]) == 64
+
+
+def test_default_audio_mode_is_safe() -> None:
+    assert GenerateConfig().audio_mode == "none"
+
+
+def test_invalid_config_is_rejected(tmp_path) -> None:
+    with pytest.raises(ValueError, match="n_calls"):
+        generate_calls(GenerateConfig(n_calls=-1), tmp_path)
+    with pytest.raises(ValueError, match="seed"):
+        generate_calls(GenerateConfig(seed=-1), tmp_path)
+    with pytest.raises(ValueError, match="packet_loss_rate"):
+        generate_calls(GenerateConfig(packet_loss_rate=1.5), tmp_path)
+    with pytest.raises(ValueError, match="clean_probability"):
+        generate_calls(GenerateConfig(clean_probability=-0.1), tmp_path)
