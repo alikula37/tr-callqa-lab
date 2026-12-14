@@ -706,5 +706,6 @@
       }
     }
   ],
-  "caveat": "Synthetic injected-defect labels and model-to-model only. Full-dialogue transcripts; not human validation and not real-world performance."
+  "caveat": "Synthetic injected-defect labels and model-to-model only. Full-dialogue transcripts; not human validation and not real-world performance.",
+  "valid_for_inference": false
 }

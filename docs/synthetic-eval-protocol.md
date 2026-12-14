@@ -24,7 +24,7 @@ This project is evaluated without human labels in v0.1.x. That changes what can 
 - That a high score means a good agent.
 - That a low score is safe for an employment decision.
 
-These require human labels, real calls, and a bias audit.
+These require human labels, real calls, and a bias audit. Every synthetic artifact is marked `valid_for_inference: false`.
 
 ## Self-consistency
 

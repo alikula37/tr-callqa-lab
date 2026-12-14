@@ -115,6 +115,7 @@ def main() -> int:
         "label": "clean/defect pair judge comparison on full-call transcripts",
         "generated_at": "2026-12-14",
         "status": "synthetic_only_not_human_validation",
+        "valid_for_inference": False,
         "source_rows": [str(path) for path in args.rows],
         "n_rows": len(rows),
         "n_pairs": len(meta),

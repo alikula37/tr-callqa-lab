@@ -58,5 +58,6 @@
       ]
     }
   },
-  "caveat": "Repeat consistency is not semantic stability; prompt paraphrases and temperature variation are separate tests."
+  "caveat": "Repeat consistency is not semantic stability; prompt paraphrases and temperature variation are separate tests.",
+  "valid_for_inference": false
 }

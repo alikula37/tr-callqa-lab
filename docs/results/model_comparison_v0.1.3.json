@@ -1,4 +1,4 @@
-﻿{
+{
   "label": "local vs OpenCode decision judges, synthetic clean/defect pairs",
   "generated_at": "2026-12-14",
   "status": "synthetic_only_not_human_validation",
@@ -66,5 +66,6 @@
     "mean_abs_difference": 0.433,
     "max_abs_difference": 0.718
   },
-  "caveat": "Synthetic clean/defect labels only. Not human validation and not real-world performance."
+  "caveat": "Synthetic clean/defect labels only. Not human validation and not real-world performance.",
+  "valid_for_inference": false
 }

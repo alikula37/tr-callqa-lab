@@ -108,5 +108,6 @@
       "qwk": null
     }
   ],
-  "caveat": "Perfect repeat consistency on a deterministic endpoint is not semantic stability. Add prompt paraphrases and temperature variation separately."
+  "caveat": "Perfect repeat consistency on a deterministic endpoint is not semantic stability. Add prompt paraphrases and temperature variation separately.",
+  "valid_for_inference": false
 }
