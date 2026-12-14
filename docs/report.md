@@ -93,13 +93,16 @@ These are **synthetic baseline** results, not real-world performance.
 | Clean-call false positives | **0/38** call level; **0/152** task level |
 | Injected `missing_verification` recall | **5/6** calls |
 | Injected `wrong_policy` recall | **3/3** calls |
-| E1 judge validation | harness only; mock status `plumbing`, `valid_for_inference=false` |
+| E1 judge validation | harness only for human comparison; mock status `plumbing` |
+| Decision-model sanity check (4 tasks) | Gemini Decision 1 vs Jev 1.14: mean abs difference **0.105**, max **0.279**, identical clean/defect ranking; **model-to-model, not human** |
 | E2/E3 prompt/RAG | harness only; mock status `plumbing` |
 | Real ASR WER | not yet run |
-| Human empathy labels | not yet collected |
+| Human empathy labels | batch created: 40 calls → 157 tasks, 10 shared calibration tasks; labels pending |
 | DPO/LoRA/activation steering | math/scaffold only; no model training |
 
 The compliance numbers come from the repository's own **injected defects**. They show that the baseline can recover the injector's signal; they are not evidence of performance on real calls.
+
+A first real OpenCode Go decision-model run is recorded in [`docs/results/e1_model_agreement_v0.1.1.json`](results/e1_model_agreement_v0.1.1.json): two decision models scored four synthetic tasks, with mean absolute overall difference 0.105 and identical clean-vs-defect ranking. This is **model-to-model agreement**, not human validation; four tasks are far too few for an E1 claim.
 
 ### Reproduce the compliance numbers
 
@@ -133,7 +136,7 @@ The same summary is tracked in [`docs/results/compliance_v0.1.0.json`](results/c
 
 ## 9. Roadmap
 
-1. Native Turkish review of both rubrics; 100–150 human labels; ICC/QWK gate.
+1. Native Turkish review of both rubrics; label the 157-task batch; ICC/QWK gate.
 2. Real ASR baseline on licensed Turkish speech; entity WER.
 3. Real E1 with local and OpenCode judges; calibration and bias audit.
 4. Gold query→policy set; retrieval recall@k; claim-level LLM compliance judge.

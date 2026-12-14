@@ -27,6 +27,16 @@
 
 Empathy is the construct the project wants to measure and steer. Without a rubric, "empathy" collapses into politeness, verbosity, or sycophancy. The rubric forces evidence, separates dimensions, and makes disagreement measurable.
 
+## Labeling batch
+
+`scripts/create_labeling_batch.py` creates a rater-facing batch with hidden defects:
+
+```bash
+python scripts/create_labeling_batch.py --n-calls 40 --seed 14 --shared 10
+```
+
+v1 batch: 40 calls, 157 response tasks, 10 shared calibration tasks, 73/74 unique tasks per rater. See `docs/labeling-runbook.md`. Labels are pending; the E1 runner stays `valid_for_inference=false` until two raters and a reliability gate exist.
+
 ## Verification
 
 ```bash

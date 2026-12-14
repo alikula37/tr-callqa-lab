@@ -83,6 +83,9 @@ python scripts/generate_calls.py --n 4 --out /tmp/calls
 python scripts/export_annotation_tasks.py --calls /tmp/calls/calls.jsonl --out /tmp/tasks.jsonl
 python scripts/run_e2_prompt_steering.py --tasks /tmp/tasks.jsonl --judge mock --generator mock --limit 6
 python scripts/run_e3_rag_steering.py --tasks /tmp/tasks.jsonl --judge mock --generator mock --limit 6
+
+# Human labeling batch (40 calls, 157 response tasks, 10 shared calibration tasks)
+python scripts/create_labeling_batch.py --n-calls 40 --seed 14 --shared 10
 ```
 
 ## Results so far
@@ -92,10 +95,11 @@ These are **synthetic baseline** numbers, not real-world performance:
 | Check | Result |
 |---|---|
 | Tests | 160+ passing; CI green |
+| Human labeling batch | 40 calls → 157 tasks; 10 shared calibration tasks; labels pending |
 | Clean-call false positives | **0/38** call level; **0/152** task level |
 | Injected `missing_verification` recall | **5/6** calls |
 | Injected `wrong_policy` recall | **3/3** calls |
-| E1/E2/E3 | harness only; mock runs are marked `plumbing` and `valid_for_inference=false` |
+| E1/E2/E3 | harness only; mock runs are marked `plumbing`. A 4-task **model-to-model** sanity check is in `docs/results/e1_model_agreement_v0.1.1.json` (not human validation). |
 
 The compliance numbers come from injected defects; they show the baseline recovers the injector's signal, not that it works on real calls. See [`docs/report.md`](docs/report.md) for limitations.
 
