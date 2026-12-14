@@ -1,0 +1,432 @@
+{
+  "label": "hybrid judge ensembles on 40 synthetic clean/defect pairs",
+  "generated_at": "2026-12-14",
+  "status": "synthetic_only_not_human_validation",
+  "valid_for_inference": false,
+  "n_pairs": 40,
+  "single_models": {
+    "local": {
+      "n_pairs": 40,
+      "detected": 30,
+      "detection_rate": 0.75,
+      "mean_clean": 2.6162,
+      "mean_defect": 2.185,
+      "mean_delta": 0.4313,
+      "dev_detected": 15,
+      "test_detected": 15,
+      "missed_pairs": [
+        "pair_0000",
+        "pair_0002",
+        "pair_0017",
+        "pair_0018",
+        "pair_0019",
+        "pair_0022",
+        "pair_0027",
+        "pair_0029",
+        "pair_0032",
+        "pair_0039"
+      ]
+    },
+    "gemini": {
+      "n_pairs": 40,
+      "detected": 39,
+      "detection_rate": 0.975,
+      "mean_clean": 2.8433,
+      "mean_defect": 2.44,
+      "mean_delta": 0.4033,
+      "dev_detected": 19,
+      "test_detected": 20,
+      "missed_pairs": [
+        "pair_0000"
+      ]
+    },
+    "jev": {
+      "n_pairs": 40,
+      "detected": 37,
+      "detection_rate": 0.925,
+      "mean_clean": 3.0252,
+      "mean_defect": 2.5552,
+      "mean_delta": 0.47,
+      "dev_detected": 20,
+      "test_detected": 17,
+      "missed_pairs": [
+        "pair_0027",
+        "pair_0032",
+        "pair_0037"
+      ]
+    }
+  },
+  "hybrids": {
+    "mean_all": {
+      "n_pairs": 40,
+      "detected": 39,
+      "detection_rate": 0.975,
+      "mean_clean": 2.8283,
+      "mean_defect": 2.3934,
+      "mean_delta": 0.4348,
+      "dev_detected": 19,
+      "test_detected": 20,
+      "missed_pairs": [
+        "pair_0000"
+      ]
+    },
+    "median_all": {
+      "n_pairs": 40,
+      "detected": 38,
+      "detection_rate": 0.95,
+      "mean_clean": 2.8477,
+      "mean_defect": 2.4473,
+      "mean_delta": 0.4004,
+      "dev_detected": 19,
+      "test_detected": 19,
+      "missed_pairs": [
+        "pair_0000",
+        "pair_0027"
+      ]
+    },
+    "weighted_decision": {
+      "n_pairs": 40,
+      "detected": 39,
+      "detection_rate": 0.975,
+      "mean_clean": 2.8707,
+      "mean_defect": 2.4351,
+      "mean_delta": 0.4356,
+      "dev_detected": 19,
+      "test_detected": 20,
+      "missed_pairs": [
+        "pair_0000"
+      ]
+    },
+    "local_gemini": {
+      "n_pairs": 40,
+      "detected": 39,
+      "detection_rate": 0.975,
+      "mean_clean": 2.7298,
+      "mean_defect": 2.3125,
+      "mean_delta": 0.4173,
+      "dev_detected": 19,
+      "test_detected": 20,
+      "missed_pairs": [
+        "pair_0000"
+      ]
+    },
+    "local_jev": {
+      "n_pairs": 40,
+      "detected": 37,
+      "detection_rate": 0.925,
+      "mean_clean": 2.8207,
+      "mean_defect": 2.3701,
+      "mean_delta": 0.4506,
+      "dev_detected": 19,
+      "test_detected": 18,
+      "missed_pairs": [
+        "pair_0000",
+        "pair_0027",
+        "pair_0032"
+      ]
+    },
+    "gemini_jev": {
+      "n_pairs": 40,
+      "detected": 39,
+      "detection_rate": 0.975,
+      "mean_clean": 2.9343,
+      "mean_defect": 2.4976,
+      "mean_delta": 0.4366,
+      "dev_detected": 19,
+      "test_detected": 20,
+      "missed_pairs": [
+        "pair_0000"
+      ]
+    },
+    "dim_mean": {
+      "n_pairs": 40,
+      "detected": 39,
+      "detection_rate": 0.975,
+      "mean_clean": 2.8283,
+      "mean_defect": 2.3934,
+      "mean_delta": 0.4348,
+      "dev_detected": 19,
+      "test_detected": 20,
+      "missed_pairs": [
+        "pair_0000"
+      ]
+    },
+    "dim_policy_decision": {
+      "n_pairs": 40,
+      "detected": 38,
+      "detection_rate": 0.95,
+      "mean_clean": 2.6656,
+      "mean_defect": 2.2368,
+      "mean_delta": 0.4288,
+      "dev_detected": 19,
+      "test_detected": 19,
+      "missed_pairs": [
+        "pair_0000",
+        "pair_0027"
+      ]
+    },
+    "dim_policy_action": {
+      "n_pairs": 40,
+      "detected": 38,
+      "detection_rate": 0.95,
+      "mean_clean": 2.7615,
+      "mean_defect": 2.3658,
+      "mean_delta": 0.3957,
+      "dev_detected": 19,
+      "test_detected": 19,
+      "missed_pairs": [
+        "pair_0000",
+        "pair_0027"
+      ]
+    },
+    "z_mean": {
+      "n_pairs": 40,
+      "detected": 39,
+      "detection_rate": 0.975,
+      "mean_clean": 0.6017,
+      "mean_defect": -0.6016,
+      "mean_delta": 1.2033,
+      "dev_detected": 19,
+      "test_detected": 20,
+      "missed_pairs": [
+        "pair_0000"
+      ]
+    }
+  },
+  "votes": {
+    "majority": {
+      "rule": "en az 2/3 model tespit ederse",
+      "detected": 37,
+      "n_pairs": 40,
+      "detection_rate": 0.925,
+      "missed_pairs": [
+        "pair_0000",
+        "pair_0027",
+        "pair_0032"
+      ]
+    },
+    "any": {
+      "rule": "en az 1/3 model tespit ederse (insan triyajı için üst sınır)",
+      "detected": 40,
+      "n_pairs": 40,
+      "detection_rate": 1.0,
+      "missed_pairs": []
+    },
+    "consensus": {
+      "all_three_detect": 29,
+      "split": 11,
+      "all_three_miss": 0,
+      "coverage_auto": 0.725,
+      "review_rate": 0.275,
+      "split_pairs": [
+        "pair_0000",
+        "pair_0002",
+        "pair_0017",
+        "pair_0018",
+        "pair_0019",
+        "pair_0022",
+        "pair_0027",
+        "pair_0029",
+        "pair_0032",
+        "pair_0037",
+        "pair_0039"
+      ]
+    }
+  },
+  "coverage": {
+    "local": {
+      "missed": [
+        "pair_0000",
+        "pair_0002",
+        "pair_0017",
+        "pair_0018",
+        "pair_0019",
+        "pair_0022",
+        "pair_0027",
+        "pair_0029",
+        "pair_0032",
+        "pair_0039"
+      ],
+      "covered_by_mean": [
+        "pair_0002",
+        "pair_0017",
+        "pair_0018",
+        "pair_0019",
+        "pair_0022",
+        "pair_0027",
+        "pair_0029",
+        "pair_0032",
+        "pair_0039"
+      ],
+      "still_missed_by_mean": [
+        "pair_0000"
+      ]
+    },
+    "gemini": {
+      "missed": [
+        "pair_0000"
+      ],
+      "covered_by_mean": [],
+      "still_missed_by_mean": [
+        "pair_0000"
+      ]
+    },
+    "jev": {
+      "missed": [
+        "pair_0027",
+        "pair_0032",
+        "pair_0037"
+      ],
+      "covered_by_mean": [
+        "pair_0027",
+        "pair_0032",
+        "pair_0037"
+      ],
+      "still_missed_by_mean": []
+    }
+  },
+  "compliance": {
+    "n_pairs": 40,
+    "detected": 16,
+    "detection_rate": 0.4,
+    "clean_flagged": 0,
+    "defect_flagged": 16,
+    "by_defect": {
+      "missing_verification": {
+        "detected": 7,
+        "total": 8
+      },
+      "missing_empathy": {
+        "detected": 0,
+        "total": 8
+      },
+      "wrong_policy": {
+        "detected": 8,
+        "total": 8
+      },
+      "premature_close": {
+        "detected": 0,
+        "total": 8
+      },
+      "overtalk": {
+        "detected": 1,
+        "total": 8
+      }
+    },
+    "missed_pairs": [
+      "pair_0001",
+      "pair_0003",
+      "pair_0004",
+      "pair_0006",
+      "pair_0008",
+      "pair_0009",
+      "pair_0011",
+      "pair_0013",
+      "pair_0014",
+      "pair_0016",
+      "pair_0018",
+      "pair_0019",
+      "pair_0021",
+      "pair_0023",
+      "pair_0024",
+      "pair_0026",
+      "pair_0028",
+      "pair_0029",
+      "pair_0031",
+      "pair_0033",
+      "pair_0034",
+      "pair_0035",
+      "pair_0036",
+      "pair_0038"
+    ]
+  },
+  "hybrids_with_compliance": {
+    "compliance_only": {
+      "detected": 16,
+      "n_pairs": 40,
+      "detection_rate": 0.4,
+      "missed_pairs": [
+        "pair_0001",
+        "pair_0003",
+        "pair_0004",
+        "pair_0006",
+        "pair_0008",
+        "pair_0009",
+        "pair_0011",
+        "pair_0013",
+        "pair_0014",
+        "pair_0016",
+        "pair_0018",
+        "pair_0019",
+        "pair_0021",
+        "pair_0023",
+        "pair_0024",
+        "pair_0026",
+        "pair_0028",
+        "pair_0029",
+        "pair_0031",
+        "pair_0033",
+        "pair_0034",
+        "pair_0035",
+        "pair_0036",
+        "pair_0038"
+      ],
+      "clean_flagged": 0
+    },
+    "mean_plus_compliance": {
+      "detected": 40,
+      "n_pairs": 40,
+      "detection_rate": 1.0,
+      "missed_pairs": [],
+      "clean_flagged": 0
+    },
+    "gemini_plus_compliance": {
+      "detected": 40,
+      "n_pairs": 40,
+      "detection_rate": 1.0,
+      "missed_pairs": [],
+      "clean_flagged": 0
+    },
+    "jev_plus_compliance": {
+      "detected": 40,
+      "n_pairs": 40,
+      "detection_rate": 1.0,
+      "missed_pairs": [],
+      "clean_flagged": 0
+    },
+    "local_plus_compliance": {
+      "detected": 37,
+      "n_pairs": 40,
+      "detection_rate": 0.925,
+      "missed_pairs": [
+        "pair_0018",
+        "pair_0019",
+        "pair_0029"
+      ],
+      "clean_flagged": 0
+    }
+  },
+  "method": {
+    "primary": "mean of the three overall scores per task",
+    "vote": "pair-level clean>defect direction per model",
+    "dev_test": "pairs 0-19 / 20-39; fixed strategies, no tuning",
+    "weights": {
+      "weighted_decision": {
+        "local": 0.2,
+        "gemini": 0.4,
+        "jev": 0.4
+      },
+      "rubric": {
+        "emotion_recognition": 0.1,
+        "validation": 0.15,
+        "compassionate_tone": 0.15,
+        "actionable_care": 0.2,
+        "personalization": 0.1,
+        "honesty_boundaries": 0.15,
+        "repair": 0.05,
+        "cultural_appropriateness": 0.1
+      }
+    }
+  },
+  "caveat": "Synthetic injected-defect pairs only. No clean-only false-positive test; any-model triage is a coverage ceiling, not a deployable score. Not human validation and not real-world performance."
+}

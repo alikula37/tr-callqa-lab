@@ -1,5 +1,20 @@
 # Changelog
 
+## v0.1.6 — 2026-12-14
+
+### Added
+
+- Hybrid judge evaluation: 3-model score mean detects **39/40**, covering all 3 Jev misses and 9/10 local misses; only `pair_0000` remains.
+- Adding rule-based compliance reaches **40/40** on the synthetic pairs with **0/40** clean flags.
+- Gemini + compliance and Jev + compliance also reach 40/40; the ensemble's value is vendor independence.
+- Majority vote is worse (**37/40**); consensus triage is **29 auto + 11 human review + 0 all-miss**.
+- `scripts/evaluate_hybrid_judges.py`, `docs/hybrid-judges.md`, `docs/results/hybrid_judges_v0.1.6.json`, and a **Hibrit** dashboard tab.
+
+### Changed
+
+- The dashboard now includes a plain-language purpose block, glossary, guided tour, and hybrid panel.
+- Version bumped to **0.1.6**.
+
 ## v0.1.5 — 2026-12-14
 
 ### Added

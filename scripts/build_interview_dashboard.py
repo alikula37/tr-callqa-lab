@@ -80,6 +80,7 @@ def build_data() -> dict:
     prompt = load("prompt_stability_decision_models_v0.1.3.json")
     temperature = load("temperature_stability_local_4b_v0.1.5.json")
     compliance = load("compliance_v0.1.3.json")
+    hybrid = load("hybrid_judges_v0.1.6.json")
 
     rows = load_rows("pair_judge_local_40pairs_v0.1.5_rows.jsonl")
     rows += load_rows("pair_judge_decision_v0.1.3_rows.jsonl")
@@ -225,9 +226,28 @@ def build_data() -> dict:
         },
     }
 
+    hybrid_data = {
+        "single": {
+            key: {
+                "detected": value["detected"],
+                "rate": value["detection_rate"],
+                "delta": value["mean_delta"],
+            }
+            for key, value in hybrid["single_models"].items()
+        },
+        "mean": hybrid["hybrids"]["mean_all"],
+        "median": hybrid["hybrids"]["median_all"],
+        "majority": hybrid["votes"]["majority"],
+        "any": hybrid["votes"]["any"],
+        "consensus": hybrid["votes"]["consensus"],
+        "compliance": hybrid["compliance"],
+        "with_compliance": hybrid["hybrids_with_compliance"],
+        "coverage": hybrid["coverage"],
+    }
+
     return {
         "meta": {
-            "version": "0.1.5",
+            "version": "0.1.6",
             "generated_at": datetime.now(UTC).strftime("%Y-%m-%d %H:%M UTC"),
             "pairs": len(pairs),
             "calls": len(pairs) * 2,
@@ -241,6 +261,7 @@ def build_data() -> dict:
         "stability": stability,
         "asr": asr,
         "compliance": compliance_data,
+        "hybrid": hybrid_data,
         "defects": DEFECT_LABELS,
         "scenarios": SCENARIO_LABELS,
     }
@@ -408,6 +429,11 @@ details ul{padding-left:18px}
 .pair-score{font-size:22px;font-weight:900;letter-spacing:-.03em}
 .pair-arrow{display:grid;place-items:center;color:var(--muted);font-size:22px}
 .pair-result{border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:12.5px}
+.arch-flow{display:flex;gap:8px;align-items:stretch;flex-wrap:wrap;margin:8px 0 14px}
+.arch-box{flex:1;min-width:130px;border:1px solid var(--line);border-radius:13px;padding:12px;background:var(--panel)}
+.arch-box b{display:block;font-size:12px;color:var(--text);margin-bottom:4px}
+.arch-box span{color:var(--muted);font-size:11.5px;line-height:1.5}
+.arch-arrow{display:grid;place-items:center;color:var(--muted);font-size:18px}
 .plain-list{margin:0;padding-left:18px;color:var(--muted);font-size:12.8px;line-height:1.8}
 .plain-list b{color:var(--text)}
 .glossary-card{border:1px solid var(--line);border-radius:16px;padding:16px;background:var(--panel)}
@@ -450,12 +476,13 @@ body.present .nav a{font-size:15px}
 <aside class="sidebar">
   <div class="brand">
     <div class="logo">QA</div>
-    <div><h1>tr-callqa-lab</h1><p>Mülakat panosu · v0.1.5</p></div>
+    <div><h1>tr-callqa-lab</h1><p>Mülakat panosu · v0.1.6</p></div>
   </div>
   <nav class="nav" id="nav">
     <a href="#overview" data-page="overview"><span class="ico">◎</span> Genel Bakış</a>
     <a href="#data" data-page="data"><span class="ico">▦</span> Veri Seti</a>
     <a href="#judges" data-page="judges"><span class="ico">⚖</span> Judge Sonuçları</a>
+    <a href="#hybrid" data-page="hybrid"><span class="ico">⊕</span> Hibrit</a>
     <a href="#stability" data-page="stability"><span class="ico">↻</span> Stabilite</a>
     <a href="#asr" data-page="asr"><span class="ico">◉</span> ASR</a>
     <a href="#compliance" data-page="compliance"><span class="ico">✓</span> Compliance</a>
@@ -467,7 +494,7 @@ body.present .nav a{font-size:15px}
     <b>Sentetik ground truth</b><br>
     İnsan validasyonu yok · <code>valid_for_inference=false</code><br><br>
     <b>Kaynak:</b> docs/results<br>
-    <b>Release:</b> v0.1.5
+    <b>Release:</b> v0.1.6
   </div>
 </aside>
 
@@ -511,6 +538,7 @@ body.present .nav a{font-size:15px}
         <p class="hint">Tespit oranı ve ortalama clean−defect delta’sı. Yüksek delta tek başına iyi judge demek değil.</p>
         <div id="model-bars"></div>
         <div class="legend"><span><i style="background:var(--teal)"></i>Tespit oranı</span><span><i style="background:var(--amber)"></i>Ortalama delta (ayrı ölçek)</span></div>
+        <div class="note" style="margin-top:12px"><b>Hibrit sonucu:</b> 3-model ortalaması 39/40; compliance kuralıyla 40/40. <a href="#hybrid">Hibrit sekmesini aç →</a></div>
       </div>
       <div class="card">
         <h3>Hata örtüşmesi</h3>
@@ -620,6 +648,52 @@ body.present .nav a{font-size:15px}
       <p class="hint">Tüm modeller aynı 40 çiftte.</p>
       <div class="table-wrap"><table id="model-table"></table></div>
     </div>
+  </section>
+
+  <section class="page" id="page-hybrid">
+    <div class="note big-note"><b>Neden hibrit?</b> Üç model aynı çiftlerde farklı hatalar yapıyor: biri policy’de, diğeri doğrulamada, biri de empati’de zayıf. Hibrit, birinin kaçırdığını diğerinin yakalamasını sağlıyor. En güçlü kombinasyon: <b>3 judge ortalaması + kural tabanlı compliance + anlaşmazlıkta insan incelemesi</b>.</div>
+    <div class="grid kpis" id="hybrid-kpis"></div>
+    <div class="grid two">
+      <div class="card">
+        <h3>Otomatik tespit</h3>
+        <p class="hint">Tek modeller ve hibrit stratejiler; 40 sentetik çift.</p>
+        <div id="hybrid-bars"></div>
+      </div>
+      <div class="card">
+        <h3>Birinin açığını diğeri kapatıyor mu?</h3>
+        <p class="hint">3-model ortalamasının, tek modellerin kaçırdığı çiftlerde kapsaması.</p>
+        <div id="hybrid-coverage"></div>
+        <div class="note" style="margin-top:12px"><b>Sonuç:</b> ortalama, Jev’in 3/3 ve yerel 4B’nin 9/10 kaçırdığı çifti kapatıyor. Yalnızca `pair_0000` kalıyor; onu da compliance kuralı yakalıyor.</div>
+      </div>
+    </div>
+    <div class="grid two" style="margin-top:16px">
+      <div class="card">
+        <h3>Önerilen mimari</h3>
+        <p class="hint">Tek skor yerine üç katmanlı karar.</p>
+        <div class="arch-flow">
+          <div class="arch-box"><b>3 judge</b><span>4B + Gemini + Jev aynı çağrıyı puanlar.</span></div>
+          <div class="arch-arrow">→</div>
+          <div class="arch-box"><b>Ortalama</b><span>Tek bir empathy skoru; uç model hatalarını dengeler.</span></div>
+          <div class="arch-arrow">→</div>
+          <div class="arch-box"><b>Compliance</b><span>Kimlik doğrulama + policy kuralı; empathy’nin görmediği açığı kapatır.</span></div>
+          <div class="arch-arrow">→</div>
+          <div class="arch-box"><b>Karar</b><span>3/3 anlaşma otomatik; split ise insan incelemesi.</span></div>
+        </div>
+        <div class="insight"><span class="tag">Neden ortalama?</span><h4>Tek modelin kör noktası</h4><p>Jev 37/40, Gemini 39/40, yerel 4B 30/40. Ortalama 39/40; üstelik Jev’in 3 ve yerel 4B’nin 9 kaçırdığı çifti kapatıyor.</p></div>
+      </div>
+      <div class="card">
+        <h3>Strateji tablosu</h3>
+        <p class="hint">Aynı 40 çift; fixed stratejiler, tuning yok.</p>
+        <div class="table-wrap"><table id="hybrid-table"></table></div>
+      </div>
+    </div>
+    <div class="grid three" style="margin-top:16px">
+      <div class="insight"><span class="tag">Triyaj</span><h4>29 otomatik + 11 insan</h4><p>Üçü de aynı yönde: 29 çift otomatik. Anlaşmazlık: 11 çift insan incelemesi. Üçünün de kaçırdığı: 0 çift.</p></div>
+      <div class="insight"><span class="tag">Kural katmanı</span><h4>Compliance 16/40 · 0 temiz alarm</h4><p>7/8 verification, 8/8 policy. Empati hatalarını yakalamaz; o yüzden judge şart. Sentetik temiz çağrılarda alarm yok.</p></div>
+      <div class="insight"><span class="tag">Öneri</span><h4>Model + kural + insan</h4><p>Otomatik skor: 3-model ortalama. Policy/verification: kural. Anlaşmazlık: insan. Tek bir modeli “her şeyi yapan” sistem yapma.</p></div>
+    </div>
+    <div class="note big-note" style="margin-top:16px"><b>Kritik nüans:</b> Gemini + compliance da 40/40; 3-model ortalaması en iyi tek modeli sayıca geçmiyor (39/40). Değeri, Jev’in 3 ve yerel 4B’nin 9 kaçırdığı çifti kapatması ve tek sağlayıcıya bağımlılığı azaltması. Çoğunluk oyu 37/40 ile daha kötü; zayıf modeller iyi modeli override edebiliyor.</div>
+    <div class="note big-note" style="margin-top:16px"><b>Dürüst sınır:</b> 40/40 sonucu sentetik çiftlerde ve aynı generator’ın kurallarıyla elde edildi. Temiz-only false-positive testi yok; 0/40 temiz alarm yalnızca bu set için geçerli. Gerçek çağrıda kural kapsamı ve FP ayrıca ölçülmeli.</div>
   </section>
 
   <section class="page" id="page-stability">
@@ -755,6 +829,7 @@ body.present .nav a{font-size:15px}
         <p class="hint">En olası itirazlara kısa cevaplar.</p>
         <details><summary>Neden sentetik veri kullandın?</summary><p>İnsan etiketi yokken controlled manipulation en dürüst seçenek: aynı müşteri bağlamında temiz ve hatalı ajan yanıtı üretip judge’ın yönünü ölçüyorum. Gerçek çağrı performansı iddiası değil.</p></details>
         <details><summary>Neden üç farklı judge?</summary><p>Tek modelin hata modunu görmek için değil, hataların örtüşüp örtüşmediğini görmek için. 40 çiftte üç modelin de kaçırdığı çift 0; 11 çiftte yalnızca karar modelleri yakaladı.</p></details>
+        <details><summary>Hibrit ne kazandırıyor?</summary><p>3-model ortalaması 39/40; Jev’in 3 ve yerel 4B’nin 9 kaçırdığı çifti kapatıyor. Kalan doğrulama açığını kural tabanlı compliance kapatınca 40/40 ve sentetik temiz çağrılarda 0 alarm oluyor. Gemini+compliance da 40/40; ensemble’ın değeri tek sağlayıcıya bağımlılığı azaltması. Çoğunluk oyu 37/40 ile daha kötü. Bu sentetik; clean-only FP ve gerçek çağrı ayrıca ölçülmeli.</p></details>
         <details><summary>En önemli bulgu ne?</summary><p>Empati judge’ı `wrong_policy`’yi neredeyse görmüyor (4B delta 0.044, 3/8 tespit). Compliance ayrı ve kural tabanlı kalmalı. Ayrıca ortalama delta tek başına yanıltıcı; tespit oranı şart.</p></details>
         <details><summary>4B neden Gemini’den iyi/kötü?</summary><p>4B’nin ortalama delta’sı 0.431, Gemini’nin 0.403; ama tespit 30/40 vs 39/40. 4B empati ve erken kapatmada iyi, policy’de zayıf. Ucuz ilk geçiş olarak değerli; tek başına karar aracı değil.</p></details>
         <details><summary>Stabiliteyi nasıl test ettin?</summary><p>10 görev × 3 tekrar; Gemini exact 1.0/ICC 1.0, Jev exact 0.0/ICC 0.996. Prompt paraphrase ve nötr bağlamda ortalama sapma 0.021–0.050. Temperature 0.7’de 0.250 ve 3/15 hata; bu yüzden 0.0 standart.</p></details>
@@ -767,9 +842,10 @@ body.present .nav a{font-size:15px}
       <div class="grid three">
         <div class="insight"><span class="tag">1 · 0:00</span><h4>Genel Bakış</h4><p>40 çift, 3 judge, 0/40 both-wrong. Tek cümle: “Sentetik kontrollü bir değerlendirme laboratuvarı.”</p></div>
         <div class="insight"><span class="tag">2 · 1:00</span><h4>Judge Sonuçları</h4><p>Model seç, hata tipi filtresini aç. “4B empati’de 8/8, policy’de 3/8” de.</p></div>
-        <div class="insight"><span class="tag">3 · 2:30</span><h4>Stabilite + ASR</h4><p>Temperature 0.25 vs prompt 0.02–0.05. ASR’de turbo 7.95 → 1.79.</p></div>
-        <div class="insight"><span class="tag">4 · 4:00</span><h4>Sınırlar</h4><p>İnsan etiketi ve lisanslı ses yok; 9B CPU’da çok yavaş. Üretim iddiası değil.</p></div>
-        <div class="insight"><span class="tag">5 · 5:00</span><h4>Kapanış</h4><p>“Empati + compliance ayrı kapılar; sonraki adım insan reliability gate.”</p></div>
+        <div class="insight"><span class="tag">3 · 2:00</span><h4>Hibrit</h4><p>3-model ortalaması 39/40; Jev’in 3 ve 4B’nin 9 kaçırdığı çifti kapatıyor. Kural katmanıyla 40/40, 0 temiz alarm.</p></div>
+        <div class="insight"><span class="tag">4 · 3:15</span><h4>Stabilite + ASR</h4><p>Temperature 0.25 vs prompt 0.02–0.05. ASR’de turbo 7.95 → 1.79.</p></div>
+        <div class="insight"><span class="tag">5 · 4:15</span><h4>Sınırlar</h4><p>İnsan etiketi ve lisanslı ses yok; 9B CPU’da çok yavaş. Üretim iddiası değil.</p></div>
+        <div class="insight"><span class="tag">6 · 5:00</span><h4>Kapanış</h4><p>“Empati + compliance ayrı kapılar; sonraki adım insan reliability gate.”</p></div>
       </div>
     </div>
   </section>
@@ -786,7 +862,7 @@ body.present .nav a{font-size:15px}
   </div>
 
   <div class="footer">
-    <div><b>tr-callqa-lab</b> · v0.1.5 · <span id="generated"></span></div>
+    <div><b>tr-callqa-lab</b> · v0.1.6 · <span id="generated"></span></div>
     <div>Sentetik ground truth · model-to-model · <b>insan validasyonu yok</b> · <code>valid_for_inference=false</code></div>
   </div>
 </main>
@@ -878,7 +954,7 @@ function renderOverview() {
 }
 
 function pitchText() {
-  return "Türkçe çağrı merkezi QA/empati değerlendirmesi için kontrollü bir laboratuvar kurdum. 14 senaryodan 40 temiz/hatalı çift ürettim; aynı müşteri bağlamında ajan yanıtını bozarak judge’ın yönünü ölçtüm. İki karar modeli ve CPU’da çalışan Türkçe 4B’yi karşılaştırdım. Gemini 39/40, Jev 37/40, yerel 4B 30/40 tespit etti. En kritik bulgu: empati judge’ı wrong_policy’yi neredeyse görmüyor; compliance kural tabanlı kalmalı. Ayrıca temperature 0.7 skorları 0.25 kaydırıyor; tekrarlanabilirlik için 0.0 şart. Sınır: insan etiketi ve lisanslı çağrı merkezi sesi yok; bu yüzden sonuçlar sentetik ground truth ve model-to-model, üretim performansı değil.";
+  return "Türkçe çağrı merkezi QA/empati değerlendirmesi için kontrollü bir laboratuvar kurdum. 14 senaryodan 40 temiz/hatalı çift ürettim; aynı müşteri bağlamında ajan yanıtını bozarak judge’ın yönünü ölçtüm. İki karar modeli ve CPU’da çalışan Türkçe 4B’yi karşılaştırdım. Gemini 39/40, Jev 37/40, yerel 4B 30/40 tespit etti. Üç modelin ortalaması 39/40; Jev’in 3 ve yerel 4B’nin 9 kaçırdığı çifti kapatıyor. Kalan doğrulama açığını kural tabanlı compliance kapatınca 40/40 oluyor ve sentetik temiz çağrılarda 0 yanlış alarm var. En kritik bulgu: empati judge’ı wrong_policy’yi neredeyse görmüyor; bu yüzden compliance ayrı katman. Ayrıca temperature 0.7 skorları 0.25 kaydırıyor; tekrarlanabilirlik için 0.0 şart. Sınır: insan etiketi ve lisanslı çağrı merkezi sesi yok; bu yüzden sonuçlar sentetik ground truth ve model-to-model, üretim performansı değil.";
 }
 
 function renderData() {
@@ -976,6 +1052,51 @@ function renderPairs() {
   }).join("")}</tbody>`;
 }
 
+function renderHybrid() {
+  const h = DATA.hybrid;
+  const combined = h.with_compliance.mean_plus_compliance;
+  $("#hybrid-kpis").innerHTML = [
+    kpi("3-model ortalama", `${h.mean.detected}/40`, "tek modelin kör noktasını dengeler", "var(--teal)"),
+    kpi("Ortalama + compliance", `${combined.detected}/40`, "0 temiz alarm", "var(--violet)"),
+    kpi("Çoğunluk oyu (2/3)", `${h.majority.detected}/40`, "3 çift kaçar", "var(--amber)"),
+    kpi("Otomatik triyaj", `${h.consensus.all_three_detect}/40`, `${h.consensus.split} çift insan incelemesi`, "var(--blue)"),
+  ].join("");
+
+  const items = [
+    { label: "Yerel 4B", value: h.single.local.detected, color: "linear-gradient(90deg,#2dd4bf,#2dd4bfaa)" },
+    { label: "Jev", value: h.single.jev.detected, color: "linear-gradient(90deg,#fbbf24,#fbbf24aa)" },
+    { label: "Gemini", value: h.single.gemini.detected, color: "linear-gradient(90deg,#60a5fa,#60a5faaa)" },
+    { label: "3-model ortalama", value: h.mean.detected, color: "linear-gradient(90deg,var(--teal),var(--blue))" },
+    { label: "Çoğunluk (2/3)", value: h.majority.detected, color: "linear-gradient(90deg,var(--amber),#f59e0baa)" },
+    { label: "Compliance (tek başına)", value: h.compliance.detected, color: "linear-gradient(90deg,var(--violet),#a78bfaaa)" },
+    { label: "Ortalama + compliance", value: combined.detected, color: "linear-gradient(90deg,var(--violet),var(--teal))" },
+  ];
+  $("#hybrid-bars").innerHTML = barList(items, "value", 40, (v) => `${v}/40`);
+
+  const coverage = [
+    { label: "Yerel 4B’nin kaçırdığı", value: h.coverage.local.covered_by_mean.length / Math.max(1, h.coverage.local.missed.length) * 100, raw: `${h.coverage.local.covered_by_mean.length}/${h.coverage.local.missed.length}`, color: "linear-gradient(90deg,var(--teal),var(--blue))" },
+    { label: "Jev’in kaçırdığı", value: h.coverage.jev.covered_by_mean.length / Math.max(1, h.coverage.jev.missed.length) * 100, raw: `${h.coverage.jev.covered_by_mean.length}/${h.coverage.jev.missed.length}`, color: "linear-gradient(90deg,var(--teal),var(--blue))" },
+    { label: "Gemini’nin kaçırdığı", value: h.coverage.gemini.covered_by_mean.length / Math.max(1, h.coverage.gemini.missed.length) * 100, raw: `${h.coverage.gemini.covered_by_mean.length}/${h.coverage.gemini.missed.length}`, color: "linear-gradient(90deg,var(--rose),#fb7185aa)" },
+  ];
+  $("#hybrid-coverage").innerHTML = barList(coverage, "value", 100, (v, item) => item.raw);
+
+  const missedText = (items) => {
+    if (!items || !items.length) return "—";
+    if (items.length > 3) return `${items.length} çift`;
+    return items.join(", ");
+  };
+  const rows = [
+    ["Yerel 4B", "tek model", h.single.local.detected, h.coverage.local.missed, "policy ve overtalk zayıf"],
+    ["Jev", "tek model", h.single.jev.detected, h.coverage.jev.missed, "3 çifti kaçırıyor"],
+    ["Gemini", "tek model", h.single.gemini.detected, h.coverage.gemini.missed, "tek çift: pair_0000"],
+    ["3-model ortalama", "skor ortalaması", h.mean.detected, h.mean.missed_pairs, "yalnızca pair_0000"],
+    ["Çoğunluk oyu", "2/3 tespit", h.majority.detected, h.majority.missed_pairs, "3 çift"],
+    ["Compliance", "kural tabanlı", h.compliance.detected, h.compliance.missed_pairs, "0 temiz alarm"],
+    ["Ortalama + compliance", "model + kural", combined.detected, combined.missed_pairs, "0 temiz alarm"],
+  ];
+  $("#hybrid-table").innerHTML = `<thead><tr><th>Strateji</th><th>Kural</th><th>Tespit</th><th>Kaçırdığı</th><th>Not</th></tr></thead><tbody>${rows.map(([name, rule, detected, missed, note]) => `<tr><td>${esc(name)}</td><td>${esc(rule)}</td><td class="num">${detected}/40</td><td>${esc(missedText(missed))}</td><td>${esc(note)}</td></tr>`).join("")}</tbody>`;
+}
+
 function renderStability() {
   const repeat = DATA.stability.repeat;
   const gem = repeat["gemini-decision-1"], jev = repeat["jev-1.14"];
@@ -1055,6 +1176,7 @@ function initTabs() {
     overview: ["Genel Bakış", "Türkçe çağrı merkezi QA laboratuvarı", "Türkçe çağrı merkezi görüşmelerinde empati ve policy uyumunu ölçen modelleri, insan etiketi olmadan kontrollü sentetik çiftlerle test eden bir laboratuvar."],
     data: ["Veri Seti", "Kontrollü sentetik çiftler", "14 senaryo, 40 clean/defect çifti, 80 full-dialogue çağrı. Injected defect ground truth."],
     judges: ["Judge Sonuçları", "Model model, hata tipi hata tipi", "Aynı 40 çiftte üç judge. Tespit oranı, delta, hata tipi kırılımı ve pair gezgini."],
+    hybrid: ["Hibrit", "Modeller birbirini kapatıyor mu?", "3-model ortalama, compliance kuralı ve insan triyajı; tek modelin kör noktasını dengeleyen sistem."],
     stability: ["Stabilite", "Aynı girdi, farklı koşul", "Repeat consistency, prompt paraphrase, nötr bağlam ve temperature 0.7 karşılaştırması."],
     asr: ["ASR", "Transkript kalitesi", "Public Türkçe okuma örneğinde small vs large-v3-turbo; wideband vs 8 kHz μ-law."],
     compliance: ["Compliance", "Empati değil, kural", "Kural tabanlı kimlik doğrulama ve policy denetimi; empati judge’ından ayrı katman."],
@@ -1130,10 +1252,11 @@ function initTour() {
     { page: "overview", target: "#pair-diagram", title: "2 · Yöntem", text: "Her çiftte aynı müşteri bağlamına iki ajan yanıtı var: temiz ve bilerek bozulmuş. Judge ikisini de puanlıyor; temiz yanıt yüksek puan alırsa “tespit” diyoruz." },
     { page: "judges", target: "#judge-kpis", title: "3 · Judge sonucu", text: "Önce tespit oranına bak: 40 çiftten kaçında doğru yönde puanladı? Sonra deltaya bak; büyük delta tek başına iyi model demek değil." },
     { page: "judges", target: "#defect-bars", title: "4 · Hangi hatayı kaçırıyor?", text: "Modeli değiştir ve hata tipi grafiğini oku. Yerel 4B empati ve erken kapatmada iyi; policy’de zayıf." },
-    { page: "stability", target: "#repeat-cards", title: "5 · Stabilite", text: "Aynı cevaba farklı koşulda aynı puanı veriyor mu? Gemini deterministik; Jev’de küçük jitter var; temperature 0.7 belirgin şekilde oynak." },
-    { page: "asr", target: "#asr-hero", title: "6 · ASR", text: "Judge’a giden transkript ne kadar doğru? WER ve CER düşük daha iyi. Turbo, wideband WER’i %7.95’ten %1.79’a indiriyor." },
-    { page: "limits", target: "#page-limits .blocker", title: "7 · Sınırlar", text: "İnsan etiketi ve lisanslı çağrı merkezi sesi yok; 9B CPU’da çok yavaş. Bu yüzden sonuçlar üretim performansı değil, sentetik bir sinyal testi." },
-    { page: "interview", target: "#pitch-text", title: "8 · Anlatım", text: "Buradaki 60 saniyelik pitch’i kopyalayıp mülakatta açılış olarak kullanabilirsin. Soru–cevap bölümü olası itirazlara hazır." },
+    { page: "hybrid", target: "#hybrid-kpis", title: "5 · Hibrit", text: "Üç modelin ortalaması 39/40; Jev’in 3, yerel 4B’nin 9 kaçırdığı çifti kapatıyor. Kural tabanlı compliance son çifti de yakalıyor: 40/40, 0 temiz alarm. Anlaşmazlıkta insan incelemesi var." },
+    { page: "stability", target: "#repeat-cards", title: "6 · Stabilite", text: "Aynı cevaba farklı koşulda aynı puanı veriyor mu? Gemini deterministik; Jev’de küçük jitter var; temperature 0.7 belirgin şekilde oynak." },
+    { page: "asr", target: "#asr-hero", title: "7 · ASR", text: "Judge’a giden transkript ne kadar doğru? WER ve CER düşük daha iyi. Turbo, wideband WER’i %7.95’ten %1.79’a indiriyor." },
+    { page: "limits", target: "#page-limits .blocker", title: "8 · Sınırlar", text: "İnsan etiketi ve lisanslı çağrı merkezi sesi yok; 9B CPU’da çok yavaş. Bu yüzden sonuçlar üretim performansı değil, sentetik bir sinyal testi." },
+    { page: "interview", target: "#pitch-text", title: "9 · Anlatım", text: "Buradaki 60 saniyelik pitch’i kopyalayıp mülakatta açılış olarak kullanabilirsin. Soru–cevap bölümü olası itirazlara hazır." },
   ];
   let tourIndex = 0;
   function clearTarget() {
@@ -1183,6 +1306,7 @@ document.addEventListener("DOMContentLoaded", () => {
   renderData();
   renderModelSwitch();
   renderJudge();
+  renderHybrid();
   renderStability();
   renderAsr();
   renderCompliance();

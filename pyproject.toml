@@ -1,6 +1,6 @@
 [project]
 name = "tr-callqa"
-version = "0.1.5"
+version = "0.1.6"
 description = "Turkish call center QA and empathy evaluation lab"
 readme = "README.md"
 requires-python = ">=3.11"

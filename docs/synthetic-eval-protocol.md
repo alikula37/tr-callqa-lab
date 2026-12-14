@@ -125,6 +125,19 @@ The local Qwen3.5-4B Q4 judge scored all **40 pairs (80 tasks)** with the same s
 
 The 4B has a larger mean delta than Gemini (0.431 vs 0.403) while detecting fewer pairs (30/40 vs 39/40), so mean delta alone is not a sufficient judge metric. It is a credible cheap first-pass empathy judge, not a verification or policy gate.
 
+## Hybrid system (v0.1.6)
+
+The three judges fail on different pairs, so a fixed hybrid was evaluated on the same 40 pairs:
+
+| Strategy | Detected | Notes |
+|---|---:|---|
+| 3-model mean | **39/40** | covers all 3 Jev misses and 9/10 local misses; only `pair_0000` |
+| Mean + rule compliance | **40/40** | 0/40 clean flags on this synthetic set |
+| Majority vote (2/3) | 37/40 | weaker than the best single model |
+| Consensus triage | 29 auto + 11 review | 0/40 all-miss |
+
+Gemini + compliance and Jev + compliance also reach 40/40. The ensemble's value is vendor independence, not a higher count than the best single model. The compliance rules and defects come from the same synthetic generator; clean-only false positives and real calls are untested. See `docs/hybrid-judges.md` and `docs/results/hybrid_judges_v0.1.6.json`.
+
 ## Local judge result (4-pair turn-level)
 
 Qwen3.5-4B Turkish SFT Q4 was run with llama.cpp in Docker (CPU). On four clean/defect pairs:
