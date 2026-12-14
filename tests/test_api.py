@@ -25,6 +25,23 @@ def test_qa_rubric() -> None:
     assert len(response.json()["criteria"]) == 8
 
 
+def test_empathy_score() -> None:
+    response = client.post(
+        "/empathy/score",
+        json={
+            "task": {
+                "task_id": "t1",
+                "customer_text": "Faturam yüksek.",
+                "agent_text": "Sizi anlıyorum, hemen bakıyorum.",
+            }
+        },
+    )
+    assert response.status_code == 200
+    payload = response.json()
+    assert payload["task_id"] == "t1"
+    assert len(payload["scores"]) == 8
+
+
 def test_empathy_aggregate() -> None:
     scores = {
         "emotion_recognition": 3,

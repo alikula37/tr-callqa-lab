@@ -13,7 +13,9 @@ DENYLIST = [
     "voda" + "fone",
     "vitel" + "co",
     "turkc" + "ell",
+    "türk" + "cell",
     "turk" + "telekom",
+    "türk" + " telekom",
     "super" + "online",
     "tt" + "net",
     "ave" + "a",
@@ -31,6 +33,16 @@ MEDIA_SUFFIXES = {
     ".pt",
     ".bin",
     ".ckpt",
+    ".png",
+    ".jpg",
+    ".jpeg",
+    ".mp4",
+    ".mov",
+    ".npy",
+    ".npz",
+    ".zip",
+    ".h5",
+    ".hdf5",
 }
 
 PHONE_RE = re.compile(r"\+90\s?\d{3}\s?\d{3}\s?\d{2}\s?\d{2}")

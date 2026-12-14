@@ -88,7 +88,7 @@ These are **synthetic baseline** results, not real-world performance.
 
 | Check | Result |
 |---|---|
-| Unit/integration tests | 150+ passing |
+| Unit/integration tests | 160+ passing |
 | CI | lint, format, tests, lockfile, build |
 | Clean-call false positives | **0/38** call level; **0/152** task level |
 | Injected `missing_verification` recall | **5/6** calls |
