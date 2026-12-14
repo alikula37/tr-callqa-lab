@@ -5,6 +5,7 @@ Raw data is **not** committed. This directory holds manifests, download scripts,
 ```text
 data/
   manifests/        # dataset revision, checksums, split metadata
+  policies/         # synthetic, generic policy corpus (tracked)
   raw/              # gitignored
   processed/        # gitignored
 ```

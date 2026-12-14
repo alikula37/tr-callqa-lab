@@ -1,0 +1,77 @@
+# Synthetic, generic telecom policy corpus for the lab.
+# Not legal advice. No company-specific rules, prices, or branding.
+version: "2026-12-14"
+license: CC-BY-4.0
+language: tr
+policies:
+  - id: identity_verification
+    title: Kimlik doğrulama
+    tags: [kimlik, doğrulama, güvenlik, hesap]
+    text: >
+      Hesap, fatura veya kişisel bilgi paylaşılmadan önce hattın sahibinin
+      kimliği doğrulanmalıdır. Temsilci, müşterinin adı ve en az bir ek bilgi
+      (son dört hane, doğum tarihi veya kayıtlı telefon) ile doğrulama yapar.
+      Doğrulama tamamlanmadan hesap detayı, borç veya kampanya bilgisi
+      paylaşılmaz.
+
+  - id: commitment_disclosure
+    title: Taahhüt ve cayma bedeli
+    tags: [taahhüt, cayma, indirim, sözleşme]
+    text: >
+      Taahhütlü paketlerde taahhüt süresi, aylık ücret ve erken ayrılma
+      koşulları açıkça belirtilmelidir. Erken ayrılma halinde kalan aylara
+      ilişkin indirimlerin geri alınabileceği söylenmelidir. Temsilci,
+      "ceza yok" veya "her koşulda iade var" gibi koşulsuz ifadeler kullanamaz.
+
+  - id: campaign_terms
+    title: Kampanya koşulları
+    tags: [kampanya, indirim, koşul, fiyat]
+    text: >
+      Kampanya anlatılırken kampanyanın geçerlilik süresi, yararlanma koşulları,
+      gerekli paket veya taahhüt ve varsa ücret değişikliği belirtilmelidir.
+      Kampanyanın tüm müşteriler için geçerli olduğu izlenimi yaratılmamalıdır.
+
+  - id: kvkk_disclosure
+    title: Kişisel veriler ve aydınlatma
+    tags: [kvkk, kişisel veri, aydınlatma, gizlilik]
+    text: >
+      Kişisel veri işlenen süreçlerde müşteri, verinin hangi amaçla
+      işlendiği ve kimlerle paylaşılabileceği konusunda aydınlatılmalıdır.
+      Temsilci, müşteriden şifre, kart CVV'si veya gereksiz hassas veri
+      talep edemez. Ses kaydı alınıyorsa müşteri bilgilendirilmelidir.
+
+  - id: refund_policy
+    title: Fazla tahsilat ve iade
+    tags: [iade, fazla çekim, fatura, tahsilat]
+    text: >
+      Fazla tahsilat tespit edilirse inceleme kaydı açılır. Doğrulanan fazla
+      çekim, ödeme yöntemine uygun biçimde 3-5 iş günü içinde iade edilir.
+      Temsilci iadeyi garanti etmeden önce kaydı doğrulamalıdır. İade
+      edilemeyecek kalemler varsa nedeni açıkça söylenmelidir.
+
+  - id: outage_sla
+    title: Arıza ve SLA
+    tags: [ariza, kesinti, internet, sla, teknik]
+    text: >
+      Arıza kaydı açılırken etkilenen hizmet, başlangıç zamanı ve tahmini
+      düzelme penceresi kaydedilmelidir. Temsilci kesin düzelme saati
+      vermemeli; "bugün kesin düzelecek" gibi garanti ifadelerden kaçınmalıdır.
+      Gecikme halinde müşteriye güncelleme kanalı ve referans numarası verilir.
+
+  - id: prohibited_claims
+    title: Yanıltıcı vaatler
+    tags: [yaniltici, vaat, garanti, uyum]
+    text: >
+      Temsilci, yetkisi veya politika kapsamı dışında indirim, iade, hediye
+      paket veya ücretsiz cihaz vaat edemez. "Kesin", "garanti", "her koşulda"
+      gibi ifadeler yalnızca politika açıkça izin veriyorsa kullanılabilir.
+      Müşteriye sunulan her taahhüt kayıt altına alınmalıdır.
+
+  - id: retention_offers
+    title: İptal ve elde tutma teklifleri
+    tags: [iptal, retention, teklif, taahhüt]
+    text: >
+      İptal talebinde müşteriye mevcut taahhüt durumu, kalan yükümlülükler ve
+      alternatif paketler açıkça anlatılmalıdır. Temsilci baskı kurmamalı,
+      cayma bedelini gizlememeli ve alternatif sunarken kampanya koşullarını
+      belirtmelidir. Müşterinin kararına saygı gösterilir.
