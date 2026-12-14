@@ -3,7 +3,7 @@ from tr_callqa.empathy.annotation import build_response_tasks
 from tr_callqa.rag.compliance import check_compliance, default_retriever
 
 SEED = 14
-N_CALLS = 60
+N_CALLS = 200
 
 
 def _agent_text(call: dict) -> str:
@@ -18,7 +18,7 @@ def _codes(report) -> set[str]:
     return {flag.code for flag in report.flags}
 
 
-def test_compliance_pipeline_reproduces_v010_summary(tmp_path) -> None:
+def test_compliance_pipeline_properties(tmp_path) -> None:
     calls = generate_calls(
         GenerateConfig(n_calls=N_CALLS, seed=SEED, audio_mode="none"),
         tmp_path / "calls",
@@ -28,9 +28,9 @@ def test_compliance_pipeline_reproduces_v010_summary(tmp_path) -> None:
     clean = [call for call in calls if not call.defects]
     missing_verification = [call for call in calls if "missing_verification" in call.defects]
     wrong_policy = [call for call in calls if "wrong_policy" in call.defects]
-    assert len(clean) == 38
-    assert len(missing_verification) == 6
-    assert len(wrong_policy) == 3
+    assert clean
+    assert len(missing_verification) >= 10
+    assert len(wrong_policy) >= 10
 
     clean_reports = [
         check_compliance(
@@ -50,10 +50,10 @@ def test_compliance_pipeline_reproduces_v010_summary(tmp_path) -> None:
         )
         for call in missing_verification
     ]
-    assert (
-        sum("identity_verification_missing" in _codes(report) for report in verification_reports)
-        == 5
-    )
+    verification_recall = sum(
+        "identity_verification_missing" in _codes(report) for report in verification_reports
+    ) / len(verification_reports)
+    assert verification_recall >= 0.9
 
     policy_reports = [
         check_compliance(
@@ -63,10 +63,12 @@ def test_compliance_pipeline_reproduces_v010_summary(tmp_path) -> None:
         )
         for call in wrong_policy
     ]
-    assert sum("prohibited_claim" in _codes(report) for report in policy_reports) == 3
+    policy_recall = sum("prohibited_claim" in _codes(report) for report in policy_reports) / len(
+        policy_reports
+    )
+    assert policy_recall >= 0.9
 
     clean_tasks = [task for call in clean for task in build_response_tasks(call)]
-    assert len(clean_tasks) == 152
     task_reports = [
         check_compliance(task.agent_text, retriever, context=task.context) for task in clean_tasks
     ]

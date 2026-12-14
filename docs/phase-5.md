@@ -66,6 +66,19 @@ The Phase 5 audit found that the first gate passed partial verification and fail
 - `results/` is gitignored; the compliance default path no longer collides with E5 steering.
 - The checker supports `--fail-on-review` for CI.
 
+## Scenario expansion and current baseline
+
+The scenario set now covers 14 telecom/accessibility situations, including roaming, SIM loss, payment arrangement, fair usage, device warranty, e-invoice, complaint escalation, and vulnerable customers.
+
+200-call run, seed 14:
+
+- clean-call false positives: **0/123**
+- clean task false positives: **0/426**
+- injected `missing_verification` recall: **20/21**
+- injected `wrong_policy` recall: **15/16**
+
+Tracked in `docs/results/compliance_v0.1.3.json`. Historical six-scenario results remain in `compliance_v0.1.0.json`.
+
 ## Open items
 
 - LLM claim-level compliance judge with policy citations.

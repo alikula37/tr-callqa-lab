@@ -62,6 +62,19 @@ python scripts/run_e3_rag_steering.py --tasks /tmp/tasks.jsonl --judge mock --ge
 python scripts/build_preference_pairs.py --responses results/E2_prompt/responses.jsonl
 ```
 
+## Local judge candidates
+
+Research notes and download plan: [`docs/local-judge.md`](local-judge.md).
+
+Priority for a 6 GB GPU:
+
+1. Qwen3.5-4B Turkish SFT Q4_K_M (~2.7 GB) — primary.
+2. Kumru-2B Q4_K_M (~1.5 GB) — fast fallback.
+3. Pusula-9B Q3_K_M (~4.7 GB) — 9B class, tight fit.
+4. KTS-Bilge-9B-Sohbet Q4_K_M (~6 GB) — partial offload, license review.
+
+Bilge-9B-base is gated and is a base model, not a drop-in judge.
+
 ## Open items
 
 - Run E2/E3 with a real local or OpenCode generator and judge on a frozen split.

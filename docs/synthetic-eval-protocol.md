@@ -26,6 +26,16 @@ This project is evaluated without human labels in v0.1.x. That changes what can 
 
 These require human labels, real calls, and a bias audit.
 
+## Self-consistency
+
+The same `gemini-decision-1` model was called three times on four tasks. Scores were **identical** on every repeat:
+
+- exact repeat rate: **1.0**
+- within-task standard deviation: **0.0**
+- ICC(2,1) / ICC(2,k): **1.0**
+
+This is expected for a deterministic decision endpoint. It is **not** semantic stability: paraphrased prompts, different orderings, and temperature variation can still change the score. See `docs/results/self_consistency_gemini_v0.1.3.json`.
+
 ## Current result (v0.1.2)
 
 Four clean/defect pairs (billing, outage, cancellation, device), two OpenCode Go decision models:

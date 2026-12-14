@@ -90,11 +90,13 @@ These are **synthetic baseline** results, not real-world performance.
 |---|---|
 | Unit/integration tests | 160+ passing |
 | CI | lint, format, tests, lockfile, build |
-| Clean-call false positives | **0/38** call level; **0/152** task level |
-| Injected `missing_verification` recall | **5/6** calls |
-| Injected `wrong_policy` recall | **3/3** calls |
+| Clean-call false positives | **0/123** call level; **0/426** task level |
+| Injected `missing_verification` recall | **20/21** calls |
+| Injected `wrong_policy` recall | **15/16** calls |
 | E1 judge validation | harness only for human comparison; mock status `plumbing` |
 | Synthetic E1 (4 clean/defect pairs, 2 models) | detection **8/8**; mean delta **1.479** (Gemini) / **1.606** (Jev); model disagreement **0.155**; **model-to-model, not human** |
+| Scenario set | 14 telecom/accessibility scenarios; 200-call compliance run |
+| Self-consistency (3 repeats) | exact repeat rate **1.0**, within-task SD **0.0**; deterministic endpoint caveat |
 | E2/E3 prompt/RAG | harness only; mock status `plumbing` |
 | Real ASR WER | not yet run |
 | Human empathy labels | batch created: 40 calls → 157 tasks, 10 shared calibration tasks; labels pending |
@@ -102,18 +104,18 @@ These are **synthetic baseline** results, not real-world performance.
 
 The compliance numbers come from the repository's own **injected defects**. They show that the baseline can recover the injector's signal; they are not evidence of performance on real calls.
 
-A real OpenCode Go decision-model run is recorded in [`docs/results/synthetic_e1_v0.1.2.json`](results/synthetic_e1_v0.1.2.json): four clean/defect pairs, two decision models. Detection is **8/8**, mean clean−defect delta is **1.479** (Gemini Decision 1) and **1.606** (Jev 1.14), and model-to-model mean absolute disagreement is **0.155**. This is **synthetic ground truth and model-to-model agreement**, not human validation; four pairs are far too few for an E1 claim.
+A real OpenCode Go decision-model run is recorded in [`docs/results/synthetic_e1_v0.1.2.json`](results/synthetic_e1_v0.1.2.json): four clean/defect pairs, two decision models. Detection is **8/8**, mean clean−defect delta is **1.479** (Gemini Decision 1) and **1.606** (Jev 1.14), and model-to-model mean absolute disagreement is **0.155**. A three-repeat run on the same four tasks was exactly identical (repeat rate 1.0, SD 0.0), so the decision endpoint is deterministic for identical inputs. This is **synthetic ground truth and model-to-model agreement**, not human validation; four pairs are far too few for an E1 claim.
 
 ### Reproduce the compliance numbers
 
 ```bash
-python scripts/generate_calls.py --n 60 --seed 14 --out /tmp/calls
+python scripts/generate_calls.py --n 200 --seed 14 --out /tmp/calls
 python scripts/export_annotation_tasks.py --calls /tmp/calls/calls.jsonl --out /tmp/tasks.jsonl
 python scripts/check_compliance.py --input /tmp/calls/calls.jsonl --kind calls
 python scripts/check_compliance.py --input /tmp/tasks.jsonl --kind tasks
 ```
 
-The same summary is tracked in [`docs/results/compliance_v0.1.0.json`](results/compliance_v0.1.0.json).
+The same summary is tracked in [`docs/results/compliance_v0.1.3.json`](results/compliance_v0.1.3.json). The older six-scenario result is kept as [`compliance_v0.1.0.json`](results/compliance_v0.1.0.json) for history; it is not reproducible at HEAD.
 
 ## 7. Reproducibility
 

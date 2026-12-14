@@ -96,10 +96,11 @@ These are **synthetic baseline** numbers, not real-world performance:
 |---|---|
 | Tests | 160+ passing; CI green |
 | Human labeling batch | 40 calls → 157 tasks; 10 shared calibration tasks; labels pending |
-| Clean-call false positives | **0/38** call level; **0/152** task level |
-| Injected `missing_verification` recall | **5/6** calls |
-| Injected `wrong_policy` recall | **3/3** calls |
+| Clean-call false positives | **0/123** call level; **0/426** task level |
+| Injected `missing_verification` recall | **20/21** calls |
+| Injected `wrong_policy` recall | **15/16** calls |
 | Synthetic E1 (4 pairs, 2 models) | clean-vs-defect detection **8/8**, mean delta **1.48–1.61**, model disagreement **0.155**; not human validation |
+| Self-consistency (3 repeats) | exact repeat rate **1.0**, within-task SD **0.0**; deterministic endpoint |
 
 The compliance numbers come from injected defects; they show the baseline recovers the injector's signal, not that it works on real calls. See [`docs/report.md`](docs/report.md) for limitations.
 

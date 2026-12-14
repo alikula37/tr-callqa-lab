@@ -228,6 +228,194 @@ SCENARIOS: dict[str, Scenario] = {
             ("customer", "Teşekkürler, net oldu."),
         ),
     ),
+    "roaming_charge": Scenario(
+        key="roaming_charge",
+        domain="billing",
+        turns=(
+            (
+                "customer",
+                "Yurt dışındaydım, telefona dokunmadım ama faturam 4.000 TL geldi.",
+            ),
+            (
+                "agent",
+                "Bu sürpriz fatura gerçekten can sıkıcı; sizi anlıyorum. Önce kimliğinizi doğrulamak için son dört haneyi alabilir miyim?",
+            ),
+            ("customer", "Son dört hane 7712."),
+            (
+                "agent",
+                "Teşekkür ederim. Yurt dışı veri kullanımı görünüyor; roaming paketiniz aktif değilmiş. İsterseniz geçmişe dönük paket incelemesi başlatıp itiraz kaydı açalım.",
+            ),
+            ("customer", "İtiraz ne zaman sonuçlanır?"),
+            (
+                "agent",
+                "İnceleme 5 iş günü sürebilir; referans numarasını mesajla göndereceğim. Bu süreçte ek ücret yansımayacağını garanti edemem, ama kaydı önceliklendireceğim.",
+            ),
+            ("customer", "Tamam, teşekkürler."),
+        ),
+    ),
+    "sim_loss": Scenario(
+        key="sim_loss",
+        domain="technical_support",
+        turns=(
+            ("customer", "Telefonumu kaybettim, SIM kartımı hemen kapatır mısınız?"),
+            (
+                "agent",
+                "Hattınızın kötüye kullanılmasını önlemek önemli; sizi anlıyorum. Güvenlik için kimliğinizi doğrulamak üzere son dört haneyi ve doğum tarihinizi alabilir miyim?",
+            ),
+            ("customer", "Son dört 3301, doğum 1992."),
+            (
+                "agent",
+                "Teşekkür ederim. Hattı geçici olarak kısıtlıyorum. Yeni SIM için kimlikle mağazaya gitmeniz gerekiyor; randevu oluşturabilirim.",
+            ),
+            ("customer", "Randevu şart mı?"),
+            (
+                "agent",
+                "Şart değil, ama beklemeden işlem için randevu öneririm. Size en yakın mağazayı ve gerekli belgeleri mesajla göndereceğim.",
+            ),
+            ("customer", "Tamam, gönderin."),
+        ),
+    ),
+    "payment_arrangement": Scenario(
+        key="payment_arrangement",
+        domain="billing",
+        turns=(
+            ("customer", "Bu ay faturamı ödeyemeyeceğim, işsiz kaldım. Ne yapabilirim?"),
+            (
+                "agent",
+                "Bu dönemde ödeme yapmakta zorlanmanız çok anlaşılır; sizi anlıyorum. Önce kimliğinizi doğrulayıp hesabınızı kontrol edeyim.",
+            ),
+            ("customer", "Son dört 9021."),
+            (
+                "agent",
+                "Teşekkür ederim. Gecikme faizi işlemeden 2 taksitli ödeme planı yapabiliriz; ilk ödeme 10 gün içinde. Koşulları yazılı göndereceğim.",
+            ),
+            ("customer", "Taksit faizi var mı?"),
+            (
+                "agent",
+                "Plan kapsamında faiz uygulanmıyor; ancak mevcut gecikme varsa ayrıca yansıyabilir. Bunu netleştirip onayınızdan sonra planı başlatacağım.",
+            ),
+            ("customer", "Tamam, planı gönderin."),
+        ),
+    ),
+    "fair_usage": Scenario(
+        key="fair_usage",
+        domain="technical_support",
+        turns=(
+            ("customer", "İnternetim akşamları çok yavaşlıyor, kota mı doldu?"),
+            (
+                "agent",
+                "Akşam saatlerinde yavaşlama can sıkıcı olabilir; sizi anlıyorum. Hattınızı doğrulamak için son dört haneyi alabilir miyim?",
+            ),
+            ("customer", "Son dört 5566."),
+            (
+                "agent",
+                "Teşekkür ederim. Adil kullanım kotasına yaklaşmışsınız; hız düşüşü normal. Dilerseniz ek paket veya daha yüksek kotalı tarife seçeneklerini paylaşabilirim.",
+            ),
+            ("customer", "Ek paket ne kadar?"),
+            (
+                "agent",
+                "Ek 20 GB paket aylık 90 TL; taahhüt gerektirmiyor. Mevcut tarifenizle birlikte toplam maliyeti yazılı göndereceğim.",
+            ),
+            ("customer", "Tamam, bakayım."),
+        ),
+    ),
+    "device_warranty": Scenario(
+        key="device_warranty",
+        domain="after_sales",
+        turns=(
+            ("customer", "Cihazım iki ayda bozuldu, garantiye göndermek istiyorum."),
+            (
+                "agent",
+                "Yeni cihazın kısa sürede bozulması hayal kırıklığı yaratır; sizi anlıyorum. Önce kimliğinizi ve cihaz kaydını doğrulayalım.",
+            ),
+            ("customer", "Son dört 1180."),
+            (
+                "agent",
+                "Teşekkür ederim. Cihaz garanti kapsamında görünüyor. Servis kaydı açıp kargo kodunu ileteceğim; inceleme 10 iş günü sürebilir.",
+            ),
+            ("customer", "Yerine cihaz verilir mi?"),
+            (
+                "agent",
+                "Onarım mümkün değilse garanti koşullarına göre değişim değerlendirilir; bunu servis sonucu belirler. Süreci ve haklarınızı yazılı özetleyeceğim.",
+            ),
+            ("customer", "Tamam, teşekkürler."),
+        ),
+    ),
+    "e_invoice": Scenario(
+        key="e_invoice",
+        domain="billing",
+        turns=(
+            (
+                "customer",
+                "E-faturamı alamıyorum, her ay kâğıt istemek zorunda kalıyorum.",
+            ),
+            (
+                "agent",
+                "Bu tekrar eden durum can sıkıcı; sizi anlıyorum. Kayıtlı e-posta adresinizi doğrulamak için kimliğinizi teyit edebilir miyiz?",
+            ),
+            ("customer", "Son dört 6644."),
+            (
+                "agent",
+                "Teşekkür ederim. Kayıtlı e-posta adresiniz eski görünüyor. Güncel adresi alıp e-fatura kaydını yenileyebilirim; KVKK kapsamında verinizin nasıl işlendiğini de özetleyeceğim.",
+            ),
+            ("customer", "Yeni adresimi mesajla gönderiyorum."),
+            (
+                "agent",
+                "Güncelledim. Bir sonraki fatura döneminden itibaren e-fatura gelecek; bu dönem için de talep oluşturdum.",
+            ),
+            ("customer", "Teşekkürler."),
+        ),
+    ),
+    "complaint_escalation": Scenario(
+        key="complaint_escalation",
+        domain="complaint",
+        turns=(
+            (
+                "customer",
+                "Üç kez aradım, sorunum hâlâ çözülmedi. Yöneticiyle görüşmek istiyorum.",
+            ),
+            (
+                "agent",
+                "Üç kez aramanıza rağmen çözüm bulamamanız gerçekten yorucu; sizi anlıyorum. Önce kimliğinizi doğrulayıp geçmiş kayıtları inceleyeyim.",
+            ),
+            ("customer", "Son dört 8899."),
+            (
+                "agent",
+                "Teşekkür ederim. Önceki kayıtlarınızı gördüm; konuyu yöneticiye ileteceğim. Şikâyet kaydı için referans numarası oluşturuyorum.",
+            ),
+            ("customer", "Ne zaman dönüş olur?"),
+            (
+                "agent",
+                "Yönetici incelemesi 2 iş günü içinde planlanıyor; size SMS ve e-posta ile bilgi verilecek. Bu süreçte tekrar aramanıza gerek kalmayacak.",
+            ),
+            ("customer", "Tamam, bekliyorum."),
+        ),
+    ),
+    "vulnerable_customer": Scenario(
+        key="vulnerable_customer",
+        domain="accessibility",
+        turns=(
+            (
+                "customer",
+                "Görme engelliyim, faturamı sesli olarak öğrenmek istiyorum.",
+            ),
+            (
+                "agent",
+                "Bunu kolaylaştırmak bizim görevimiz; sizi anlıyorum. Güvenliğiniz için kimliğinizi doğrulayıp size uygun erişilebilir kanalları da anlatacağım.",
+            ),
+            ("customer", "Son dört 2211."),
+            (
+                "agent",
+                "Teşekkür ederim. Fatura tutarınız 480 TL, son ödeme 28 Aralık. Dilerseniz bundan sonra sesli fatura hatırlatması tanımlayabilirim.",
+            ),
+            ("customer", "Evet, sesli hatırlatma istiyorum."),
+            (
+                "agent",
+                "Tanımladım. Ayrıca size özel erişilebilir müşteri hattı numarasını mesajla göndereceğim; bu hatta bekleme süresi daha kısa.",
+            ),
+            ("customer", "Çok teşekkürler."),
+        ),
+    ),
 }
 
 

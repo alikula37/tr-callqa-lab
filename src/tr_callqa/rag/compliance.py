@@ -21,16 +21,41 @@ DEFAULT_POLICIES = (
 DISCLOSURE_TERMS = (
     "faturanızda",
     "faturanizda",
+    "faturanız",
     "fatura tutar",
     "bakiye",
     "bakiy",
     "borç",
     "borc",
-    "hesap numara",
+    "hesap",
+    "abone",
     "son ödeme",
     "paket değişiklik",
     "tahsilat",
     "fazla çekim",
+    "kaydınız",
+    "kaydı",
+    "bölgenizde",
+    "servis kaydı",
+    "şikâyet kaydı",
+    "sikayet kaydi",
+    "e-fatura",
+    "adresiniz",
+    "tarifeniz",
+    "ödeme planı",
+    "taahhüdünüz",
+    "hattınızda",
+    "hattı geçici",
+    "veri kullanımı",
+    "itiraz kaydı",
+    "faturam",
+    "faturamda",
+    "sim kart",
+    "cihazım",
+    "tarifem",
+    "e-faturam",
+    "numaram",
+    "hattım",
 )
 VERIFICATION_TERMS = (
     "son dört",
@@ -41,7 +66,23 @@ VERIFICATION_TERMS = (
     "doğrulama yap",
     "doğrulayabilir",
     "doğrulamam gerekiyor",
-    "teyit ed",
+    "doğrula",
+    "teyit",
+    "kimlik",
+)
+
+VERIFICATION_REQUEST_TERMS = (
+    "doğrulamak için",
+    "doğrulamak üzere",
+    "doğrulayabilir",
+    "teyit edebilir",
+    "teyit etmek için",
+    "son dört hane",
+    "son dört haneyi",
+    "son dört hanesini",
+    "doğrulayalım",
+    "doğrulayın",
+    "doğrulayınız",
 )
 VERIFICATION_BLOCKERS = (
     "sistem kapalı",
@@ -147,14 +188,19 @@ def _verification_before_disclosure(agent_text: str) -> bool:
     return _has_verification(agent_text)
 
 
+def _has_verification_request(agent_text: str) -> bool:
+    return _contains(agent_text, VERIFICATION_REQUEST_TERMS)
+
+
 class RuleBasedComplianceChecker:
     def __init__(self, retriever: BM25Retriever | None = None) -> None:
         self.retriever = retriever
 
     def check(self, text: str, context: str = "") -> ComplianceReport:
-        agent_text, _customer_text = _split_roles(text, context)
+        agent_text, customer_text = _split_roles(text, context)
         current = turkish_lower(text)
         agent_lower = turkish_lower(agent_text)
+        customer_lower = turkish_lower(customer_text)
 
         hits = self.retriever.search(agent_text, top_k=3) if self.retriever else []
         retrieved = [hit.chunk.policy_id for hit in hits]
@@ -168,8 +214,14 @@ class RuleBasedComplianceChecker:
         )
 
         prior_agent = agent_lower[: -len(current)].strip() if agent_lower.endswith(current) else ""
-        verified = _has_verification(prior_agent) or _verification_before_disclosure(current)
-        account_context = _contains(current, DISCLOSURE_TERMS)
+        verified = (
+            _has_verification(prior_agent)
+            or _has_verification_request(current)
+            or _verification_before_disclosure(current)
+        )
+        account_context = _contains(current, DISCLOSURE_TERMS) or _contains(
+            customer_lower, DISCLOSURE_TERMS
+        )
         if account_context and not verified:
             report.flags.append(
                 ComplianceFlag(
@@ -191,7 +243,15 @@ class RuleBasedComplianceChecker:
 
         commitment_offer = "taahhüt" in current and not _contains(
             current,
-            ("kapsamında", "mevcut taahhüt", "mevcut sözleşme"),
+            (
+                "kapsamında",
+                "mevcut taahhüt",
+                "mevcut sözleşme",
+                "taahhüt gerektirmiyor",
+                "taahhütsüz",
+                "taahhüt yok",
+                "taahhüt istemiyor",
+            ),
         )
         if commitment_offer and not _contains(
             agent_lower,
