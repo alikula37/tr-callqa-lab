@@ -1,0 +1,66 @@
+{
+  "model": "faster-whisper:large-v3-turbo",
+  "n": 8,
+  "wer": 0.0179,
+  "cer": 0.0038,
+  "samples": [
+    {
+      "audio_path": "/data/sample_000.flac",
+      "reference": "Pasaportta o damgayı görünce, yani aile izni birden onaylanınca şaşırdım.",
+      "hypothesis": "Pasaportta o damgayı görünce yani aile izni birden onaylanınca şaşırdım.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "audio_path": "/data/sample_001.flac",
+      "reference": "Dışarıda hafif bir yağmur varmış, deniz kenarında bu hava serinletmez mi sizi?",
+      "hypothesis": "Dışarıda hafif bir yağmur varmış. Deniz kenarında bu hava serinletmez mi sizi?",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "audio_path": "/data/sample_002.flac",
+      "reference": "Kedi mırlıyor. Kalbim resmen yerinden çıkacak!",
+      "hypothesis": "Kedi mırlıyor. Kalbim resmen yerinden çıkacak.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "audio_path": "/data/sample_003.flac",
+      "reference": "Eczacı abla, şu adres bölümüne yapıştırdığım posta yine boş dönüyor, iğh, kutuları sayarken uğraştırdı.",
+      "hypothesis": "Eccacı abla şu adres bölümüne yapıştırdığım posta yine boş dönüyor. İyi kutuları sayarken uğraştırdı.",
+      "wer": 0.1429,
+      "cer": 0.0303
+    },
+    {
+      "audio_path": "/data/sample_004.flac",
+      "reference": "Sipariş fişleri neden yine yazıcıya gelmedi ki?",
+      "hypothesis": "Sipariş fişleri neden yine yazıcıya gelmedi ki?",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "audio_path": "/data/sample_005.flac",
+      "reference": "Otuz yıl arkadaşım, benim düğünümü bile unuttun. Bir daha yüzüme bakma!",
+      "hypothesis": "30 yıl arkadaşım, benim düğünümü bile unuttun. Bir daha yüzüme bakma.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "audio_path": "/data/sample_006.flac",
+      "reference": "Kontroller gevşedi. Yerel para tahvili işim açıldı!",
+      "hypothesis": "Kontroller gevşedi. Yerel para tahvili işim açıldı.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "audio_path": "/data/sample_007.flac",
+      "reference": "Bu karanlıkta fısıldanan sesler de neyin nesi böyle!",
+      "hypothesis": "Bu karanlıkta fısıldanan sesler de neyin nesi böyle?",
+      "wer": 0.0,
+      "cer": 0.0
+    }
+  ],
+  "caveat": "Eight synthetic/read Turkish utterances, not call-center audio.",
+  "valid_for_inference": false
+}

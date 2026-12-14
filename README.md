@@ -95,7 +95,7 @@ These are **synthetic baseline** numbers, not real-world performance:
 | Check | Result |
 |---|---|
 | Tests | 160+ passing; CI green |
-| Public ASR baseline | `faster-whisper small`, 8 read utterances: wideband **WER 7.95% / CER 1.32%**; 8 kHz μ-law **WER 11.76% / CER 2.73%** |
+| Public ASR baseline | 8 read utterances: `small` wideband **WER 7.95%**; `large-v3-turbo` wideband **1.79%**, 8 kHz μ-law **3.87%** |
 | Synthetic pair set | **40 clean/defect pairs** → 80 calls, 5 defect types × 8 |
 | Full-call decision judges (40 pairs) | Gemini **39/40**, delta **0.403**; Jev **37/40**, delta **0.470**; both-wrong **0/40**; `wrong_policy` near-invisible |
 | Human labeling batch | 40 calls → 157 tasks; 10 shared calibration tasks; labels pending |

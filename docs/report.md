@@ -104,7 +104,7 @@ These are **synthetic baseline** results, not real-world performance.
 | Local Qwen3.5-4B full-call (10 pairs) | detection **8/10**, delta **0.430**; misses 1/2 `missing_verification` and 1/2 `wrong_policy`; Gemini 9/10, Jev 10/10 on the same tasks |
 | Pusula-9B Q3 smoke (1 pair) | clean **2.90** vs defect **3.00**; no detection on `missing_verification`; 9B runs but is much slower |
 | E2/E3 prompt/RAG | harness only; mock status `plumbing` |
-| Real ASR WER | `faster-whisper small` on 8 public read utterances: wideband **WER 7.95% / CER 1.32%**; 8 kHz μ-law **WER 11.76% / CER 2.73%** |
+| Real ASR WER | `faster-whisper small` / `large-v3-turbo` on 8 public read utterances: wideband **7.95% / 1.79%**; 8 kHz μ-law **11.76% / 3.87%** |
 | Human empathy labels | batch created: 40 calls → 157 tasks, 10 shared calibration tasks; labels pending |
 | DPO/LoRA/activation steering | math/scaffold only; no model training |
 
