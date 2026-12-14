@@ -6,7 +6,7 @@ import argparse
 import json
 import statistics
 import sys
-from pathlib import Path
+from pathlib import Path, PureWindowsPath
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
@@ -41,7 +41,7 @@ def main() -> int:
     results = []
     for row in rows:
         audio_path = (
-            args.audio_root / Path(row["audio_path"]).name
+            args.audio_root / PureWindowsPath(row["audio_path"]).name
             if args.audio_root
             else row["audio_path"]
         )
