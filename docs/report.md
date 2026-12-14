@@ -94,9 +94,10 @@ These are **synthetic baseline** results, not real-world performance.
 | Injected `missing_verification` recall | **20/21** calls |
 | Injected `wrong_policy` recall | **15/16** calls |
 | E1 judge validation | harness only for human comparison; mock status `plumbing` |
-| Synthetic E1 (4 clean/defect pairs, 2 models) | detection **8/8**; mean delta **1.479** (Gemini) / **1.606** (Jev); model disagreement **0.155**; **model-to-model, not human** |
+| Synthetic E1 (4 clean/defect pairs, 2 models) | turn-level detection **8/8**; mean delta **1.479** (Gemini) / **1.606** (Jev); model disagreement **0.155**; **model-to-model, not human** |
 | Scenario set | 14 telecom/accessibility scenarios; 200-call compliance run |
-| Synthetic pair set | **40 clean/defect pairs** → 80 calls; judge run pending |
+| Synthetic pair set | **40 clean/defect pairs** → 80 full-dialogue calls |
+| Full-call decision judges (40 pairs) | Gemini **39/40**, delta **0.403**; Jev **37/40**, delta **0.470**; disagreement **0.209**; `wrong_policy` near-invisible |
 | Self-consistency (3 repeats) | exact repeat rate **1.0**, within-task SD **0.0**; deterministic endpoint caveat |
 | Local Qwen3.5-4B Q4 judge (4 pairs) | detection **4/4**, mean delta **1.025**, local-vs-decision mean abs diff **0.433**; cancellation defect under-detected |
 | E2/E3 prompt/RAG | harness only; mock status `plumbing` |
@@ -108,7 +109,9 @@ The compliance numbers come from the repository's own **injected defects**. They
 
 A real OpenCode Go decision-model run is recorded in [`docs/results/synthetic_e1_v0.1.2.json`](results/synthetic_e1_v0.1.2.json): four clean/defect pairs, two decision models. Detection is **8/8**, mean clean−defect delta is **1.479** (Gemini Decision 1) and **1.606** (Jev 1.14), and model-to-model mean absolute disagreement is **0.155**. A three-repeat run on the same four tasks was exactly identical (repeat rate 1.0, SD 0.0), so the decision endpoint is deterministic for identical inputs.
 
-A local **Qwen3.5-4B Turkish SFT Q4** judge was also run (llama.cpp in Docker, CPU) on four pairs: detection **4/4**, mean clean−defect delta **1.025**, local-vs-decision mean absolute difference **0.433**. It under-detects the cancellation “no penalty” defect (delta 0.35), so a local judge alone is not a compliance gate. See [`docs/results/model_comparison_v0.1.3.json`](results/model_comparison_v0.1.3.json). This is still **synthetic ground truth**, not human validation; four pairs are far too few for an E1 claim.
+A local **Qwen3.5-4B Turkish SFT Q4** judge was also run (llama.cpp in Docker, CPU) on four turn-level pairs: detection **4/4**, mean clean−defect delta **1.025**, local-vs-decision mean absolute difference **0.433**. It under-detects the cancellation “no penalty” defect (delta 0.35), so a local judge alone is not a compliance gate. See [`docs/results/model_comparison_v0.1.3.json`](results/model_comparison_v0.1.3.json). This is still **synthetic ground truth**, not human validation; four pairs are far too few for an E1 claim.
+
+The **40-pair** set scores whole dialogues rather than a single turn. With the same rubric, Gemini Decision 1 detects **39/40** pairs (mean delta **0.403**) and Jev 1.14 detects **37/40** (mean delta **0.470**); model disagreement is **0.209**. The delta is much smaller than the turn-level 4-pair result because clean context dilutes a local defect. By defect type, `premature_close` is most visible (≈0.75), `missing_empathy` and `missing_verification` are moderate, and `wrong_policy` is nearly invisible (0.111 for Gemini, 0.027 for Jev). An empathy judge must not be used as a policy-compliance gate. See [`docs/results/pair_judge_decision_v0.1.3.json`](results/pair_judge_decision_v0.1.3.json).
 
 ### Reproduce the compliance numbers
 

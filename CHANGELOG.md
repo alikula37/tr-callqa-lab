@@ -1,5 +1,22 @@
 # Changelog
 
+## v0.1.3 — 2026-12-14
+
+### Added
+
+- Scenario set expanded from 6 to **14** (roaming, SIM loss, payment arrangement, fair usage, device warranty, e-invoice, complaint escalation, accessibility).
+- **40 clean/defect synthetic pairs** → 80 full-dialogue calls, 5 defect types × 8.
+- `scripts/run_pair_judge.py`, `scripts/analyze_pair_judge.py`, `src/tr_callqa/eval/pair_tasks.py`.
+- Local **Qwen3.5-4B Turkish SFT Q4** judge running through `llama.cpp` in Docker; 4-pair turn-level detection **4/4**, delta **1.025**.
+- Public ASR baseline: `faster-whisper small`, 8 read Turkish utterances, **WER 7.95%**, **CER 1.32%**.
+- Self-consistency run: 3 repeats, exact repeat rate **1.0**, SD **0.0**.
+
+### Changed
+
+- Full-call decision judging on 40 pairs: Gemini **39/40**, delta **0.403**; Jev **37/40**, delta **0.470**.
+- Documented the unit-of-analysis effect: turn-level defects show much larger deltas than full-dialogue defects.
+- `wrong_policy` is nearly invisible to empathy judges (0.111 / 0.027), confirming that compliance must stay rule-based.
+
 ## v0.1.2 — 2026-12-14
 
 ### Added

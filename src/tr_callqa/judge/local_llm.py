@@ -34,12 +34,14 @@ class LocalLLMJudge:
         temperature: float = 0.0,
         timeout: int = 180,
         api_key: str | None = None,
+        max_tokens: int = 640,
     ) -> None:
         self.endpoint = endpoint
         self.model = model
         self.temperature = temperature
         self.timeout = timeout
         self.api_key = api_key
+        self.max_tokens = max_tokens
 
     @property
     def name(self) -> str:
@@ -53,6 +55,9 @@ class LocalLLMJudge:
                 {"role": "user", "content": prompt},
             ],
             "temperature": self.temperature,
+            "max_tokens": self.max_tokens,
+            "response_format": {"type": "json_object"},
+            "chat_template_kwargs": {"enable_thinking": False},
             "stream": False,
         }
         headers = {"Content-Type": "application/json"}

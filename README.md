@@ -96,12 +96,13 @@ These are **synthetic baseline** numbers, not real-world performance:
 |---|---|
 | Tests | 160+ passing; CI green |
 | Public ASR baseline | `faster-whisper small`, 8 read utterances: **WER 7.95%**, **CER 1.32%** |
-| Synthetic pair set | **40 clean/defect pairs** → 80 calls, 5 defect types × 8; judge run pending |
+| Synthetic pair set | **40 clean/defect pairs** → 80 calls, 5 defect types × 8 |
+| Full-call decision judges (40 pairs) | Gemini **39/40**, delta **0.403**; Jev **37/40**, delta **0.470**; disagreement **0.209**; `wrong_policy` near-invisible |
 | Human labeling batch | 40 calls → 157 tasks; 10 shared calibration tasks; labels pending |
 | Clean-call false positives | **0/123** call level; **0/426** task level |
 | Injected `missing_verification` recall | **20/21** calls |
 | Injected `wrong_policy` recall | **15/16** calls |
-| Synthetic E1 (4 pairs, 2 models) | clean-vs-defect detection **8/8**, mean delta **1.48–1.61**, model disagreement **0.155**; not human validation |
+| Synthetic E1 (4 pairs, 2 models) | clean-vs-defect detection **8/8**, mean delta **1.48–1.61**, model disagreement **0.155**; turn-level, not human validation |
 | Self-consistency (3 repeats) | exact repeat rate **1.0**, within-task SD **0.0**; deterministic endpoint |
 | Local Qwen3.5-4B Q4 judge (4 pairs) | detection **4/4**, mean delta **1.025**, local-vs-decision mean abs diff **0.433**; cancellation defect is under-detected |
 

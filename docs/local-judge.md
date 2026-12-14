@@ -25,31 +25,27 @@ Bilge-9B-base is gated and is a base model, so it is not a drop-in judge. Prefer
 
 ## Runtime
 
-Ollama portable is the simplest Windows path:
+Windows Application Control blocks local `.exe` and `.dll` inference (`llama-server.exe`, `llama_cpp` DLL), and Ollama portable was blocked or unavailable. The working path is the official `llama.cpp` server container under Docker Desktop:
 
 ```powershell
-# after downloading ollama-windows-amd64.zip and extracting
-.\ollama.exe serve
-.\ollama.exe create qwen35-4b-tr -f Modelfile
-.\ollama.exe run qwen35-4b-tr
+docker run -d --name callqa-llama -p 8080:8080 `
+  -v "C:\path\to\models:/models" `
+  ghcr.io/ggml-org/llama.cpp:server `
+  -m /models/Qwen3.5-4B.Q4_K_M.gguf -c 4096 -t 8 --host 0.0.0.0 --port 8080
 ```
 
-`Modelfile`:
-
-```text
-FROM ./Qwen3.5-4B.Q4_K_M.gguf
-PARAMETER temperature 0
-PARAMETER num_ctx 2048
-```
-
-Then point `LocalLLMJudge` at the OpenAI-compatible endpoint:
+Point `LocalLLMJudge` at the OpenAI-compatible endpoint:
 
 ```bash
-python scripts/run_e1_judge_validation.py \
+python scripts/run_pair_judge.py \
   --judge local \
-  --model qwen35-4b-tr \
-  --endpoint http://127.0.0.1:11434/v1/chat/completions
+  --model "/models/Qwen3.5-4B.Q4_K_M.gguf" \
+  --endpoint http://127.0.0.1:8080/v1/chat/completions \
+  --limit 20 \
+  --out results/pair_judge/local_qwen35_4b_20.json
 ```
+
+Qwen3.5 is a reasoning model. The adapter sends `chat_template_kwargs.enable_thinking=false` and `max_tokens=640`; without them the model spends the token budget on `reasoning_content`, returns empty `content`, and each call takes minutes. The server is healthy with 4k context on CPU.
 
 ## Status
 
@@ -64,6 +60,7 @@ python scripts/run_e1_judge_validation.py \
   - detection **4/4**, mean delta **1.025**
   - local-vs-decision mean absolute difference **0.433**, max **0.718**
 - **Caveat:** the 4B judge is much less sensitive to the cancellation “no penalty” defect than the decision models. A local judge alone is not a compliance gate.
+- A **20-task (10-pair) full-dialogue** local run is in progress; the 40-pair decision-model comparison is already recorded in `docs/results/pair_judge_decision_v0.1.3.json`.
 - Bilge-9B / Pusula-9B were researched but not run: 9B Q3/Q4 is tight on 6 GB and CPU inference would be much slower.
 
 Artifacts:

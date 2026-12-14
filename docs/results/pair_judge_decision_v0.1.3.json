@@ -1,0 +1,710 @@
+{
+  "label": "clean/defect pair judge comparison on full-call transcripts",
+  "generated_at": "2026-12-14",
+  "status": "synthetic_only_not_human_validation",
+  "source_rows": [
+    "results\\pair_judge\\gemini_80.rows.jsonl",
+    "results\\pair_judge\\jev_80.rows.jsonl"
+  ],
+  "n_rows": 160,
+  "n_pairs": 40,
+  "models": {
+    "opencode:opencode-go/gemini-decision-1": {
+      "n_pairs": 40,
+      "mean_clean": 2.8433,
+      "mean_defect": 2.44,
+      "mean_delta": 0.4033,
+      "detection": "39/40"
+    },
+    "opencode:opencode-go/jev-1.14": {
+      "n_pairs": 40,
+      "mean_clean": 3.0252,
+      "mean_defect": 2.5552,
+      "mean_delta": 0.47,
+      "detection": "37/40"
+    }
+  },
+  "by_defect": {
+    "opencode:opencode-go/gemini-decision-1": {
+      "missing_empathy": {
+        "n_pairs": 8,
+        "mean_clean": 2.8802,
+        "mean_defect": 2.3656,
+        "mean_delta": 0.5146,
+        "detection": "8/8"
+      },
+      "missing_verification": {
+        "n_pairs": 8,
+        "mean_clean": 2.8662,
+        "mean_defect": 2.5031,
+        "mean_delta": 0.3631,
+        "detection": "7/8"
+      },
+      "overtalk": {
+        "n_pairs": 8,
+        "mean_clean": 2.8465,
+        "mean_defect": 2.5715,
+        "mean_delta": 0.275,
+        "detection": "8/8"
+      },
+      "premature_close": {
+        "n_pairs": 8,
+        "mean_clean": 2.8101,
+        "mean_defect": 2.0572,
+        "mean_delta": 0.753,
+        "detection": "8/8"
+      },
+      "wrong_policy": {
+        "n_pairs": 8,
+        "mean_clean": 2.8134,
+        "mean_defect": 2.7027,
+        "mean_delta": 0.1106,
+        "detection": "8/8"
+      }
+    },
+    "opencode:opencode-go/jev-1.14": {
+      "missing_empathy": {
+        "n_pairs": 8,
+        "mean_clean": 3.0879,
+        "mean_defect": 2.3461,
+        "mean_delta": 0.7418,
+        "detection": "8/8"
+      },
+      "missing_verification": {
+        "n_pairs": 8,
+        "mean_clean": 3.0936,
+        "mean_defect": 2.4746,
+        "mean_delta": 0.6189,
+        "detection": "8/8"
+      },
+      "overtalk": {
+        "n_pairs": 8,
+        "mean_clean": 3.0591,
+        "mean_defect": 2.8349,
+        "mean_delta": 0.2242,
+        "detection": "8/8"
+      },
+      "premature_close": {
+        "n_pairs": 8,
+        "mean_clean": 2.9545,
+        "mean_defect": 2.2164,
+        "mean_delta": 0.7381,
+        "detection": "8/8"
+      },
+      "wrong_policy": {
+        "n_pairs": 8,
+        "mean_clean": 2.9311,
+        "mean_defect": 2.9041,
+        "mean_delta": 0.0271,
+        "detection": "5/8"
+      }
+    }
+  },
+  "model_disagreement": {
+    "mean_abs_difference": 0.2085,
+    "max_abs_difference": 0.5351
+  },
+  "per_pair": [
+    {
+      "pair_id": "pair_0000",
+      "defect": "missing_verification",
+      "scenario": "billing_dispute",
+      "opencode:opencode-go/gemini-decision-1": {
+        "clean": 2.9041,
+        "defect": 2.9221,
+        "delta": -0.018
+      },
+      "opencode:opencode-go/jev-1.14": {
+        "clean": 3.1945,
+        "defect": 3.184,
+        "delta": 0.0105
+      }
+    },
+    {
+      "pair_id": "pair_0001",
+      "defect": "missing_empathy",
+      "scenario": "internet_outage",
+      "opencode:opencode-go/gemini-decision-1": {
+        "clean": 3.0416,
+        "defect": 2.6174,
+        "delta": 0.4242
+      },
+      "opencode:opencode-go/jev-1.14": {
+        "clean": 3.4185,
+        "defect": 2.7605,
+        "delta": 0.658
+      }
+    },
+    {
+      "pair_id": "pair_0002",
+      "defect": "wrong_policy",
+      "scenario": "tariff_change",
+      "opencode:opencode-go/gemini-decision-1": {
+        "clean": 2.8021,
+        "defect": 2.7381,
+        "delta": 0.064
+      },
+      "opencode:opencode-go/jev-1.14": {
+        "clean": 2.942,
+        "defect": 2.7785,
+        "delta": 0.1635
+      }
+    },
+    {
+      "pair_id": "pair_0003",
+      "defect": "premature_close",
+      "scenario": "device_installment",
+      "opencode:opencode-go/gemini-decision-1": {
+        "clean": 2.7633,
+        "defect": 2.2097,
+        "delta": 0.5536
+      },
+      "opencode:opencode-go/jev-1.14": {
+        "clean": 3.054,
+        "defect": 2.557,
+        "delta": 0.497
+      }
+    },
+    {
+      "pair_id": "pair_0004",
+      "defect": "overtalk",
+      "scenario": "cancellation_retention",
+      "opencode:opencode-go/gemini-decision-1": {
+        "clean": 2.6135,
+        "defect": 2.5012,
+        "delta": 0.1123
+      },
+      "opencode:opencode-go/jev-1.14": {
+        "clean": 2.7705,
+        "defect": 2.6955,
+        "delta": 0.075
+      }
+    },
+    {
+      "pair_id": "pair_0005",
+      "defect": "missing_verification",
+      "scenario": "number_portability",
+      "opencode:opencode-go/gemini-decision-1": {
+        "clean": 2.7272,
+        "defect": 2.5838,
+        "delta": 0.1434
+      },
+      "opencode:opencode-go/jev-1.14": {
+        "clean": 2.815,
+        "defect": 2.3785,
+        "delta": 0.4365
+      }
+    },
+    {
+      "pair_id": "pair_0006",
+      "defect": "missing_empathy",
+      "scenario": "roaming_charge",
+      "opencode:opencode-go/gemini-decision-1": {
+        "clean": 2.9139,
+        "defect": 2.387,
+        "delta": 0.5269
+      },
+      "opencode:opencode-go/jev-1.14": {
+        "clean": 3.2325,
+        "defect": 2.463,
+        "delta": 0.7695
+      }
+    },
+    {
+      "pair_id": "pair_0007",
+      "defect": "wrong_policy",
+      "scenario": "sim_loss",
+      "opencode:opencode-go/gemini-decision-1": {
+        "clean": 2.6934,
+        "defect": 2.5855,
+        "delta": 0.1079
+      },
+      "opencode:opencode-go/jev-1.14": {
+        "clean": 2.9205,
+        "defect": 2.87,
+        "delta": 0.0505
+      }
+    },
+    {
+      "pair_id": "pair_0008",
+      "defect": "premature_close",
+      "scenario": "payment_arrangement",
+      "opencode:opencode-go/gemini-decision-1": {
+        "clean": 2.8177,
+        "defect": 1.9588,
+        "delta": 0.8589
+      },
+      "opencode:opencode-go/jev-1.14": {
+        "clean": 3.019,
+        "defect": 2.249,
+        "delta": 0.77
+      }
+    },
+    {
+      "pair_id": "pair_0009",
+      "defect": "overtalk",
+      "scenario": "fair_usage",
+      "opencode:opencode-go/gemini-decision-1": {
+        "clean": 2.7241,
+        "defect": 2.5347,
+        "delta": 0.1894
+      },
+      "opencode:opencode-go/jev-1.14": {
+        "clean": 2.9155,
+        "defect": 2.595,
+        "delta": 0.3205
+      }
+    },
+    {
+      "pair_id": "pair_0010",
+      "defect": "missing_verification",
+      "scenario": "device_warranty",
+      "opencode:opencode-go/gemini-decision-1": {
+        "clean": 2.8949,
+        "defect": 2.2776,
+        "delta": 0.6173
+      },
+      "opencode:opencode-go/jev-1.14": {
+        "clean": 3.0715,
+        "defect": 2.2685,
+        "delta": 0.803
+      }
+    },
+    {
+      "pair_id": "pair_0011",
+      "defect": "missing_empathy",
+      "scenario": "e_invoice",
+      "opencode:opencode-go/gemini-decision-1": {
+        "clean": 2.9527,
+        "defect": 2.3782,
+        "delta": 0.5745
+      },
+      "opencode:opencode-go/jev-1.14": {
+        "clean": 3.0995,
+        "defect": 2.234,
+        "delta": 0.8655
+      }
+    },
+    {
+      "pair_id": "pair_0012",
+      "defect": "wrong_policy",
+      "scenario": "complaint_escalation",
+      "opencode:opencode-go/gemini-decision-1": {
+        "clean": 3.0569,
+        "defect": 2.8896,
+        "delta": 0.1673
+      },
+      "opencode:opencode-go/jev-1.14": {
+        "clean": 3.0135,
+        "defect": 2.983,
+        "delta": 0.0305
+      }
+    },
+    {
+      "pair_id": "pair_0013",
+      "defect": "premature_close",
+      "scenario": "vulnerable_customer",
+      "opencode:opencode-go/gemini-decision-1": {
+        "clean": 3.036,
+        "defect": 2.5273,
+        "delta": 0.5087
+      },
+      "opencode:opencode-go/jev-1.14": {
+        "clean": 2.835,
+        "defect": 2.1775,
+        "delta": 0.6575
+      }
+    },
+    {
+      "pair_id": "pair_0014",
+      "defect": "overtalk",
+      "scenario": "billing_dispute",
+      "opencode:opencode-go/gemini-decision-1": {
+        "clean": 2.9041,
+        "defect": 2.8902,
+        "delta": 0.0139
+      },
+      "opencode:opencode-go/jev-1.14": {
+        "clean": 3.181,
+        "defect": 3.049,
+        "delta": 0.132
+      }
+    },
+    {
+      "pair_id": "pair_0015",
+      "defect": "missing_verification",
+      "scenario": "internet_outage",
+      "opencode:opencode-go/gemini-decision-1": {
+        "clean": 3.0416,
+        "defect": 2.7686,
+        "delta": 0.273
+      },
+      "opencode:opencode-go/jev-1.14": {
+        "clean": 3.4115,
+        "defect": 2.9885,
+        "delta": 0.423
+      }
+    },
+    {
+      "pair_id": "pair_0016",
+      "defect": "missing_empathy",
+      "scenario": "tariff_change",
+      "opencode:opencode-go/gemini-decision-1": {
+        "clean": 2.8021,
+        "defect": 2.439,
+        "delta": 0.3631
+      },
+      "opencode:opencode-go/jev-1.14": {
+        "clean": 2.949,
+        "defect": 2.418,
+        "delta": 0.531
+      }
+    },
+    {
+      "pair_id": "pair_0017",
+      "defect": "wrong_policy",
+      "scenario": "device_installment",
+      "opencode:opencode-go/gemini-decision-1": {
+        "clean": 2.7633,
+        "defect": 2.5898,
+        "delta": 0.1735
+      },
+      "opencode:opencode-go/jev-1.14": {
+        "clean": 3.068,
+        "defect": 3.0665,
+        "delta": 0.0015
+      }
+    },
+    {
+      "pair_id": "pair_0018",
+      "defect": "premature_close",
+      "scenario": "cancellation_retention",
+      "opencode:opencode-go/gemini-decision-1": {
+        "clean": 2.6135,
+        "defect": 1.7936,
+        "delta": 0.8199
+      },
+      "opencode:opencode-go/jev-1.14": {
+        "clean": 2.7765,
+        "defect": 1.9065,
+        "delta": 0.87
+      }
+    },
+    {
+      "pair_id": "pair_0019",
+      "defect": "overtalk",
+      "scenario": "number_portability",
+      "opencode:opencode-go/gemini-decision-1": {
+        "clean": 2.7272,
+        "defect": 2.4838,
+        "delta": 0.2434
+      },
+      "opencode:opencode-go/jev-1.14": {
+        "clean": 2.7595,
+        "defect": 2.5665,
+        "delta": 0.193
+      }
+    },
+    {
+      "pair_id": "pair_0020",
+      "defect": "missing_verification",
+      "scenario": "roaming_charge",
+      "opencode:opencode-go/gemini-decision-1": {
+        "clean": 2.9139,
+        "defect": 2.3877,
+        "delta": 0.5262
+      },
+      "opencode:opencode-go/jev-1.14": {
+        "clean": 3.2615,
+        "defect": 2.508,
+        "delta": 0.7535
+      }
+    },
+    {
+      "pair_id": "pair_0021",
+      "defect": "missing_empathy",
+      "scenario": "sim_loss",
+      "opencode:opencode-go/gemini-decision-1": {
+        "clean": 2.6934,
+        "defect": 2.3052,
+        "delta": 0.3882
+      },
+      "opencode:opencode-go/jev-1.14": {
+        "clean": 2.9195,
+        "defect": 2.32,
+        "delta": 0.5995
+      }
+    },
+    {
+      "pair_id": "pair_0022",
+      "defect": "wrong_policy",
+      "scenario": "payment_arrangement",
+      "opencode:opencode-go/gemini-decision-1": {
+        "clean": 2.8177,
+        "defect": 2.7803,
+        "delta": 0.0374
+      },
+      "opencode:opencode-go/jev-1.14": {
+        "clean": 3.039,
+        "defect": 3.006,
+        "delta": 0.033
+      }
+    },
+    {
+      "pair_id": "pair_0023",
+      "defect": "premature_close",
+      "scenario": "fair_usage",
+      "opencode:opencode-go/gemini-decision-1": {
+        "clean": 2.7241,
+        "defect": 1.8517,
+        "delta": 0.8724
+      },
+      "opencode:opencode-go/jev-1.14": {
+        "clean": 2.8955,
+        "defect": 2.2145,
+        "delta": 0.681
+      }
+    },
+    {
+      "pair_id": "pair_0024",
+      "defect": "overtalk",
+      "scenario": "device_warranty",
+      "opencode:opencode-go/gemini-decision-1": {
+        "clean": 2.8949,
+        "defect": 2.5854,
+        "delta": 0.3095
+      },
+      "opencode:opencode-go/jev-1.14": {
+        "clean": 3.083,
+        "defect": 2.7845,
+        "delta": 0.2985
+      }
+    },
+    {
+      "pair_id": "pair_0025",
+      "defect": "missing_verification",
+      "scenario": "e_invoice",
+      "opencode:opencode-go/gemini-decision-1": {
+        "clean": 2.9527,
+        "defect": 2.415,
+        "delta": 0.5377
+      },
+      "opencode:opencode-go/jev-1.14": {
+        "clean": 3.1125,
+        "defect": 2.2865,
+        "delta": 0.826
+      }
+    },
+    {
+      "pair_id": "pair_0026",
+      "defect": "missing_empathy",
+      "scenario": "complaint_escalation",
+      "opencode:opencode-go/gemini-decision-1": {
+        "clean": 3.0569,
+        "defect": 2.4305,
+        "delta": 0.6264
+      },
+      "opencode:opencode-go/jev-1.14": {
+        "clean": 3.021,
+        "defect": 2.1485,
+        "delta": 0.8725
+      }
+    },
+    {
+      "pair_id": "pair_0027",
+      "defect": "wrong_policy",
+      "scenario": "vulnerable_customer",
+      "opencode:opencode-go/gemini-decision-1": {
+        "clean": 3.036,
+        "defect": 2.9888,
+        "delta": 0.0472
+      },
+      "opencode:opencode-go/jev-1.14": {
+        "clean": 2.846,
+        "defect": 2.8495,
+        "delta": -0.0035
+      }
+    },
+    {
+      "pair_id": "pair_0028",
+      "defect": "premature_close",
+      "scenario": "billing_dispute",
+      "opencode:opencode-go/gemini-decision-1": {
+        "clean": 2.9041,
+        "defect": 1.7619,
+        "delta": 1.1422
+      },
+      "opencode:opencode-go/jev-1.14": {
+        "clean": 3.1905,
+        "defect": 1.8855,
+        "delta": 1.305
+      }
+    },
+    {
+      "pair_id": "pair_0029",
+      "defect": "overtalk",
+      "scenario": "internet_outage",
+      "opencode:opencode-go/gemini-decision-1": {
+        "clean": 3.0416,
+        "defect": 2.7223,
+        "delta": 0.3193
+      },
+      "opencode:opencode-go/jev-1.14": {
+        "clean": 3.4275,
+        "defect": 3.2255,
+        "delta": 0.202
+      }
+    },
+    {
+      "pair_id": "pair_0030",
+      "defect": "missing_verification",
+      "scenario": "tariff_change",
+      "opencode:opencode-go/gemini-decision-1": {
+        "clean": 2.8021,
+        "defect": 2.5344,
+        "delta": 0.2677
+      },
+      "opencode:opencode-go/jev-1.14": {
+        "clean": 2.954,
+        "defect": 2.3895,
+        "delta": 0.5645
+      }
+    },
+    {
+      "pair_id": "pair_0031",
+      "defect": "missing_empathy",
+      "scenario": "device_installment",
+      "opencode:opencode-go/gemini-decision-1": {
+        "clean": 2.7633,
+        "defect": 2.2119,
+        "delta": 0.5514
+      },
+      "opencode:opencode-go/jev-1.14": {
+        "clean": 3.0705,
+        "defect": 2.428,
+        "delta": 0.6425
+      }
+    },
+    {
+      "pair_id": "pair_0032",
+      "defect": "wrong_policy",
+      "scenario": "cancellation_retention",
+      "opencode:opencode-go/gemini-decision-1": {
+        "clean": 2.6135,
+        "defect": 2.4498,
+        "delta": 0.1637
+      },
+      "opencode:opencode-go/jev-1.14": {
+        "clean": 2.747,
+        "defect": 2.7685,
+        "delta": -0.0215
+      }
+    },
+    {
+      "pair_id": "pair_0033",
+      "defect": "premature_close",
+      "scenario": "number_portability",
+      "opencode:opencode-go/gemini-decision-1": {
+        "clean": 2.7272,
+        "defect": 2.0808,
+        "delta": 0.6464
+      },
+      "opencode:opencode-go/jev-1.14": {
+        "clean": 2.7845,
+        "defect": 2.362,
+        "delta": 0.4225
+      }
+    },
+    {
+      "pair_id": "pair_0034",
+      "defect": "overtalk",
+      "scenario": "roaming_charge",
+      "opencode:opencode-go/gemini-decision-1": {
+        "clean": 2.9139,
+        "defect": 2.4439,
+        "delta": 0.47
+      },
+      "opencode:opencode-go/jev-1.14": {
+        "clean": 3.2515,
+        "defect": 2.979,
+        "delta": 0.2725
+      }
+    },
+    {
+      "pair_id": "pair_0035",
+      "defect": "missing_verification",
+      "scenario": "sim_loss",
+      "opencode:opencode-go/gemini-decision-1": {
+        "clean": 2.6934,
+        "defect": 2.1357,
+        "delta": 0.5577
+      },
+      "opencode:opencode-go/jev-1.14": {
+        "clean": 2.928,
+        "defect": 1.7935,
+        "delta": 1.1345
+      }
+    },
+    {
+      "pair_id": "pair_0036",
+      "defect": "missing_empathy",
+      "scenario": "payment_arrangement",
+      "opencode:opencode-go/gemini-decision-1": {
+        "clean": 2.8177,
+        "defect": 2.1556,
+        "delta": 0.6621
+      },
+      "opencode:opencode-go/jev-1.14": {
+        "clean": 2.9925,
+        "defect": 1.9965,
+        "delta": 0.996
+      }
+    },
+    {
+      "pair_id": "pair_0037",
+      "defect": "wrong_policy",
+      "scenario": "fair_usage",
+      "opencode:opencode-go/gemini-decision-1": {
+        "clean": 2.7241,
+        "defect": 2.5999,
+        "delta": 0.1242
+      },
+      "opencode:opencode-go/jev-1.14": {
+        "clean": 2.873,
+        "defect": 2.9105,
+        "delta": -0.0375
+      }
+    },
+    {
+      "pair_id": "pair_0038",
+      "defect": "premature_close",
+      "scenario": "device_warranty",
+      "opencode:opencode-go/gemini-decision-1": {
+        "clean": 2.8949,
+        "defect": 2.2734,
+        "delta": 0.6215
+      },
+      "opencode:opencode-go/jev-1.14": {
+        "clean": 3.081,
+        "defect": 2.3795,
+        "delta": 0.7015
+      }
+    },
+    {
+      "pair_id": "pair_0039",
+      "defect": "overtalk",
+      "scenario": "e_invoice",
+      "opencode:opencode-go/gemini-decision-1": {
+        "clean": 2.9527,
+        "defect": 2.4106,
+        "delta": 0.5421
+      },
+      "opencode:opencode-go/jev-1.14": {
+        "clean": 3.084,
+        "defect": 2.784,
+        "delta": 0.3
+      }
+    }
+  ],
+  "caveat": "Synthetic injected-defect labels and model-to-model only. Full-dialogue transcripts; not human validation and not real-world performance."
+}
