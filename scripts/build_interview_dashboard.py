@@ -106,9 +106,7 @@ def build_data() -> dict:
                 meta[pair_id]["scenario"], meta[pair_id]["scenario"]
             ),
             "defect": meta[pair_id]["defect"],
-            "defect_label": DEFECT_LABELS.get(
-                meta[pair_id]["defect"], meta[pair_id]["defect"]
-            ),
+            "defect_label": DEFECT_LABELS.get(meta[pair_id]["defect"], meta[pair_id]["defect"]),
             "models": {},
         }
         for model in MODEL_KEYS:
@@ -182,9 +180,7 @@ def build_data() -> dict:
         "gemini": local_vs[
             "local:/models/Qwen3.5-4B.Q4_K_M.gguf vs opencode:opencode-go/gemini-decision-1"
         ],
-        "jev": local_vs[
-            "local:/models/Qwen3.5-4B.Q4_K_M.gguf vs opencode:opencode-go/jev-1.14"
-        ],
+        "jev": local_vs["local:/models/Qwen3.5-4B.Q4_K_M.gguf vs opencode:opencode-go/jev-1.14"],
     }
 
     stability = {
