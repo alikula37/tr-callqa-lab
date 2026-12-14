@@ -25,6 +25,7 @@ def main() -> int:
     parser.add_argument("--model", default="small")
     parser.add_argument("--device", default="cpu")
     parser.add_argument("--compute-type", default="int8")
+    parser.add_argument("--cpu-threads", type=int, default=0)
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args()
 
@@ -37,6 +38,7 @@ def main() -> int:
         model_size=args.model,
         device=args.device,
         compute_type=args.compute_type,
+        cpu_threads=args.cpu_threads,
     )
     results = []
     for row in rows:

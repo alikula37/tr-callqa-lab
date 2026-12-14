@@ -15,6 +15,7 @@ class FasterWhisperASR:
         compute_type: str = "int8",
         language: str = "tr",
         beam_size: int = 5,
+        cpu_threads: int = 0,
     ) -> None:
         try:
             from faster_whisper import WhisperModel
@@ -24,11 +25,10 @@ class FasterWhisperASR:
         self.model_size = model_size
         self.language = language
         self.beam_size = beam_size
-        self.model = WhisperModel(
-            model_size,
-            device=device,
-            compute_type=compute_type,
-        )
+        model_kwargs = {"device": device, "compute_type": compute_type}
+        if cpu_threads:
+            model_kwargs["cpu_threads"] = cpu_threads
+        self.model = WhisperModel(model_size, **model_kwargs)
 
     def transcribe(self, audio_path: str | Path) -> ASRResult:
         segments, info = self.model.transcribe(
