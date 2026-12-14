@@ -104,3 +104,21 @@ def test_rater_export_hides_defects(tmp_path) -> None:
     row = json.loads(path.read_text(encoding="utf-8").splitlines()[0])
     assert "defects" not in row
     assert "transcript" in row
+
+
+def test_build_tasks_accepts_call_dataclass() -> None:
+    from tr_callqa.data.schema import Call, Turn
+
+    call = Call(
+        call_id="c2",
+        scenario="billing_dispute",
+        domain="billing",
+        language="tr",
+        turns=[
+            Turn(role="customer", text="Faturam yüksek."),
+            Turn(role="agent", text="Hemen bakıyorum."),
+        ],
+    )
+    tasks = build_response_tasks(call)
+    assert len(tasks) == 1
+    assert tasks[0].call_id == "c2"

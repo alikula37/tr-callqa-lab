@@ -90,8 +90,9 @@ These are **synthetic baseline** results, not real-world performance.
 |---|---|
 | Unit/integration tests | 150+ passing |
 | CI | lint, format, tests, lockfile, build |
-| Compliance baseline, 60 synthetic calls (38 clean), call level | clean flagged **0/38**; `missing_verification` **5/6**; `wrong_policy` **3/3** |
-| Compliance baseline, 231 response tasks | clean flagged **0/152** |
+| Clean-call false positives | **0/38** call level; **0/152** task level |
+| Injected `missing_verification` recall | **5/6** calls |
+| Injected `wrong_policy` recall | **3/3** calls |
 | E1 judge validation | harness only; mock status `plumbing`, `valid_for_inference=false` |
 | E2/E3 prompt/RAG | harness only; mock status `plumbing` |
 | Real ASR WER | not yet run |
@@ -99,6 +100,17 @@ These are **synthetic baseline** results, not real-world performance.
 | DPO/LoRA/activation steering | math/scaffold only; no model training |
 
 The compliance numbers come from the repository's own **injected defects**. They show that the baseline can recover the injector's signal; they are not evidence of performance on real calls.
+
+### Reproduce the compliance numbers
+
+```bash
+python scripts/generate_calls.py --n 60 --seed 14 --out /tmp/calls
+python scripts/export_annotation_tasks.py --calls /tmp/calls/calls.jsonl --out /tmp/tasks.jsonl
+python scripts/check_compliance.py --input /tmp/calls/calls.jsonl --kind calls
+python scripts/check_compliance.py --input /tmp/tasks.jsonl --kind tasks
+```
+
+The same summary is tracked in [`docs/results/compliance_v0.1.0.json`](results/compliance_v0.1.0.json).
 
 ## 7. Reproducibility
 

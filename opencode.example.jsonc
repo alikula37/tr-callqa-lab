@@ -6,9 +6,6 @@
         "type": "local",
         "command": ["uv", "run", "python", "-m", "tr_callqa.mcp_server"],
         "cwd": ".",
-        "environment": {
-          "CALLQA_DB": "data/processed/callqa.sqlite"
-        },
         "timeout": {
           "execution": 600000
         }

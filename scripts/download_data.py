@@ -120,6 +120,10 @@ def main() -> int:
         )
         for source in selected
     ]
+    if args.dry_run:
+        print("dry-run: no manifest written")
+        return 0
+
     record = args.out / "download_manifest.json"
     history = []
     if record.exists():

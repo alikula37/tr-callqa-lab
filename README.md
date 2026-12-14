@@ -35,7 +35,7 @@ A reproducible lab for measuring and steering the quality of Turkish call center
 | 5 | QA scorecard + compliance RAG | in progress (hardened baseline) |
 | 6 | Steering experiments (E2–E5) | in progress (harness + math) |
 | 7 | API + dashboard + MCP | done (local demo) |
-| 8 | Release + report | in progress (v0.1.0) |
+| 8 | Release + report | done (v0.1.0) |
 
 Phase notes live in [`docs/`](docs/). The technical report is [`docs/report.md`](docs/report.md). Start with [`docs/phase-0.md`](docs/phase-0.md) and follow the phases. Rater instructions are in [`docs/annotation-guide.md`](docs/annotation-guide.md).
 
@@ -57,10 +57,16 @@ python -m ruff check .
 Optional extras:
 
 ```bash
-uv sync --extra data --extra audio --extra asr --extra mcp --extra app
+uv sync --extra data --extra audio --extra asr --extra diarization --extra mcp --extra app
 ```
 
 ## Try it
+
+The API, dashboard, and MCP server need extras. From a fresh clone:
+
+```bash
+uv sync --extra app --extra mcp --extra diarization
+```
 
 ```bash
 # API
@@ -85,9 +91,10 @@ These are **synthetic baseline** numbers, not real-world performance:
 
 | Check | Result |
 |---|---|
-| Tests | 150+ passing; CI green |
-| Compliance baseline, 60 synthetic calls (38 clean), call level | clean flagged **0/38**; `missing_verification` **5/6**; `wrong_policy` **3/3** |
-| Compliance baseline, 231 response tasks | clean flagged **0/152** |
+| Tests | 160+ passing; CI green |
+| Clean-call false positives | **0/38** call level; **0/152** task level |
+| Injected `missing_verification` recall | **5/6** calls |
+| Injected `wrong_policy` recall | **3/3** calls |
 | E1/E2/E3 | harness only; mock runs are marked `plumbing` and `valid_for_inference=false` |
 
 The compliance numbers come from injected defects; they show the baseline recovers the injector's signal, not that it works on real calls. See [`docs/report.md`](docs/report.md) for limitations.
@@ -132,13 +139,19 @@ Three sources are explicitly excluded after review: `issai/Turkish_Speech_Corpus
 
 ## Local MCP
 
-[`opencode.example.jsonc`](opencode.example.jsonc) configures OpenCode to launch the local MCP server:
+[`opencode.example.jsonc`](opencode.example.jsonc) configures OpenCode to launch the local MCP server. The server object must sit under `mcp.servers`:
 
 ```jsonc
-"callqa": {
-  "type": "local",
-  "command": ["uv", "run", "python", "-m", "tr_callqa.mcp_server"],
-  "cwd": "."
+{
+  "mcp": {
+    "servers": {
+      "callqa": {
+        "type": "local",
+        "command": ["uv", "run", "python", "-m", "tr_callqa.mcp_server"],
+        "cwd": "."
+      }
+    }
+  }
 }
 ```
 

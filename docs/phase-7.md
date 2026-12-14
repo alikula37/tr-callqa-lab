@@ -41,10 +41,16 @@ Tools exposed:
 `opencode.example.jsonc` points OpenCode at the local stdio server:
 
 ```jsonc
-"callqa": {
-  "type": "local",
-  "command": ["uv", "run", "python", "-m", "tr_callqa.mcp_server"],
-  "cwd": "."
+{
+  "mcp": {
+    "servers": {
+      "callqa": {
+        "type": "local",
+        "command": ["uv", "run", "python", "-m", "tr_callqa.mcp_server"],
+        "cwd": "."
+      }
+    }
+  }
 }
 ```
 

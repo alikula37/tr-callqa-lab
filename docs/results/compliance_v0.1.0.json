@@ -1,0 +1,27 @@
+{
+  "label": "synthetic compliance baseline, v0.1.0",
+  "generated_at": "2026-12-14",
+  "seed": 14,
+  "n_calls": 60,
+  "clean_calls": 38,
+  "n_tasks": 231,
+  "call_level": {
+    "clean_flagged": 0,
+    "clean_total": 38,
+    "missing_verification_detected": 5,
+    "missing_verification_injected": 6,
+    "wrong_policy_detected": 3,
+    "wrong_policy_injected": 3
+  },
+  "task_level": {
+    "clean_flagged": 0,
+    "clean_total": 152
+  },
+  "reproduce": [
+    "python scripts/generate_calls.py --n 60 --seed 14 --out /tmp/calls",
+    "python scripts/export_annotation_tasks.py --calls /tmp/calls/calls.jsonl --out /tmp/tasks.jsonl",
+    "python scripts/check_compliance.py --input /tmp/calls/calls.jsonl --kind calls",
+    "python scripts/check_compliance.py --input /tmp/tasks.jsonl --kind tasks"
+  ],
+  "caveat": "These are injected-defect results on synthetic data, not real-world performance."
+}

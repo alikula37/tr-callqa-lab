@@ -15,7 +15,7 @@ The lab needs a controlled cold start without real customer data. Synthetic call
 
 ## Decisions
 
-- Default audio is a deterministic tone, not a speech model. It exercises the pipeline without pretending to be a benchmark.
+- The default is **no audio**. `--audio-mode tone` is an explicit deterministic plumbing signal, not a speech model and not a benchmark.
 - Real speech can be plugged in through `WavClipTTS` or a future TTS adapter with a clear license.
 - Three sources are excluded: `issai/Turkish_Speech_Corpus` (YouTube-sourced), `veripazari/tr-full-dataset` (88-source re-license), and `Anilosan15/Synthetic_Turkish_TTS_Data` (TTS service terms/non-commercial ambiguity).
 - Defect injection is heuristic and labeled in `calls.jsonl`. It is not a substitute for human labels.

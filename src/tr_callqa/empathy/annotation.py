@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import json
-from dataclasses import asdict, dataclass, field
+from dataclasses import asdict, dataclass, field, is_dataclass
 from pathlib import Path
 
 from tr_callqa.empathy.rubric import EmpathyRubric
@@ -62,10 +62,17 @@ def _transcript(turns: list[dict], end: int | None = None) -> str:
     return "\n".join(f"{turn['role']}: {turn['text']}" for turn in selected)
 
 
+def _as_call_dict(call: dict | object) -> dict:
+    if is_dataclass(call):
+        return asdict(call)
+    return call  # type: ignore[return-value]
+
+
 def build_response_tasks(
-    call: dict,
+    call: dict | object,
     rubric_version: str = "empathy_v1",
 ) -> list[AnnotationTask]:
+    call = _as_call_dict(call)
     turns = call.get("turns", [])
     tasks: list[AnnotationTask] = []
     for index, turn in enumerate(turns):
@@ -95,7 +102,11 @@ def build_response_tasks(
     return tasks
 
 
-def build_call_task(call: dict, rubric_version: str = "empathy_v1") -> AnnotationTask:
+def build_call_task(
+    call: dict | object,
+    rubric_version: str = "empathy_v1",
+) -> AnnotationTask:
+    call = _as_call_dict(call)
     turns = call.get("turns", [])
     return AnnotationTask(
         task_id=f"{call['call_id']}:call",

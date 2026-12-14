@@ -294,7 +294,7 @@ def main() -> int:
     metrics: dict = {
         "run_id": run_id,
         "status": "plumbing" if is_mock else "experimental",
-        "valid_for_inference": not is_mock,
+        "valid_for_inference": False,
         "judge": rows[0]["judge"] if rows else args.judge,
         "n_tasks": len(tasks),
         "n_judged": len(rows),
@@ -321,6 +321,9 @@ def main() -> int:
             for task_id, raters in human.items()
             if task_id in by_task and by_task[task_id]["overall"] is not None
         ]
+        metrics["valid_for_inference"] = bool(
+            not is_mock and human_reliability_ok and len(paired) >= 10
+        )
         judge_scores = [float(row["overall"]) for row, _ in paired]
         human_scores = [float(value) for _, value in paired]
         confidences = [float(row["confidence"]) for row, _ in paired]
