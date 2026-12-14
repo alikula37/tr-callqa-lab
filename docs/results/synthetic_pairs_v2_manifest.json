@@ -1,0 +1,32 @@
+{
+  "created_at": "2026-12-14T20:16:44.026882+00:00",
+  "seed": 2026,
+  "n_pairs": 120,
+  "n_calls": 240,
+  "defects": {
+    "missing_verification": 24,
+    "missing_empathy": 24,
+    "wrong_policy": 24,
+    "premature_close": 24,
+    "overtalk": 24
+  },
+  "scenarios": {
+    "billing_dispute": 9,
+    "internet_outage": 9,
+    "tariff_change": 9,
+    "device_installment": 9,
+    "cancellation_retention": 9,
+    "number_portability": 9,
+    "roaming_charge": 9,
+    "sim_loss": 9,
+    "payment_arrangement": 8,
+    "fair_usage": 8,
+    "device_warranty": 8,
+    "e_invoice": 8,
+    "complaint_escalation": 8,
+    "vulnerable_customer": 8
+  },
+  "out": "data\\processed\\synthetic_pairs_v2\\pairs.jsonl",
+  "valid_for_inference": false,
+  "status": "synthetic_dataset_manifest"
+}

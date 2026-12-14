@@ -1,0 +1,331 @@
+{
+  "label": "expanded 120-pair synthetic decision + compliance experiment",
+  "generated_at": "2026-12-14T20:31:34.100147+00:00",
+  "status": "synthetic_only_not_human_validation",
+  "valid_for_inference": false,
+  "n_pairs": 120,
+  "n_calls": 240,
+  "seed": 2026,
+  "single_models": {
+    "gemini": {
+      "n_pairs": 120,
+      "detected": 115,
+      "detection_rate": 0.9583,
+      "wilson_95": [
+        0.9062,
+        0.9821
+      ],
+      "mean_clean": 2.8499,
+      "mean_defect": 2.4325,
+      "mean_delta": 0.4174,
+      "dev_detected": 58,
+      "test_detected": 57,
+      "missed_pairs": [
+        "pair_0000",
+        "pair_0047",
+        "pair_0070",
+        "pair_0112",
+        "pair_0117"
+      ],
+      "by_defect": {
+        "missing_empathy": {
+          "label": "Empati eksikliği",
+          "detected": 24,
+          "total": 24,
+          "rate": 1.0
+        },
+        "missing_verification": {
+          "label": "Kimlik doğrulama yok",
+          "detected": 22,
+          "total": 24,
+          "rate": 0.9167
+        },
+        "overtalk": {
+          "label": "Aşırı konuşma",
+          "detected": 24,
+          "total": 24,
+          "rate": 1.0
+        },
+        "premature_close": {
+          "label": "Erken kapatma",
+          "detected": 24,
+          "total": 24,
+          "rate": 1.0
+        },
+        "wrong_policy": {
+          "label": "Yanlış politika",
+          "detected": 21,
+          "total": 24,
+          "rate": 0.875
+        }
+      }
+    },
+    "jev": {
+      "n_pairs": 120,
+      "detected": 111,
+      "detection_rate": 0.925,
+      "wilson_95": [
+        0.8636,
+        0.96
+      ],
+      "mean_clean": 3.0236,
+      "mean_defect": 2.556,
+      "mean_delta": 0.4676,
+      "dev_detected": 56,
+      "test_detected": 55,
+      "missed_pairs": [
+        "pair_0007",
+        "pair_0012",
+        "pair_0027",
+        "pair_0037",
+        "pair_0067",
+        "pair_0070",
+        "pair_0082",
+        "pair_0087",
+        "pair_0107"
+      ],
+      "by_defect": {
+        "missing_empathy": {
+          "label": "Empati eksikliği",
+          "detected": 24,
+          "total": 24,
+          "rate": 1.0
+        },
+        "missing_verification": {
+          "label": "Kimlik doğrulama yok",
+          "detected": 23,
+          "total": 24,
+          "rate": 0.9583
+        },
+        "overtalk": {
+          "label": "Aşırı konuşma",
+          "detected": 24,
+          "total": 24,
+          "rate": 1.0
+        },
+        "premature_close": {
+          "label": "Erken kapatma",
+          "detected": 24,
+          "total": 24,
+          "rate": 1.0
+        },
+        "wrong_policy": {
+          "label": "Yanlış politika",
+          "detected": 16,
+          "total": 24,
+          "rate": 0.6667
+        }
+      }
+    }
+  },
+  "mean_gemini_jev": {
+    "n_pairs": 120,
+    "detected": 114,
+    "detection_rate": 0.95,
+    "wilson_95": [
+      0.8952,
+      0.9769
+    ],
+    "mean_clean": 2.9368,
+    "mean_defect": 2.4942,
+    "mean_delta": 0.4425,
+    "dev_detected": 58,
+    "test_detected": 56,
+    "missed_pairs": [
+      "pair_0007",
+      "pair_0047",
+      "pair_0070",
+      "pair_0082",
+      "pair_0112",
+      "pair_0117"
+    ],
+    "by_defect": {
+      "missing_empathy": {
+        "label": "Empati eksikliği",
+        "detected": 24,
+        "total": 24,
+        "rate": 1.0
+      },
+      "missing_verification": {
+        "label": "Kimlik doğrulama yok",
+        "detected": 23,
+        "total": 24,
+        "rate": 0.9583
+      },
+      "overtalk": {
+        "label": "Aşırı konuşma",
+        "detected": 24,
+        "total": 24,
+        "rate": 1.0
+      },
+      "premature_close": {
+        "label": "Erken kapatma",
+        "detected": 24,
+        "total": 24,
+        "rate": 1.0
+      },
+      "wrong_policy": {
+        "label": "Yanlış politika",
+        "detected": 19,
+        "total": 24,
+        "rate": 0.7917
+      }
+    }
+  },
+  "coverage_overlap": {
+    "both": 44,
+    "judge_only": 70,
+    "compliance_only": 6,
+    "neither": 0
+  },
+  "compliance": {
+    "detected": 50,
+    "n_pairs": 120,
+    "detection_rate": 0.4167,
+    "wilson_95": [
+      0.3324,
+      0.5061
+    ],
+    "clean_flagged": 0,
+    "defect_flagged": 50,
+    "by_defect": {
+      "missing_empathy": {
+        "label": "Empati eksikliği",
+        "detected": 0,
+        "total": 24,
+        "rate": 0.0
+      },
+      "missing_verification": {
+        "label": "Kimlik doğrulama yok",
+        "detected": 22,
+        "total": 24,
+        "rate": 0.9167
+      },
+      "overtalk": {
+        "label": "Aşırı konuşma",
+        "detected": 4,
+        "total": 24,
+        "rate": 0.1667
+      },
+      "premature_close": {
+        "label": "Erken kapatma",
+        "detected": 0,
+        "total": 24,
+        "rate": 0.0
+      },
+      "wrong_policy": {
+        "label": "Yanlış politika",
+        "detected": 24,
+        "total": 24,
+        "rate": 1.0
+      }
+    }
+  },
+  "with_compliance": {
+    "mean_plus_compliance": {
+      "detected": 120,
+      "n_pairs": 120,
+      "detection_rate": 1.0,
+      "wilson_95": [
+        0.969,
+        1.0
+      ],
+      "missed_pairs": [],
+      "clean_flagged": 0
+    },
+    "gemini_plus_compliance": {
+      "detected": 120,
+      "n_pairs": 120,
+      "detection_rate": 1.0,
+      "wilson_95": [
+        0.969,
+        1.0
+      ],
+      "missed_pairs": [],
+      "clean_flagged": 0
+    },
+    "jev_plus_compliance": {
+      "detected": 120,
+      "n_pairs": 120,
+      "detection_rate": 1.0,
+      "wilson_95": [
+        0.969,
+        1.0
+      ],
+      "missed_pairs": [],
+      "clean_flagged": 0
+    }
+  },
+  "votes": {
+    "judge_majority_2_of_2": {
+      "detected": 107,
+      "n_pairs": 120,
+      "rate": 0.8917,
+      "wilson_95": [
+        0.8234,
+        0.9356
+      ]
+    },
+    "judge_any": {
+      "detected": 119,
+      "n_pairs": 120,
+      "rate": 0.9917,
+      "wilson_95": [
+        0.9543,
+        0.9985
+      ]
+    },
+    "system_majority_2_of_3": {
+      "detected": 119,
+      "n_pairs": 120,
+      "rate": 0.9917,
+      "wilson_95": [
+        0.9543,
+        0.9985
+      ]
+    },
+    "system_any": {
+      "detected": 120,
+      "n_pairs": 120,
+      "rate": 1.0,
+      "wilson_95": [
+        0.969,
+        1.0
+      ]
+    },
+    "system_consensus": {
+      "all_three_detect": 37,
+      "split": 83,
+      "all_three_miss": 0,
+      "coverage_auto": 0.3083,
+      "review_rate": 0.6917
+    }
+  },
+  "paired_errors": {
+    "both_judges_miss": [
+      "pair_0070"
+    ],
+    "gemini_only_miss": [
+      "pair_0000",
+      "pair_0047",
+      "pair_0112",
+      "pair_0117"
+    ],
+    "jev_only_miss": [
+      "pair_0007",
+      "pair_0012",
+      "pair_0027",
+      "pair_0037",
+      "pair_0067",
+      "pair_0082",
+      "pair_0087",
+      "pair_0107"
+    ]
+  },
+  "method": {
+    "mean": "mean of Gemini and Jev overall scores per task",
+    "compliance": "rule-based checker on the same pair calls",
+    "dev_test": "first 60 / last 60 pairs"
+  },
+  "caveat": "Synthetic injected-defect pairs only. Compliance rules and defects share the same generator; 0 clean flags is not a real clean-only false-positive estimate. Not human validation and not real-world performance."
+}

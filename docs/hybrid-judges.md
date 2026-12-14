@@ -66,6 +66,19 @@ The mean ensemble's only miss, `pair_0000`, is a `missing_verification` defect; 
 - It does **not** make a 3-model ensemble better than the best single model on raw count. Gemini + compliance is already 40/40. The ensemble's value is vendor independence and robustness when a model is unavailable or changes.
 - Human review remains part of the recommended design for split decisions.
 
+## Expanded sample (120 pairs)
+
+The experiment was repeated on **120 pairs / 240 calls** (seed 2026; 24 pairs per defect), with the two decision models and the rule layer. The local 4B was not expanded because CPU inference is too slow; it remains the 40-pair subset.
+
+| Strategy | 40 pairs | 120 pairs | 95% CI (120) |
+|---|---:|---:|---:|
+| Gemini | 39/40 | **115/120** | 90.6–98.2% |
+| Jev | 37/40 | **111/120** | 86.4–96.0% |
+| Mean | 39/40 | **114/120** | 89.5–97.7% |
+| Mean + compliance | 40/40 | **120/120** | 96.9–100% |
+
+Compliance alone: 50/120; 0/120 clean flags. Overlap: 6 only rule, 70 only judge, 44 both, 0 neither. The larger sample confirms the pattern: the mean does not beat the best single model, but the rule layer closes the remaining verification/policy gap. The same synthetic-generator caveat applies.
+
 ## Reproduce
 
 ```bash

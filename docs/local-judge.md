@@ -72,6 +72,7 @@ Qwen3.5 is a reasoning model. The adapter sends `chat_template_kwargs.enable_thi
 - Local detection by defect: **8/8** `missing_empathy`, **7/8** `missing_verification`, **7/8** `premature_close`, **5/8** `overtalk`, **3/8** `wrong_policy`.
 - The 20-pair subset gave 15/20 for the 4B, 19/20 for Gemini, and 20/20 for Jev; the 40-pair run is the primary result.
 - **Caveat:** the 4B has a larger mean clean−defect gap than Gemini on this set (0.431 vs 0.403) while detecting fewer pairs (30/40 vs 39/40). Mean delta alone is not a sufficient judge metric.
+- **v0.1.7 expansion:** the main decision-model + rule sample is 120 pairs; the local 4B was not expanded because 120-pair CPU inference is not practical on this host. The 40-pair local result remains a labeled subset.
 - **Pusula-9B Q3_K_M** (~4.68 GB) was downloaded and loaded successfully with `--jinja` on CPU. It needs more output budget than the 4B: 400 tokens truncates the JSON, so use at least 800. A single-pair smoke test scored clean **2.90** vs defect **3.00** on a `missing_verification` pair, i.e. no detection on that pair. A second pair was stopped because 9B prompt processing plus generation exceeds ~20 minutes per task on this host; it is not suitable for a 40-pair sweep.
 
 Pusula-9B server command:

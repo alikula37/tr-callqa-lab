@@ -1,5 +1,22 @@
 # Changelog
 
+## v0.1.7 — 2026-12-14
+
+### Added
+
+- Expanded main sample to **120 clean/defect pairs** (240 calls, seed 2026; 24 pairs per defect).
+- Gemini detects **115/120** (95.8%, 95% CI 90.6–98.2), Jev **111/120** (92.5%, CI 86.4–96.0), the mean **114/120** (95.0%, CI 89.5–97.7).
+- Rule-based compliance detects **50/120**; the union reaches **120/120** with **0/120** clean flags.
+- Overlap: 6 pairs only rule, 70 only judge, 44 both, 0 neither.
+- Dashboard **120 Çift** tab, 40-vs-120 comparison, confidence intervals, updated pitch/demo flow.
+- `scripts/evaluate_expanded_experiment.py`, `docs/results/expanded_decision_120pairs_v0.1.7.json`, `docs/results/synthetic_pairs_v2_manifest.json`.
+
+### Changed
+
+- The mean ensemble still does not beat the best single model; its value is vendor independence and coverage of individual blind spots.
+- Local 4B remains a 40-pair subset because 120-pair CPU inference is not practical on this host.
+- Version bumped to **0.1.7**.
+
 ## v0.1.6 — 2026-12-14
 
 ### Added

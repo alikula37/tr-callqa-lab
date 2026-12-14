@@ -77,7 +77,7 @@ def test_run_metadata_is_written(tmp_path) -> None:
     generate_calls(GenerateConfig(n_calls=1, seed=1, audio_mode="none"), tmp_path)
     metadata = json.loads((tmp_path / "run.json").read_text(encoding="utf-8"))
     assert metadata["config"]["n_calls"] == 1
-    assert metadata["package_version"] == "0.1.6"
+    assert metadata["package_version"] == "0.1.7"
     assert len(metadata["manifest_sha256"]) == 64
 
 

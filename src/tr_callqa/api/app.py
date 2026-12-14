@@ -38,7 +38,7 @@ class EmpathyTaskRequest(BaseModel):
 
 
 def create_app() -> FastAPI:
-    app = FastAPI(title="tr-callqa-lab", version="0.1.6")
+    app = FastAPI(title="tr-callqa-lab", version="0.1.7")
     empathy_rubric = load_rubric(EMPATHY_RUBRIC)
     qa_rubric = load_qa_rubric(QA_RUBRIC)
     retriever = default_retriever()

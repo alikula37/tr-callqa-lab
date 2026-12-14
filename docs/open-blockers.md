@@ -1,4 +1,4 @@
-# Open blockers (as of v0.1.6)
+# Open blockers (as of v0.1.7)
 
 These are the items that cannot be completed honestly on the current machine or without external data.
 
@@ -26,8 +26,9 @@ These are the items that cannot be completed honestly on the current machine or 
 ## 4. What is *not* blocked
 
 - 40-pair synthetic decision-model evaluation.
-- Local 4B evaluation on all 40 pairs (30/40 detection).
-- Hybrid judge ensemble and compliance-gated union (40/40 on the synthetic pairs).
+- Expanded 120-pair decision-model + rule evaluation.
+- Local 4B evaluation on a 40-pair subset (30/40 detection); full 120 is CPU-limited.
+- Hybrid judge ensemble and compliance-gated union (120/120 on the expanded synthetic pairs).
 - Prompt-variant and repeat-consistency checks.
 - Public read-speech ASR baselines with `small` and `large-v3-turbo`.
 - Rule-based compliance checks on synthetic calls.

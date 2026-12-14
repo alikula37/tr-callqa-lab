@@ -39,6 +39,7 @@ A reproducible lab for measuring and steering the quality of Turkish call center
 | 9 | v0.1.4 extensions | done (v0.1.4) |
 | 10 | v0.1.5 extensions | done (v0.1.5) |
 | 11 | v0.1.6 hybrid + dashboard | done (v0.1.6) |
+| 12 | v0.1.7 expanded 120-pair sample | done (v0.1.7) |
 
 Phase notes live in [`docs/`](docs/). The technical report is [`docs/report.md`](docs/report.md). Start with [`docs/phase-0.md`](docs/phase-0.md) and follow the phases. Open blockers (human labels, licensed ASR, 9B hardware) are tracked in [`docs/open-blockers.md`](docs/open-blockers.md). Rater instructions are in [`docs/annotation-guide.md`](docs/annotation-guide.md).
 
@@ -121,8 +122,10 @@ These are **synthetic baseline** numbers, not real-world performance:
 | Local Qwen3.5-4B Q4 judge | 4-pair turn-level **4/4**, delta **1.025**; 40-pair full-call **30/40**, delta **0.431**, including 3/8 `wrong_policy` misses |
 | Pusula-9B Q3 smoke | 1 pair: clean **2.90** vs defect **3.00**; no detection; 9B runs but is much slower |
 | Local 4B temperature 0.7 vs 0.0 (5 pairs) | mean abs diff **0.250**, max **0.600**, Spearman **0.676**; **3/15** attempts failed |
-| Hybrid judges (3-model mean) | **39/40**, delta **0.435**; covers all 3 Jev misses and 9/10 local misses; only `pair_0000` remains |
-| Hybrid + rule compliance | **40/40** on the synthetic pairs, **0/40** clean flags; Gemini+compliance also 40/40 |
+| Hybrid judges (3-model mean, 40 pairs) | **39/40**, delta **0.435**; covers all 3 Jev misses and 9/10 local misses; only `pair_0000` remains |
+| Hybrid + rule compliance (40 pairs) | **40/40** on the synthetic pairs, **0/40** clean flags; Gemini+compliance also 40/40 |
+| Expanded decision set (120 pairs) | Gemini **115/120** (95.8%, CI 90.6–98.2); Jev **111/120** (92.5%, CI 86.4–96.0); mean **114/120** |
+| Expanded + rule compliance | **120/120**, **0/120** clean flags; 6 pairs only rule, 70 only judge, 44 both, 0 neither |
 
 The compliance numbers come from injected defects; they show the baseline recovers the injector's signal, not that it works on real calls. See [`docs/report.md`](docs/report.md) for limitations. Hybrid details and caveats are in [`docs/hybrid-judges.md`](docs/hybrid-judges.md).
 

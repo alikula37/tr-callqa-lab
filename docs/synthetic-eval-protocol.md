@@ -107,6 +107,22 @@ Detection by defect type (mean clean−defect delta):
 
 Artifact: `docs/results/pair_judge_decision_v0.1.3.json`. Rows are reproducible with `scripts/run_pair_judge.py` and `scripts/analyze_pair_judge.py`.
 
+## Expanded sample (120 pairs, v0.1.7)
+
+The decision-model and rule-layer experiment was repeated on **120 pairs / 240 calls** (seed 2026; 24 pairs per defect):
+
+| Strategy | Detected | Rate | 95% CI |
+|---|---:|---:|---:|
+| Gemini | 115/120 | 95.8% | 90.6–98.2% |
+| Jev | 111/120 | 92.5% | 86.4–96.0% |
+| Mean | 114/120 | 95.0% | 89.5–97.7% |
+| Mean + compliance | **120/120** | **100%** | 96.9–100% |
+
+- Compliance alone: 50/120; 0/120 clean flags.
+- Overlap: 6 only rule, 70 only judge, 44 both, 0 neither.
+- The mean still does not beat the best single model; the rule layer closes the remaining verification/policy gap.
+- The local 4B remains a 40-pair subset because 120-pair CPU inference is not practical on this host.
+
 ## Local judge full-call comparison (40 pairs)
 
 The local Qwen3.5-4B Q4 judge scored all **40 pairs (80 tasks)** with the same single-slot configuration, so all three models are compared on exactly the same tasks:
