@@ -1,3 +1,3 @@
 """Turkish call center QA and empathy evaluation lab."""
 
-__version__ = "0.1.3"
+__version__ = "0.1.4"
