@@ -25,6 +25,10 @@ python -m pytest -q
 
 The mock run must produce `wer=0`, `cer=0`, `entity_recall=1` because the mock returns the reference text. That is a plumbing check, not a model result.
 
+## First public ASR run
+
+Eight public Turkish utterances (`atasoglu/turkish-emotional-speech-11h`) are transcribed with `faster-whisper small` in Docker. See `docs/asr-baseline.md` and `docs/results/asr_baseline_v0.1.3.json` when the run completes. This is read speech, not call-center telephony.
+
 ## Open items
 
 - Run `faster-whisper` on real Turkish speech (for example, a small licensed clip set) and record WER/CER/entity recall.
