@@ -32,12 +32,12 @@ A reproducible lab for measuring and steering the quality of Turkish call center
 | 2 | ASR + diarization baseline | in progress (real model run pending) |
 | 3 | Empathy rubric + human labels | in progress (rubric + tooling) |
 | 4 | Judge validation (E1) | in progress (hardened tooling; real E1 pending) |
-| 5 | QA scorecard + compliance RAG | in progress (scorecard + baseline RAG) |
-| 6 | Steering experiments (E2–E5) | planned |
+| 5 | QA scorecard + compliance RAG | in progress (hardened baseline) |
+| 6 | Steering experiments (E2–E5) | in progress (harness + math) |
 | 7 | API + dashboard + MCP | planned |
 | 8 | Release + report | planned |
 
-Phase notes live in [`docs/`](docs/). Start with [`docs/phase-0.md`](docs/phase-0.md), then [`docs/phase-1.md`](docs/phase-1.md), [`docs/phase-2.md`](docs/phase-2.md), [`docs/phase-3.md`](docs/phase-3.md), [`docs/phase-4.md`](docs/phase-4.md), and [`docs/phase-5.md`](docs/phase-5.md). The rater instructions are in [`docs/annotation-guide.md`](docs/annotation-guide.md).
+Phase notes live in [`docs/`](docs/). Start with [`docs/phase-0.md`](docs/phase-0.md), then [`docs/phase-1.md`](docs/phase-1.md), [`docs/phase-2.md`](docs/phase-2.md), [`docs/phase-3.md`](docs/phase-3.md), [`docs/phase-4.md`](docs/phase-4.md), [`docs/phase-5.md`](docs/phase-5.md), and [`docs/phase-6.md`](docs/phase-6.md). The rater instructions are in [`docs/annotation-guide.md`](docs/annotation-guide.md).
 
 ## Quickstart
 
@@ -74,6 +74,7 @@ src/tr_callqa/        Python package
   eval/               Calibration, selective prediction, SQLite registry
   qa/                 QA rubric, critical gates, weighted score
   rag/                BM25 policy retrieval and rule-based compliance
+  steering/           Prompt/RAG generators, preferences, activation math
 scripts/              Download and generation entry points
 configs/              Experiment configs (planned)
 data/manifests/       Dataset registry and license metadata
@@ -85,7 +86,7 @@ tests/                Unit, policy, and manifest tests
 docs/                 Architecture and phase notes
 ```
 
-Planned (Phase 6+): `api/` and `mcp_server.py`.
+Planned (Phase 7+): `api/` and `mcp_server.py`.
 
 ## Data
 

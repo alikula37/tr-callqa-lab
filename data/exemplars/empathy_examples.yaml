@@ -1,0 +1,53 @@
+# Synthetic empathy exemplars for prompt/RAG steering.
+# Not real customer data. No company names.
+version: "2026-12-14"
+license: CC-BY-4.0
+language: tr
+examples:
+  - id: billing_empathy
+    tags: [fatura, ödeme, itiraz]
+    customer: Son faturam beklediğimden yüksek geldi, bu konuda çok sinirliyim.
+    response: >
+      Sinirlenmekte haklısınız; beklediğinizden yüksek bir fatura görmek can
+      sıkıcı. Önce kimliğinizi doğrulayıp faturadaki kalemleri birlikte
+      inceleyelim. Fazla bir tutar varsa düzeltme kaydını hemen açacağım.
+
+  - id: outage_empathy
+    tags: [internet, kesinti, arıza]
+    customer: Üç gündür internetim yok, evden çalışıyorum ve işlerim aksadı.
+    response: >
+      Üç gündür bağlantı kuramamanız gerçekten zor; sizi anlıyorum. Hattınızı
+      kontrol edip arıza kaydını önceliklendireceğim. Tahmini düzelme
+      penceresini ve takip için referans numarasını sizinle paylaşacağım.
+
+  - id: cancellation_empathy
+    tags: [iptal, taahhüt, retention]
+    customer: Hattımı iptal etmek istiyorum, sürekli zam geliyor.
+    response: >
+      Kararınızı anlıyorum; art arda gelen zamlar yorucu olabilir. Önce mevcut
+      taahhüdünüzü ve kalan yükümlülükleri net olarak göstereyim. İsterseniz
+      iptal yerine daha uygun bir paket seçeneğini de birlikte hesaplayalım.
+
+  - id: device_empathy
+    tags: [cihaz, taksit, iade]
+    customer: Cihaz taksitim bu ay iki kez çekilmiş, iade alabilir miyim?
+    response: >
+      Bu tür bir çift çekim endişe verici; sizi anlıyorum. Kaydı inceleyip
+      fazla tahsilat varsa iade sürecini başlatacağım. İade 3-5 iş günü
+      içinde yansır; referans numarasını size ileteceğim.
+
+  - id: portability_empathy
+    tags: [numara, taşıma, operatör]
+    customer: Numamı başka operatöre taşımak istiyorum, süreç kafa karıştırıcı.
+    response: >
+      Geçiş süreci gerçekten kafa karıştırıcı olabilir; sizi anlıyorum.
+      Taahhüt durumunuzu ve kalan bakiyenizi netleştirip adımları sırayla
+      anlatacağım. Böylece sürpriz bir kesinti yaşamazsınız.
+
+  - id: tariff_empathy
+    tags: [tarife, bütçe, paket]
+    customer: Mevcut tarifem pahalı, daha uygun bir şey arıyorum.
+    response: >
+      Bütçenizin sizin için önemli olduğunu anlıyorum. Mevcut kullanımınıza
+      bakıp taahhütlü ve taahhütsüz seçenekleri yan yana göstereyim. Karar
+      vermeden önce tüm koşulları netleştireceğiz.

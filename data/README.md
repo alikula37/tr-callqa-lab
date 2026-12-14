@@ -6,6 +6,7 @@ Raw data is **not** committed. This directory holds manifests, download scripts,
 data/
   manifests/        # dataset revision, checksums, split metadata
   policies/         # synthetic, generic policy corpus (tracked)
+  exemplars/        # synthetic empathy exemplars for E3 (tracked)
   raw/              # gitignored
   processed/        # gitignored
 ```
