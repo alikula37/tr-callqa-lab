@@ -1,5 +1,19 @@
 # Changelog
 
+## v0.1.1 — 2026-12-14
+
+### Added
+
+- Real OpenCode Go decision-model sanity check on four synthetic tasks (model-to-model, not human).
+- Labeling batch v1: 40 calls → 157 response tasks, 10 shared calibration tasks, rater A/B split.
+- `scripts/create_labeling_batch.py` and `scripts/validate_annotations.py`.
+- `docs/labeling-runbook.md` and tracked result manifests.
+
+### Fixed
+
+- Release audit gaps: extras for API/MCP, full `mcp.servers` config, reproduce block for compliance numbers, `valid_for_inference` gate, dataclass task builder, dry-run manifest write.
+- Labeling batch counts and status documentation.
+
 ## v0.1.0 — 2026-12-14
 
 ### Added

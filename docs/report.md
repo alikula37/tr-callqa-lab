@@ -1,10 +1,10 @@
-# tr-callqa-lab — technical report (v0.1.0)
+# tr-callqa-lab — technical report (v0.1.1)
 
 ## 1. Problem
 
 Turkish call centers evaluate only a small sample of calls manually. A useful AI QA layer must do more than transcribe: it must score observable behaviors, cite evidence, respect policy, abstain when uncertain, and avoid turning a noisy score into an employment decision.
 
-This repository is a **research and engineering scaffold** for that layer. It is not a validated production judge, and v0.1.0 makes no claim of real-world accuracy.
+This repository is a **research and engineering scaffold** for that layer. It is not a validated production judge, and v0.1.1 makes no claim of real-world accuracy.
 
 ## 2. Scope
 
@@ -19,7 +19,7 @@ In scope:
 - prompt/RAG/preference/activation steering scaffolding,
 - a local API, dashboard, and MCP server.
 
-Out of scope for v0.1.0:
+Out of scope for v0.1.1:
 
 - real customer calls or PII,
 - a validated human-labeled benchmark,
@@ -148,3 +148,9 @@ The same summary is tracked in [`docs/results/compliance_v0.1.0.json`](results/c
 ## 10. Ethics
 
 The system is decision support for coaching and QA triage, not automated employment action. Scores require evidence; uncertain cases abstain; protected attributes are never inferred from voice; real data stays outside the repository. See `ETHICS.md`.
+
+## 11. v0.1.1 addendum
+
+- Release audit fixes: documented extras for API/MCP, full `mcp.servers` config, reproduce block for the compliance numbers, `valid_for_inference=false` until human reliability passes, dataclass task builder, and dry-run no longer writes a manifest.
+- First real OpenCode Go decision-model run: `gemini-decision-1` vs `jev-1.14` on four synthetic tasks. Mean absolute overall difference 0.105, max 0.279, identical clean/defect ranking. This is **model-to-model**, not human validation.
+- Labeling batch v1: 40 synthetic calls → 157 response tasks, 10 shared calibration tasks, 73/74 rater split. Labels are pending; see `docs/labeling-runbook.md`.

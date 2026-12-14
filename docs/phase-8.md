@@ -1,4 +1,4 @@
-# Phase 8 — v0.1.0 release
+# Phase 8 — v0.1.1 release
 
 ## Release contents
 
@@ -30,12 +30,12 @@ uv build
 - [x] Data licenses documented; risky sources excluded
 - [x] Technical report written
 - [x] API/dashboard/MCP documented
-- [x] `v0.1.0` release prepared
+- [x] `v0.1.1` release prepared
 - [ ] Native Turkish rubric review
 - [ ] Human-labeled E1
 - [ ] Real ASR baseline
 - [ ] Model-specific DPO/activation runs
 
-## What v0.1.0 is not
+## What v0.1.1 is not
 
 It is not a validated judge, a production service, or evidence of real-world accuracy. It is a reproducible scaffold with explicit limitations.

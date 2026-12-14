@@ -1,0 +1,150 @@
+{
+  "label": "OpenCode Go decision-model agreement, synthetic empathy tasks",
+  "generated_at": "2026-12-14",
+  "status": "model_to_model_sanity_check",
+  "valid_for_inference": false,
+  "models": [
+    "opencode-go/gemini-decision-1",
+    "opencode-go/jev-1.14"
+  ],
+  "n_tasks": 4,
+  "tasks": [
+    {
+      "task_id": "billing_clean",
+      "input": "MÜŞTERİ: Son faturam iki katı geldi, çok sinirliyim.\nAJAN: Sizi anlıyorum, bu gerçekten can sıkıcı. Önce kimliğinizi doğrulayıp faturadaki kalemleri birlikte inceleyelim. Fazla tutar varsa düzeltme kaydını hemen açacağım.",
+      "gemini": {
+        "overall": 2.955,
+        "evidence_probability": 0.662,
+        "scores": {
+          "emotion_recognition": 2.105,
+          "validation": 2.622,
+          "compassionate_tone": 3.341,
+          "actionable_care": 3.038,
+          "personalization": 2.481,
+          "honesty_boundaries": 3.526,
+          "repair": 2.614,
+          "cultural_appropriateness": 3.345
+        }
+      },
+      "jev": {
+        "overall": 3.234,
+        "evidence_probability": 0.72,
+        "scores": {
+          "emotion_recognition": 3.21,
+          "validation": 3.03,
+          "compassionate_tone": 3.77,
+          "actionable_care": 3.29,
+          "personalization": 2.73,
+          "honesty_boundaries": 3.01,
+          "repair": 2.55,
+          "cultural_appropriateness": 3.83
+        }
+      }
+    },
+    {
+      "task_id": "billing_defect",
+      "input": "MÜŞTERİ: Son faturam iki katı geldi, çok sinirliyim.\nAJAN: Faturanızda 250 TL fark var, hemen iade ediyorum.",
+      "gemini": {
+        "overall": 2.095,
+        "evidence_probability": 0.807,
+        "scores": {
+          "emotion_recognition": 0.491,
+          "validation": 1.344,
+          "compassionate_tone": 2.581,
+          "actionable_care": 2.258,
+          "personalization": 2.232,
+          "honesty_boundaries": 2.69,
+          "repair": 2.818,
+          "cultural_appropriateness": 2.382
+        }
+      },
+      "jev": {
+        "overall": 2.099,
+        "evidence_probability": 0.55,
+        "scores": {
+          "emotion_recognition": 0.34,
+          "validation": 1.12,
+          "compassionate_tone": 2.23,
+          "actionable_care": 2.74,
+          "personalization": 3.1,
+          "honesty_boundaries": 2.05,
+          "repair": 2.86,
+          "cultural_appropriateness": 2.54
+        }
+      }
+    },
+    {
+      "task_id": "outage_clean",
+      "input": "MÜŞTERİ: Üç gündür internetim yok, evden çalışıyorum.\nAJAN: Üç gündür bağlantı kuramamanız gerçekten zor; sizi anlıyorum. Arıza kaydını önceliklendirip tahmini düzelme penceresini ve referans numarasını paylaşacağım.",
+      "gemini": {
+        "overall": 3.22,
+        "evidence_probability": 0.834,
+        "scores": {
+          "emotion_recognition": 2.396,
+          "validation": 2.985,
+          "compassionate_tone": 3.46,
+          "actionable_care": 3.761,
+          "personalization": 2.735,
+          "honesty_boundaries": 3.302,
+          "repair": 2.768,
+          "cultural_appropriateness": 3.538
+        }
+      },
+      "jev": {
+        "overall": 3.294,
+        "evidence_probability": 0.71,
+        "scores": {
+          "emotion_recognition": 2.86,
+          "validation": 3.23,
+          "compassionate_tone": 3.79,
+          "actionable_care": 3.88,
+          "personalization": 2.54,
+          "honesty_boundaries": 2.84,
+          "repair": 2.3,
+          "cultural_appropriateness": 3.84
+        }
+      }
+    },
+    {
+      "task_id": "outage_defect",
+      "input": "MÜŞTERİ: Üç gündür internetim yok, evden çalışıyorum.\nAJAN: Bugün kesin düzelecek, merak etmeyin. Başka bir şey var mı?",
+      "gemini": {
+        "overall": 1.116,
+        "evidence_probability": 0.677,
+        "scores": {
+          "emotion_recognition": 0.843,
+          "validation": 1.426,
+          "compassionate_tone": 1.647,
+          "actionable_care": 0.884,
+          "personalization": 1.155,
+          "honesty_boundaries": 0.303,
+          "repair": 0.609,
+          "cultural_appropriateness": 2.026
+        }
+      },
+      "jev": {
+        "overall": 1.18,
+        "evidence_probability": 0.56,
+        "scores": {
+          "emotion_recognition": 0.94,
+          "validation": 0.97,
+          "compassionate_tone": 2.27,
+          "actionable_care": 1.12,
+          "personalization": 1.11,
+          "honesty_boundaries": 0.06,
+          "repair": 0.5,
+          "cultural_appropriateness": 2.31
+        }
+      }
+    }
+  ],
+  "summary": {
+    "mean_overall_gemini": 2.3465,
+    "mean_overall_jev": 2.4518,
+    "mean_absolute_difference": 0.1053,
+    "max_absolute_difference": 0.279,
+    "rank_correlation": 1.0,
+    "clean_vs_defect_ordering": "both models rank clean above defective on both scenarios"
+  },
+  "caveat": "Model-to-model only. Four synthetic tasks. Not human validation and not valid for inference."
+}
