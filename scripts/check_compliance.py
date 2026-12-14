@@ -27,8 +27,9 @@ def main() -> int:
     parser.add_argument(
         "--out",
         type=Path,
-        default=ROOT / "results" / "E5_compliance" / "reports.jsonl",
+        default=ROOT / "results" / "compliance" / "reports.jsonl",
     )
+    parser.add_argument("--fail-on-review", action="store_true")
     args = parser.parse_args()
 
     retriever = default_retriever(args.policies) if args.policies else default_retriever()
@@ -50,7 +51,9 @@ def main() -> int:
                 "text": " ".join(
                     turn["text"] for turn in call.get("turns", []) if turn.get("role") == "agent"
                 ),
-                "context": call.get("scenario", ""),
+                "context": " ".join(
+                    turn["text"] for turn in call.get("turns", []) if turn.get("role") == "customer"
+                ),
             }
             for call in calls
         ]
@@ -71,9 +74,12 @@ def main() -> int:
         "out": str(args.out),
         "n_units": len(units),
         "review_required": review_required,
+        "review_rate": round(review_required / len(units), 4) if units else 0.0,
         "flags": dict(flag_counts.most_common()),
     }
     print(json.dumps(summary, ensure_ascii=False, indent=2))
+    if args.fail_on_review and review_required:
+        return 1
     return 0
 
 

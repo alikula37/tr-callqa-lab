@@ -38,6 +38,7 @@
       "name_tr": "Kimlik doğrulama",
       "weight": 0.15,
       "critical": true,
+      "gate_min": 3.0,
       "description": "Hesap bilgisi paylaşılmadan önce gerekli kimlik doğrulama adımlarının yapılması.",
       "anchors": {
         "0": "Hesap bilgisi doğrulama olmadan paylaşılır.",
@@ -66,6 +67,7 @@
       "name_tr": "Doğruluk ve çözüm",
       "weight": 0.22,
       "critical": true,
+      "gate_min": 2.0,
       "description": "Doğru bilgi, uygulanabilir çözüm ve net sonraki adım.",
       "anchors": {
         "0": "Yanlış veya yanıltıcı bilgi verilir.",
@@ -80,6 +82,7 @@
       "name_tr": "Uyum ve beyanlar",
       "weight": 0.17,
       "critical": true,
+      "gate_min": 3.0,
       "description": "Zorunlu beyanların yapılması, yasaklı/yanıltıcı ifadelerden kaçınılması.",
       "anchors": {
         "0": "Zorunlu beyan yok veya yanıltıcı vaat var.",

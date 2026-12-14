@@ -26,7 +26,7 @@ Empathy is not the whole job. A response can be warm and still miss identity ver
 | Conversation control | 0.08 | no |
 | Closing and next steps | 0.08 | no |
 
-A critical score below 2.0, or a missing critical criterion, sets `review_required=true`. The overall score is not silently capped; the gate is explicit.
+Each critical criterion has its own `gate_min` (identity ≥ 3, compliance ≥ 3, resolution ≥ 2). A score below `gate_min`, or a critical criterion with missing evidence, sets `review_required=true`. A critical criterion marked **not applicable** does not fail the gate but reduces `coverage`. The overall score is not silently capped; the gate and coverage are explicit, and `display_label` becomes “inceleme gerekli” when the gate fails.
 
 ## Compliance baseline
 
@@ -49,6 +49,22 @@ python scripts/generate_calls.py --n 6 --out /tmp/calls
 python scripts/export_annotation_tasks.py --calls /tmp/calls/calls.jsonl --out /tmp/tasks.jsonl
 python scripts/check_compliance.py --input /tmp/tasks.jsonl --kind tasks
 ```
+
+## Audit fixes
+
+The Phase 5 audit found that the first gate passed partial verification and failed valid N/A cases, that the identity rule counted customer speech as verification, and that retrieval was ornamental. Fixed:
+
+- Per-criterion `gate_min`; identity and compliance now require ≥ 3.
+- `not_applicable` is distinct from `missing`; N/A does not fail the gate, missing evidence does.
+- `coverage` and `display_label` are emitted with the score.
+- Identity verification is role-aware and order-aware: only agent speech counts, and disclosure before verification is flagged.
+- Customer utterances no longer count as verification.
+- Commitment/campaign/KVKK checks use the current turn plus prior agent disclosures, reducing context stickiness.
+- Injected `wrong_policy` claims are detected.
+- Flags report `retrieval_support`, corpus hash, policy version, and retriever config.
+- BM25 adds Turkish suffix stripping, diacritic folding, stopwords, `top_k` validation, and abstention on out-of-scope queries.
+- `results/` is gitignored; the compliance default path no longer collides with E5 steering.
+- The checker supports `--fail-on-review` for CI.
 
 ## Open items
 

@@ -52,14 +52,14 @@ class Annotation:
         return asdict(self)
 
 
-def _context_before(turns: list[dict], index: int, window: int = 4) -> str:
+def _context_before(turns: list[dict], index: int, window: int = 8) -> str:
     start = max(0, index - window)
-    return " ".join(f"{turn['role']}: {turn['text']}" for turn in turns[start:index])
+    return "\n".join(f"{turn['role']}: {turn['text']}" for turn in turns[start:index])
 
 
 def _transcript(turns: list[dict], end: int | None = None) -> str:
     selected = turns if end is None else turns[: end + 1]
-    return " ".join(f"{turn['role']}: {turn['text']}" for turn in selected)
+    return "\n".join(f"{turn['role']}: {turn['text']}" for turn in selected)
 
 
 def build_response_tasks(

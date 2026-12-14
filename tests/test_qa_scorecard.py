@@ -29,6 +29,16 @@ def test_weighted_score_and_critical_gate() -> None:
     assert "identity_verification" in evaluation["critical_failures"]
     assert evaluation["review_required"] is True
     assert evaluation["gate_passed"] is False
+    assert evaluation["display_label"] == "inceleme gerekli"
+
+
+def test_partial_verification_is_below_gate() -> None:
+    rubric = load_qa_rubric(RUBRIC)
+    scores = {criterion: 4.0 for criterion in rubric.criterion_ids}
+    scores["identity_verification"] = 2.0
+    evaluation = rubric.evaluate(scores)
+    assert "identity_verification" in evaluation["critical_failures"]
+    assert evaluation["gate_passed"] is False
 
 
 def test_missing_critical_is_review_required() -> None:
@@ -37,10 +47,23 @@ def test_missing_critical_is_review_required() -> None:
     scores.pop("compliance_disclosures")
     evaluation = rubric.evaluate(
         scores,
-        missing={"compliance_disclosures": "not applicable"},
+        missing={"compliance_disclosures": "evidence missing"},
     )
     assert "compliance_disclosures" in evaluation["critical_failures"]
     assert evaluation["review_required"] is True
+
+
+def test_not_applicable_critical_does_not_fail_gate() -> None:
+    rubric = load_qa_rubric(RUBRIC)
+    scores = {criterion: 4.0 for criterion in rubric.criterion_ids}
+    scores.pop("identity_verification")
+    evaluation = rubric.evaluate(
+        scores,
+        not_applicable={"identity_verification": "no account access in this call"},
+    )
+    assert evaluation["critical_failures"] == []
+    assert evaluation["gate_passed"] is True
+    assert evaluation["coverage"] == pytest.approx(0.85)
 
 
 def test_invalid_scores_are_rejected() -> None:

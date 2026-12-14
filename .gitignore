@@ -9,6 +9,9 @@ data/*
 !data/README.md
 !data/manifests/
 !data/policies/
+results/*
+!results/.gitkeep
+!results/README.md
 models/
 *.wav
 *.flac

@@ -51,9 +51,10 @@ Import the JSONL from `scripts/export_annotation_tasks.py`. Each task has:
 
 - `task_id`
 - `call_id`, `scenario`, `domain`, `turn_index`
-- `customer_text`, `agent_text`, `context`
-- `defects`
+- `customer_text`, `agent_text`, `context`, `transcript`
 - `rubric_version`
+
+Defect labels are deliberately **not** included in rater-facing tasks.
 
 Export annotations as JSONL with:
 

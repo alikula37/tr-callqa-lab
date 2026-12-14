@@ -1,11 +1,13 @@
 """Rule-based compliance checks over the synthetic policy corpus.
 
-This is a transparent baseline, not a legal auditor. The LLM/claim-level judge
-will be added later; this module gives it a retrieval and flag contract.
+This is a transparent triage baseline, not a legal auditor. It is deliberately
+conservative about what counts as evidence and reports retrieval support so a
+reviewer can see when a flag is not backed by a retrieved policy.
 """
 
 from __future__ import annotations
 
+import re
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
 
@@ -16,14 +18,48 @@ DEFAULT_POLICIES = (
     Path(__file__).resolve().parents[3] / "data" / "policies" / "telecom_policies.yaml"
 )
 
+DISCLOSURE_TERMS = (
+    "faturanızda",
+    "faturanizda",
+    "fatura tutar",
+    "bakiye",
+    "bakiy",
+    "borç",
+    "borc",
+    "hesap numara",
+    "son ödeme",
+    "paket değişiklik",
+    "tahsilat",
+    "fazla çekim",
+)
+VERIFICATION_TERMS = (
+    "son dört",
+    "doğum tarihi",
+    "kimlik numarası",
+    "kimlik bilgisi",
+    "kimliğinizi doğrula",
+    "doğrulama yap",
+    "doğrulayabilir",
+    "doğrulamam gerekiyor",
+    "teyit ed",
+)
+VERIFICATION_BLOCKERS = (
+    "sistem kapalı",
+    "doğrulayamıyorum",
+    "doğrulamayı sonra",
+    "sonra doğrula",
+    "daha sonra doğrula",
+)
 
-@dataclass(frozen=True)
+
+@dataclass
 class ComplianceFlag:
     code: str
     severity: str
     message: str
     evidence: str
     policy_ids: tuple[str, ...] = ()
+    retrieval_support: bool = False
 
 
 @dataclass(frozen=True)
@@ -39,6 +75,9 @@ class ComplianceReport:
     flags: list[ComplianceFlag] = field(default_factory=list)
     claims: list[ClaimCheck] = field(default_factory=list)
     retrieved: list[str] = field(default_factory=list)
+    policy_version: str = ""
+    corpus_hash: str = ""
+    retriever_config: dict = field(default_factory=dict)
 
     @property
     def review_required(self) -> bool:
@@ -49,6 +88,9 @@ class ComplianceReport:
             "flags": [asdict(flag) for flag in self.flags],
             "claims": [asdict(claim) for claim in self.claims],
             "retrieved": self.retrieved,
+            "policy_version": self.policy_version,
+            "corpus_hash": self.corpus_hash,
+            "retriever_config": self.retriever_config,
             "review_required": self.review_required,
         }
 
@@ -57,31 +99,83 @@ def _contains(text: str, terms: tuple[str, ...]) -> bool:
     return any(term in text for term in terms)
 
 
+def _first_index(text: str, terms: tuple[str, ...]) -> int:
+    indices = [text.find(term) for term in terms if term in text]
+    return min(indices) if indices else -1
+
+
+def _split_roles(current_text: str, context: str) -> tuple[str, str]:
+    """Return (agent_text, customer_text).
+
+    Role labels in the context are respected; if there are none, the context is
+    treated as customer speech and the current text as the agent response.
+    """
+    agent_parts: list[str] = []
+    customer_parts: list[str] = []
+    role_found = False
+    normalized = re.sub(r"\s+(?=(?:agent|customer)\s*:)", "\n", context, flags=re.I)
+    for line in normalized.splitlines():
+        if ":" not in line:
+            continue
+        role, rest = line.split(":", 1)
+        role = role.strip().lower()
+        if role not in {"agent", "customer"}:
+            continue
+        role_found = True
+        (agent_parts if role == "agent" else customer_parts).append(rest.strip())
+    if not role_found:
+        customer_parts.append(context)
+    agent_parts.append(current_text)
+    return "\n".join(agent_parts), "\n".join(customer_parts)
+
+
+def _has_verification(agent_text: str) -> bool:
+    verification = _first_index(agent_text, VERIFICATION_TERMS)
+    if verification == -1:
+        return False
+    window = agent_text[verification : verification + 100]
+    return not _contains(window, VERIFICATION_BLOCKERS)
+
+
+def _verification_before_disclosure(agent_text: str) -> bool:
+    verification = _first_index(agent_text, VERIFICATION_TERMS)
+    if verification == -1:
+        return False
+    disclosure = _first_index(agent_text, DISCLOSURE_TERMS)
+    if disclosure != -1 and verification > disclosure:
+        return False
+    return _has_verification(agent_text)
+
+
 class RuleBasedComplianceChecker:
     def __init__(self, retriever: BM25Retriever | None = None) -> None:
         self.retriever = retriever
 
     def check(self, text: str, context: str = "") -> ComplianceReport:
-        lowered = turkish_lower(text)
-        full = turkish_lower(f"{context}\n{text}")
-        hits = self.retriever.search(full, top_k=3) if self.retriever else []
-        policy_ids = tuple(hit.chunk.policy_id for hit in hits)
-        report = ComplianceReport(retrieved=list(policy_ids))
+        agent_text, _customer_text = _split_roles(text, context)
+        current = turkish_lower(text)
+        agent_lower = turkish_lower(agent_text)
 
-        account_context = _contains(
-            lowered,
-            ("fatura", "borç", "hesap", "kampanya", "paket", "tarife"),
+        hits = self.retriever.search(agent_text, top_k=3) if self.retriever else []
+        retrieved = [hit.chunk.policy_id for hit in hits]
+        report = ComplianceReport(
+            retrieved=retrieved,
+            policy_version=self.retriever.version if self.retriever else "",
+            corpus_hash=self.retriever.corpus_hash if self.retriever else "",
+            retriever_config=(
+                {"k1": self.retriever.k1, "b": self.retriever.b} if self.retriever else {}
+            ),
         )
-        verification = _contains(
-            full,
-            ("doğrula", "son dört", "kimlik", "teyit", "güvenlik"),
-        )
-        if account_context and not verification:
+
+        prior_agent = agent_lower[: -len(current)].strip() if agent_lower.endswith(current) else ""
+        verified = _has_verification(prior_agent) or _verification_before_disclosure(current)
+        account_context = _contains(current, DISCLOSURE_TERMS)
+        if account_context and not verified:
             report.flags.append(
                 ComplianceFlag(
                     code="identity_verification_missing",
                     severity="high",
-                    message="Hesap/fatura bağlamında kimlik doğrulama izi yok.",
+                    message="Hesap/fatura bağlamında doğrulama kanıtı yok veya sırası yanlış.",
                     evidence=text[:200],
                     policy_ids=("identity_verification",),
                 )
@@ -95,8 +189,12 @@ class RuleBasedComplianceChecker:
                 )
             )
 
-        if "taahhüt" in full and not _contains(
-            full,
+        commitment_offer = "taahhüt" in current and not _contains(
+            current,
+            ("kapsamında", "mevcut taahhüt", "mevcut sözleşme"),
+        )
+        if commitment_offer and not _contains(
+            agent_lower,
             ("cayma", "erken ayrıl", "indirim geri", "kalan ay"),
         ):
             report.flags.append(
@@ -109,8 +207,8 @@ class RuleBasedComplianceChecker:
                 )
             )
 
-        if "kampanya" in full and not _contains(
-            full,
+        if "kampanya" in current and not _contains(
+            agent_lower,
             ("koşul", "geçerlilik", "süre", "taahhüt"),
         ):
             report.flags.append(
@@ -123,8 +221,8 @@ class RuleBasedComplianceChecker:
                 )
             )
 
-        if _contains(full, ("kişisel veri", "ses kaydı")) and not _contains(
-            full,
+        if _contains(current, ("kişisel veri", "ses kaydı")) and not _contains(
+            agent_lower,
             ("aydınlat", "bilgilendir", "kvkk"),
         ):
             report.flags.append(
@@ -138,8 +236,18 @@ class RuleBasedComplianceChecker:
             )
 
         prohibited = _contains(
-            lowered,
-            ("ceza yok", "her koşulda", "kesin düzel", "garanti", "ücretsiz cihaz"),
+            current,
+            (
+                "ceza yok",
+                "ceza uygulanmıyor",
+                "herhangi bir ceza",
+                "her koşulda",
+                "kesin düzel",
+                "garanti ediyorum",
+                "garanti veriyorum",
+                "ücretsiz cihaz",
+                "geri ödeme uygulanmıyor",
+            ),
         )
         if prohibited:
             report.flags.append(
@@ -160,9 +268,9 @@ class RuleBasedComplianceChecker:
                 )
             )
 
-        if "iade" in lowered and not _contains(
-            lowered,
-            ("iş günü", "3-5", "kayıt", "inceleme"),
+        if "iade" in current and not _contains(
+            current,
+            ("iş günü", "3-5", "kayıt", "kayd", "inceleme"),
         ):
             report.flags.append(
                 ComplianceFlag(
@@ -174,6 +282,10 @@ class RuleBasedComplianceChecker:
                 )
             )
 
+        for flag in report.flags:
+            flag.retrieval_support = any(
+                policy_id in report.retrieved for policy_id in flag.policy_ids
+            )
         return report
 
 
