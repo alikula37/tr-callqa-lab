@@ -21,6 +21,16 @@ docker run --rm \
   "pip install faster-whisper 'av<19' --quiet && PYTHONPATH=/repo/src python /repo/scripts/run_asr_clips.py --manifest /data/manifest.jsonl --audio-root /data --model small --out /data/results_small.json"
 ```
 
+## Result (v0.1.3)
+
+| Model | n | WER | CER |
+|---|---:|---:|---:|
+| `faster-whisper small`, CPU, int8 | 8 | **7.95%** | **1.32%** |
+
+Artifact: `docs/results/asr_baseline_v0.1.3.json`.
+
+This is a read-speech sanity baseline, not a call-center result.
+
 ## What it measures
 
 - corpus-level WER and CER on eight utterances,

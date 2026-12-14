@@ -36,6 +36,17 @@ The same `gemini-decision-1` model was called three times on four tasks. Scores 
 
 This is expected for a deterministic decision endpoint. It is **not** semantic stability: paraphrased prompts, different orderings, and temperature variation can still change the score. See `docs/results/self_consistency_gemini_v0.1.3.json`.
 
+## Pair set v1
+
+`scripts/generate_synthetic_pairs.py --n-pairs 40 --seed 14` creates:
+
+- **40 clean/defect pairs**,
+- **80 calls**,
+- all **5 defect types × 8**,
+- all **14 scenarios** represented (2–3 pairs each).
+
+The 40-pair set is generated but not yet scored by all judges. The four-pair results below are the first slice.
+
 ## Local judge result (v0.1.3)
 
 Qwen3.5-4B Turkish SFT Q4 was run with llama.cpp in Docker (CPU). On four clean/defect pairs:

@@ -96,10 +96,11 @@ These are **synthetic baseline** results, not real-world performance.
 | E1 judge validation | harness only for human comparison; mock status `plumbing` |
 | Synthetic E1 (4 clean/defect pairs, 2 models) | detection **8/8**; mean delta **1.479** (Gemini) / **1.606** (Jev); model disagreement **0.155**; **model-to-model, not human** |
 | Scenario set | 14 telecom/accessibility scenarios; 200-call compliance run |
+| Synthetic pair set | **40 clean/defect pairs** → 80 calls; judge run pending |
 | Self-consistency (3 repeats) | exact repeat rate **1.0**, within-task SD **0.0**; deterministic endpoint caveat |
 | Local Qwen3.5-4B Q4 judge (4 pairs) | detection **4/4**, mean delta **1.025**, local-vs-decision mean abs diff **0.433**; cancellation defect under-detected |
 | E2/E3 prompt/RAG | harness only; mock status `plumbing` |
-| Real ASR WER | not yet run |
+| Real ASR WER | `faster-whisper small` on 8 public read utterances: **WER 7.95%**, **CER 1.32%** |
 | Human empathy labels | batch created: 40 calls → 157 tasks, 10 shared calibration tasks; labels pending |
 | DPO/LoRA/activation steering | math/scaffold only; no model training |
 

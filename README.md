@@ -29,7 +29,7 @@ A reproducible lab for measuring and steering the quality of Turkish call center
 |---|---|---|
 | 0 | Repository bootstrap | done |
 | 1 | Data manifest + synthetic calls | done |
-| 2 | ASR + diarization baseline | in progress (8-clip public ASR run in Docker) |
+| 2 | ASR + diarization baseline | in progress (8-clip public ASR: WER 7.95%) |
 | 3 | Empathy rubric + human labels | in progress (rubric + tooling) |
 | 4 | Judge validation (E1) | in progress (hardened tooling; real E1 pending) |
 | 5 | QA scorecard + compliance RAG | in progress (hardened baseline) |
@@ -95,6 +95,8 @@ These are **synthetic baseline** numbers, not real-world performance:
 | Check | Result |
 |---|---|
 | Tests | 160+ passing; CI green |
+| Public ASR baseline | `faster-whisper small`, 8 read utterances: **WER 7.95%**, **CER 1.32%** |
+| Synthetic pair set | **40 clean/defect pairs** → 80 calls, 5 defect types × 8; judge run pending |
 | Human labeling batch | 40 calls → 157 tasks; 10 shared calibration tasks; labels pending |
 | Clean-call false positives | **0/123** call level; **0/426** task level |
 | Injected `missing_verification` recall | **20/21** calls |
