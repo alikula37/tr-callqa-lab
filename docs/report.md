@@ -1,10 +1,10 @@
-# tr-callqa-lab — technical report (v0.1.2)
+# tr-callqa-lab — technical report (v0.1.3)
 
 ## 1. Problem
 
 Turkish call centers evaluate only a small sample of calls manually. A useful AI QA layer must do more than transcribe: it must score observable behaviors, cite evidence, respect policy, abstain when uncertain, and avoid turning a noisy score into an employment decision.
 
-This repository is a **research and engineering scaffold** for that layer. It is not a validated production judge, and v0.1.2 makes no claim of real-world accuracy.
+This repository is a **research and engineering scaffold** for that layer. It is not a validated production judge, and v0.1.3 makes no claim of real-world accuracy.
 
 ## 2. Scope
 
@@ -19,7 +19,7 @@ In scope:
 - prompt/RAG/preference/activation steering scaffolding,
 - a local API, dashboard, and MCP server.
 
-Out of scope for v0.1.2:
+Out of scope for v0.1.3:
 
 - real customer calls or PII,
 - a validated human-labeled benchmark,
@@ -148,7 +148,7 @@ The same summary is tracked in [`docs/results/compliance_v0.1.3.json`](results/c
 - The QA weights are face-valid, not empirically derived.
 - Rule-based compliance has limited coverage and morphology brittleness.
 - BM25 is a lexical baseline; Turkish suffix handling is heuristic.
-- The OpenCode `generate/decisions` path is an experimental API and was not run live in this environment.
+- The OpenCode `generate/decisions` path is an experimental API. v0.1.3 runs it through the local OpenCode CLI against the background server; results are recorded, but the API may change.
 - No human labels means no real E1/E2/E3 effect can be reported.
 
 ## 9. Roadmap
@@ -166,11 +166,19 @@ The same summary is tracked in [`docs/results/compliance_v0.1.3.json`](results/c
 
 The system is decision support for coaching and QA triage, not automated employment action. Scores require evidence; uncertain cases abstain; protected attributes are never inferred from voice; real data stays outside the repository. See `ETHICS.md`.
 
-## 11. v0.1.2 addendum
+## 11. v0.1.3 addendum
 
-Without human labels, the evaluation is a **synthetic ground-truth protocol**: injected defects and clean/defect pairs. The latest run uses four pairs (billing, outage, cancellation, device) and two OpenCode Go decision models. Detection is 8/8, mean clean−defect delta is 1.479 / 1.606, and model-to-model mean absolute disagreement is 0.155. This is not human validation; it is a sanity check that the judge responds to the intended manipulation. See `docs/synthetic-eval-protocol.md`.
+The synthetic set grew to **14 scenarios and 40 clean/defect pairs** (80 full-dialogue calls), with all five defect types represented eight times. On full-dialogue scoring, Gemini Decision 1 detects **39/40** pairs (mean delta **0.403**) and Jev 1.14 detects **37/40** (mean delta **0.470**). No pair was missed by both models: 36 were detected by both and 4 by only one. `wrong_policy` is nearly invisible to an empathy judge (delta 0.111 / 0.027), so compliance remains rule-based.
 
-## 12. v0.1.1 addendum
+The local **Qwen3.5-4B Turkish SFT Q4** judge detects **8/10** pairs on the shared full-dialogue subset (delta **0.430**), versus 9/10 for Gemini and 10/10 for Jev; local-vs-decision Spearman is **0.500–0.608**. It catches all empathy, overtalk, and premature-close pairs but misses one verification and one policy pair. **Pusula-9B Q3** loads and runs, but a one-pair smoke did not detect its `missing_verification` defect and exceeds ~20 minutes per task on this host. On 10 tasks × 3 repeats, Gemini is exactly repeatable (ICC **1.0**); Jev is not exact (exact rate **0.0**) but has SD **0.0122** and ICC **0.9964**.
+
+The public ASR baseline uses `faster-whisper small` on eight read Turkish utterances: wideband **WER 7.95% / CER 1.32%**; after an 8 kHz μ-law round-trip, **WER 11.76% / CER 2.73%**. This is not call-center telephony. All synthetic judge artifacts remain `valid_for_inference: false`.
+
+## 12. v0.1.2 addendum
+
+Without human labels, the evaluation is a **synthetic ground-truth protocol**: injected defects and clean/defect pairs. The v0.1.2 run uses four pairs (billing, outage, cancellation, device) and two OpenCode Go decision models. Detection is 8/8, mean clean−defect delta is 1.479 / 1.606, and model-to-model mean absolute disagreement is 0.155. This is not human validation; it is a sanity check that the judge responds to the intended manipulation. See `docs/synthetic-eval-protocol.md`.
+
+## 13. v0.1.1 addendum
 
 - Release audit fixes: documented extras for API/MCP, full `mcp.servers` config, reproduce block for the compliance numbers, `valid_for_inference=false` until human reliability passes, dataclass task builder, and dry-run no longer writes a manifest.
 - Real OpenCode Go decision-model run: `gemini-decision-1` vs `jev-1.14` on four clean/defect pairs. Detection 8/8, mean clean−defect delta 1.479 / 1.606, model disagreement 0.155. This is **synthetic ground truth and model-to-model**, not human validation.

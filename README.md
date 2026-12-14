@@ -35,7 +35,7 @@ A reproducible lab for measuring and steering the quality of Turkish call center
 | 5 | QA scorecard + compliance RAG | in progress (hardened baseline) |
 | 6 | Steering experiments (E2–E5) | in progress (harness + math) |
 | 7 | API + dashboard + MCP | done (local demo) |
-| 8 | Release + report | done (v0.1.2) |
+| 8 | Release + report | done (v0.1.3) |
 
 Phase notes live in [`docs/`](docs/). The technical report is [`docs/report.md`](docs/report.md). Start with [`docs/phase-0.md`](docs/phase-0.md) and follow the phases. Rater instructions are in [`docs/annotation-guide.md`](docs/annotation-guide.md).
 

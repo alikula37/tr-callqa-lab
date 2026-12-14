@@ -23,5 +23,6 @@
     "python scripts/check_compliance.py --input /tmp/calls/calls.jsonl --kind calls",
     "python scripts/check_compliance.py --input /tmp/tasks.jsonl --kind tasks"
   ],
-  "caveat": "These are injected-defect results on synthetic data, not real-world performance."
+  "caveat": "These are injected-defect results on synthetic data, not real-world performance.",
+  "valid_for_inference": false
 }

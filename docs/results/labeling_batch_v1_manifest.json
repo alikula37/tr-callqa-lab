@@ -9,5 +9,6 @@
   "n_rater_b": 74,
   "rubric_version": "empathy_v1",
   "status": "tasks_created_labels_pending",
-  "note": "Generated files live in data/processed/labeling_batch_v1 and are gitignored. This manifest records only counts."
+  "note": "Generated files live in data/processed/labeling_batch_v1 and are gitignored. This manifest records only counts.",
+  "valid_for_inference": false
 }

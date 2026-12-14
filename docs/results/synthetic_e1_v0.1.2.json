@@ -107,5 +107,7 @@
     "mean_abs_difference": 0.155,
     "max_abs_difference": 0.361
   },
-  "caveat": "Synthetic injected-defect labels and model-to-model only. Not human validation and not real-world performance."
+  "caveat": "Synthetic injected-defect labels and model-to-model only. Not human validation and not real-world performance.",
+  "valid_for_inference": false,
+  "status": "synthetic_only_not_human_validation"
 }

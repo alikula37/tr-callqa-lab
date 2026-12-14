@@ -61,5 +61,6 @@
       "cer": 0.0196
     }
   ],
-  "caveat": "Eight synthetic/read Turkish utterances, not call-center audio."
+  "caveat": "Eight synthetic/read Turkish utterances, not call-center audio.",
+  "valid_for_inference": false
 }
