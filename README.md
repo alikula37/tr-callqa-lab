@@ -28,8 +28,8 @@ A reproducible lab for measuring and steering the quality of Turkish call center
 | Phase | Topic | Status |
 |---|---|---|
 | 0 | Repository bootstrap | done |
-| 1 | Data manifest + synthetic calls | in progress |
-| 2 | ASR + diarization baseline | planned |
+| 1 | Data manifest + synthetic calls | done |
+| 2 | ASR + diarization baseline | in progress |
 | 3 | Empathy rubric + human labels | planned |
 | 4 | Judge validation (E1) | planned |
 | 5 | QA scorecard + compliance RAG | planned |
@@ -37,7 +37,7 @@ A reproducible lab for measuring and steering the quality of Turkish call center
 | 7 | API + dashboard + MCP | planned |
 | 8 | Release + report | planned |
 
-Phase notes live in [`docs/`](docs/). Start with [`docs/phase-0.md`](docs/phase-0.md).
+Phase notes live in [`docs/`](docs/). Start with [`docs/phase-0.md`](docs/phase-0.md), then [`docs/phase-1.md`](docs/phase-1.md) and [`docs/phase-2.md`](docs/phase-2.md).
 
 ## Quickstart
 
@@ -66,7 +66,8 @@ Current (Phase 0–1):
 
 ```text
 src/tr_callqa/        Python package
-  audio/              WAV I/O, TTS adapters, channel simulation
+  audio/              WAV I/O, TTS adapters, channel simulation, VAD, diarization
+  asr/                ASR adapters, Turkish normalization, WER/CER/entity metrics
   data/               Scenario templates and synthetic call generation
 scripts/              Download and generation entry points
 configs/              Experiment configs (planned)
@@ -79,7 +80,7 @@ tests/                Unit, policy, and manifest tests
 docs/                 Architecture and phase notes
 ```
 
-Planned (Phase 2+): `asr/`, `empathy/`, `judge/`, `rag/`, `eval/`, `api/`, and `mcp_server.py`.
+Planned (Phase 3+): `empathy/`, `judge/`, `rag/`, `eval/`, `api/`, and `mcp_server.py`.
 
 ## Data
 
