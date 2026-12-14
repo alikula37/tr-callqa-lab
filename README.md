@@ -90,6 +90,14 @@ python scripts/run_e3_rag_steering.py --tasks /tmp/tasks.jsonl --judge mock --ge
 python scripts/create_labeling_batch.py --n-calls 40 --seed 14 --shared 10
 ```
 
+## Interview dashboard
+
+A self-contained, offline HTML dashboard is tracked at [`docs/interview-dashboard.html`](docs/interview-dashboard.html). Open it directly in a browser; no server or extra dependencies are needed. It includes model selectors, a pair explorer, stability/ASR/compliance panels, a presentation mode, and a 60-second interview pitch.
+
+```bash
+python scripts/build_interview_dashboard.py
+```
+
 ## Results so far
 
 These are **synthetic baseline** numbers, not real-world performance:

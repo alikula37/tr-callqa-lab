@@ -8,6 +8,7 @@
 - **0/40** pairs were missed by all three models; 29 were detected by all, 11 only by decision models.
 - Local by defect: **8/8** `missing_empathy`, **7/8** `missing_verification`, **7/8** `premature_close`, **5/8** `overtalk`, **3/8** `wrong_policy`.
 - **Temperature sensitivity** for the local 4B: 0.7 vs 0.0 on 12 tasks (five complete pairs) gives mean absolute difference **0.250**, max **0.600**, Spearman **0.676**, and **3/15** failed attempts.
+- Self-contained interview dashboard: `docs/interview-dashboard.html`, rebuilt with `scripts/build_interview_dashboard.py`.
 
 ## Findings
 
