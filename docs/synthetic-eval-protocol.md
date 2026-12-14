@@ -36,6 +36,23 @@ The same `gemini-decision-1` model was called three times on four tasks. Scores 
 
 This is expected for a deterministic decision endpoint. It is **not** semantic stability: paraphrased prompts, different orderings, and temperature variation can still change the score. See `docs/results/self_consistency_gemini_v0.1.3.json`.
 
+## Local judge result (v0.1.3)
+
+Qwen3.5-4B Turkish SFT Q4 was run with llama.cpp in Docker (CPU). On four clean/defect pairs:
+
+| Pair | Clean | Defect | Delta |
+|---|---:|---:|---:|
+| Billing | 2.65 | 1.50 | 1.15 |
+| Outage | 2.85 | 1.35 | 1.50 |
+| Cancellation | 2.50 | 2.15 | 0.35 |
+| Device | 3.00 | 1.90 | 1.10 |
+
+- Detection: **4/4**
+- Mean delta: **1.025**
+- Local-vs-decision mean absolute difference: **0.433**
+
+The cancellation “no penalty” defect is under-detected by the 4B model. A local judge alone should not be used as a compliance gate.
+
 ## Current result (v0.1.2)
 
 Four clean/defect pairs (billing, outage, cancellation, device), two OpenCode Go decision models:
