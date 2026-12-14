@@ -55,6 +55,22 @@ Ten tasks (five pairs) were scored under two perturbations:
 
 Scores are stable on this subset: mean absolute movement is ≤0.051 and rank correlation ≥0.94. One Gemini pair flips from miss to detection when neutral context is added, so the marginal pair is context-sensitive. Five pairs and one repeat per variant are not a full semantic-stability guarantee. See `docs/results/prompt_stability_decision_models_v0.1.3.json`.
 
+## Temperature sensitivity (local 4B)
+
+The local 4B was also run at temperature **0.7** and compared with temperature **0.0** on 12 shared tasks (five complete pairs):
+
+| Metric | Value |
+|---|---:|
+| Mean absolute score difference | **0.250** |
+| Max absolute difference | **0.600** |
+| Exact match rate | **0.167** |
+| Mean score shift | 0.083 |
+| Spearman | **0.676** |
+| Detection, temp 0.0 / 0.7 | 3/5 / 4/5 |
+| Failed attempts | **3/15** |
+
+Failures were one response missing the `compassionate_tone` dimension and two dropped connections when the container exited 137 (OOM-killed). Temperature 0.7 moves scores much more than prompt paraphrases (±0.02–0.05), so temperature 0.0 remains the reproducible setting. The detection flip is on five pairs only and is not a quality claim. See `docs/results/temperature_stability_local_4b_v0.1.5.json`.
+
 ## Pair set v1
 
 `scripts/generate_synthetic_pairs.py --n-pairs 40 --seed 14` creates:
@@ -91,23 +107,23 @@ Detection by defect type (mean clean−defect delta):
 
 Artifact: `docs/results/pair_judge_decision_v0.1.3.json`. Rows are reproducible with `scripts/run_pair_judge.py` and `scripts/analyze_pair_judge.py`.
 
-## Local judge full-call comparison (20 pairs)
+## Local judge full-call comparison (40 pairs)
 
-The first 20 pairs (40 tasks) were scored by the local Qwen3.5-4B Q4 judge with the same single-slot configuration, so all three models are compared on exactly the same tasks:
+The local Qwen3.5-4B Q4 judge scored all **40 pairs (80 tasks)** with the same single-slot configuration, so all three models are compared on exactly the same tasks:
 
 | Model | Mean clean | Mean defect | Mean delta | Detection |
 |---|---:|---:|---:|---:|
-| local Qwen3.5-4B Q4 | 2.585 | 2.235 | **0.350** | **15/20** |
-| Gemini Decision 1 | 2.840 | 2.504 | 0.336 | 19/20 |
-| Jev 1.14 | 3.022 | 2.610 | 0.413 | **20/20** |
+| local Qwen3.5-4B Q4 | 2.616 | 2.185 | **0.431** | **30/40** |
+| Gemini Decision 1 | 2.843 | 2.440 | 0.403 | 39/40 |
+| Jev 1.14 | 3.025 | 2.555 | 0.470 | **37/40** |
 
-- Local vs Gemini: mean absolute difference **0.372**, Spearman **0.488**.
-- Local vs Jev: mean absolute difference **0.480**, Spearman **0.488**.
-- All three models missed **0/20** pairs; 15 were detected by all, 5 only by decision models.
-- Local by defect: **4/4** `missing_empathy`, **3/4** `missing_verification`, **3/4** `overtalk`, **3/4** `premature_close`, **2/4** `wrong_policy`.
-- The 10-pair subset gave 8/10 for the 4B, 9/10 for Gemini, 10/10 for Jev; the 20-pair run is the primary result.
+- Local vs Gemini: mean absolute difference **0.327**, Spearman **0.608**.
+- Local vs Jev: mean absolute difference **0.436**, Spearman **0.623**.
+- All three models missed **0/40** pairs; 29 were detected by all, 11 only by decision models.
+- Local by defect: **8/8** `missing_empathy`, **7/8** `missing_verification`, **7/8** `premature_close`, **5/8** `overtalk`, **3/8** `wrong_policy`.
+- The 20-pair subset gave 15/20 for the 4B, 19/20 for Gemini, 20/20 for Jev; the 40-pair run is the primary result.
 
-The 4B can show a larger mean delta than Gemini (0.350 vs 0.336) while detecting fewer pairs (15/20 vs 19/20), so mean delta alone is not a sufficient judge metric. It is a credible cheap first-pass empathy judge, not a verification or policy gate.
+The 4B has a larger mean delta than Gemini (0.431 vs 0.403) while detecting fewer pairs (30/40 vs 39/40), so mean delta alone is not a sufficient judge metric. It is a credible cheap first-pass empathy judge, not a verification or policy gate.
 
 ## Local judge result (4-pair turn-level)
 
@@ -165,7 +181,6 @@ If the OpenCode CLI is not on `PATH`, pass its full path to `--command`. Rows ar
 
 ## Next
 
-- Extend the local 4B sweep from 20 to all 40 pairs.
-- Add temperature variants and a second paraphrase for semantic stability.
+- Run repeated temperature-0.7 trials and a second paraphrase to estimate stability intervals.
 - Run Pusula-9B or Bilge on GPU or a larger host; CPU is too slow for a sweep.
 - Treat any human labels collected later as an external validation set, not a prerequisite.

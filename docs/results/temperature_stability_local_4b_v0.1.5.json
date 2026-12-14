@@ -1,0 +1,43 @@
+{
+  "label": "local 4B temperature stability (0.0 vs 0.7)",
+  "generated_at": "2026-12-14",
+  "status": "synthetic_only_not_human_validation",
+  "valid_for_inference": false,
+  "model": "Qwen3.5-4B.Q4_K_M.gguf",
+  "baseline_temperature": 0.0,
+  "variant_temperature": 0.7,
+  "n_tasks_shared": 12,
+  "n_complete_pairs": 5,
+  "metrics": {
+    "n_tasks": 12,
+    "n_pairs": 5,
+    "mean_abs_difference": 0.25,
+    "max_abs_difference": 0.6,
+    "exact_match_rate": 0.1667,
+    "mean_score_shift": 0.0833,
+    "spearman": 0.6755,
+    "default_detection": "3/5",
+    "variant_detection": "4/5"
+  },
+  "n_failed_tasks": 3,
+  "n_attempted_tasks": 15,
+  "failures": [
+    {
+      "task_id": "pair_0001_defect",
+      "error": "ValueError",
+      "message": "judge did not return dimension compassionate_tone"
+    },
+    {
+      "task_id": "pair_0006_defect",
+      "error": "RemoteDisconnected",
+      "message": "Remote end closed connection without response"
+    },
+    {
+      "task_id": "pair_0007_clean",
+      "error": "RemoteDisconnected",
+      "message": "Remote end closed connection without response"
+    }
+  ],
+  "server_note": "The llama.cpp container exited 137 (OOM-killed) during the temperature run.",
+  "caveat": "Five complete pairs, one temperature run; unstable endpoint and a small sample. Temperature 0.0 remains the reproducible setting."
+}

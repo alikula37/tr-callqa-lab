@@ -37,6 +37,7 @@ A reproducible lab for measuring and steering the quality of Turkish call center
 | 7 | API + dashboard + MCP | done (local demo) |
 | 8 | Release + report | done (v0.1.3) |
 | 9 | v0.1.4 extensions | done (v0.1.4) |
+| 10 | v0.1.5 extensions | done (v0.1.5) |
 
 Phase notes live in [`docs/`](docs/). The technical report is [`docs/report.md`](docs/report.md). Start with [`docs/phase-0.md`](docs/phase-0.md) and follow the phases. Open blockers (human labels, licensed ASR, 9B hardware) are tracked in [`docs/open-blockers.md`](docs/open-blockers.md). Rater instructions are in [`docs/annotation-guide.md`](docs/annotation-guide.md).
 
@@ -106,8 +107,9 @@ These are **synthetic baseline** numbers, not real-world performance:
 | Synthetic E1 (4 pairs, 2 models) | clean-vs-defect detection **8/8**, mean delta **1.48–1.61**, model disagreement **0.155**; turn-level, not human validation |
 | Self-consistency (10 tasks × 3 repeats) | Gemini exact repeat **1.0**, SD **0.0**, ICC **1.0**; Jev exact repeat **0.0**, SD **0.012**, ICC **0.996** |
 | Prompt-variant stability (5 pairs) | mean abs diff **0.021–0.050**, Spearman **0.939–1.000**; one Gemini pair flips |
-| Local Qwen3.5-4B Q4 judge | 4-pair turn-level **4/4**, delta **1.025**; 20-pair full-call **15/20**, delta **0.350**, including 2/4 `wrong_policy` misses |
+| Local Qwen3.5-4B Q4 judge | 4-pair turn-level **4/4**, delta **1.025**; 40-pair full-call **30/40**, delta **0.431**, including 3/8 `wrong_policy` misses |
 | Pusula-9B Q3 smoke | 1 pair: clean **2.90** vs defect **3.00**; no detection; 9B runs but is much slower |
+| Local 4B temperature 0.7 vs 0.0 (5 pairs) | mean abs diff **0.250**, max **0.600**, Spearman **0.676**; **3/15** requests failed |
 
 The compliance numbers come from injected defects; they show the baseline recovers the injector's signal, not that it works on real calls. See [`docs/report.md`](docs/report.md) for limitations.
 

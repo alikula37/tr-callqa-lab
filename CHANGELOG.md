@@ -1,5 +1,21 @@
 # Changelog
 
+## v0.1.5 — 2026-12-14
+
+### Added
+
+- Local Qwen3.5-4B full-call sweep completed on all **40 pairs** (80 tasks): detection **30/40**, mean delta **0.431**.
+- Same tasks: Gemini **39/40** (delta **0.403**), Jev **37/40** (delta **0.470**); local-vs-decision mean absolute difference **0.327 / 0.436**, Spearman **0.608 / 0.623**; **0/40** pairs missed by all three.
+- Local 4B by defect: **8/8** `missing_empathy`, **7/8** `missing_verification`, **7/8** `premature_close`, **5/8** `overtalk`, **3/8** `wrong_policy`.
+- Local 4B temperature sensitivity (0.7 vs 0.0) on 12 tasks / 5 complete pairs: mean absolute difference **0.250**, max **0.600**, Spearman **0.676**; **3/15** attempts failed (one missing dimension, two dropped connections; container OOM-killed).
+- `docs/open-blockers.md` for human labels, licensed call-center ASR, and 9B hardware.
+
+### Changed
+
+- Local 4B mean delta (0.431) is higher than Gemini's (0.403) while detection is lower (30/40 vs 39/40). Mean delta alone is not a sufficient judge metric.
+- The 20-pair comparison is retained as history; the 40-pair run is the primary local result.
+- Version bumped to **0.1.5**.
+
 ## v0.1.4 — 2026-12-14
 
 ### Added

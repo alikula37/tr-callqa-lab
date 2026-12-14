@@ -58,20 +58,20 @@ Qwen3.5 is a reasoning model. The adapter sends `chat_template_kwargs.enable_thi
   - cancellation: clean **2.50** vs defect **2.15** (delta 0.35)
   - device: clean **3.00** vs defect **1.90** (delta 1.10)
   - detection **4/4**, mean delta **1.025**
-- A **20-pair full-dialogue** comparison (40 tasks) with the same single-slot configuration:
+- A **40-pair full-dialogue** comparison (80 tasks) with the same single-slot configuration:
 
 | Model | Mean clean | Mean defect | Mean delta | Detection |
 |---|---:|---:|---:|---:|
-| local Qwen3.5-4B Q4 | 2.585 | 2.235 | **0.350** | **15/20** |
-| Gemini Decision 1 | 2.840 | 2.504 | 0.336 | 19/20 |
-| Jev 1.14 | 3.022 | 2.610 | 0.413 | **20/20** |
+| local Qwen3.5-4B Q4 | 2.616 | 2.185 | **0.431** | **30/40** |
+| Gemini Decision 1 | 2.843 | 2.440 | 0.403 | 39/40 |
+| Jev 1.14 | 3.025 | 2.555 | 0.470 | **37/40** |
 
-- Local vs Gemini mean absolute difference **0.372**, Spearman **0.488**.
-- Local vs Jev mean absolute difference **0.480**, Spearman **0.488**.
-- All three models missed **0/20** pairs; 15 were detected by all and 5 by only the decision models.
-- Local detection by defect: **4/4** `missing_empathy`, **3/4** `missing_verification`, **3/4** `overtalk`, **3/4** `premature_close`, **2/4** `wrong_policy`.
-- The 10-pair subset earlier gave 8/10 for the 4B, 9/10 for Gemini, and 10/10 for Jev; the 20-pair run is the primary result.
-- **Caveat:** the 4B can have a larger mean clean−defect gap than Gemini on this subset (0.350 vs 0.336) while detecting fewer pairs (15/20 vs 19/20). Mean delta alone is not a sufficient judge metric.
+- Local vs Gemini mean absolute difference **0.327**, Spearman **0.608**.
+- Local vs Jev mean absolute difference **0.436**, Spearman **0.623**.
+- All three models missed **0/40** pairs; 29 were detected by all and 11 by only the decision models.
+- Local detection by defect: **8/8** `missing_empathy`, **7/8** `missing_verification`, **7/8** `premature_close`, **5/8** `overtalk`, **3/8** `wrong_policy`.
+- The 20-pair subset gave 15/20 for the 4B, 19/20 for Gemini, and 20/20 for Jev; the 40-pair run is the primary result.
+- **Caveat:** the 4B has a larger mean clean−defect gap than Gemini on this set (0.431 vs 0.403) while detecting fewer pairs (30/40 vs 39/40). Mean delta alone is not a sufficient judge metric.
 - **Pusula-9B Q3_K_M** (~4.68 GB) was downloaded and loaded successfully with `--jinja` on CPU. It needs more output budget than the 4B: 400 tokens truncates the JSON, so use at least 800. A single-pair smoke test scored clean **2.90** vs defect **3.00** on a `missing_verification` pair, i.e. no detection on that pair. A second pair was stopped because 9B prompt processing plus generation exceeds ~20 minutes per task on this host; it is not suitable for a 40-pair sweep.
 
 Pusula-9B server command:
@@ -86,7 +86,9 @@ docker run -d --name callqa-pusula -p 8081:8080 \
 
 The Docker Desktop VM has a 7.36 GiB memory limit, so the 4B server is stopped before loading the 9B. Pusula uses ~5.1 GiB at 4k context.
 
-A four-slot/parallel experiment (`-np 4`, concurrency 4) gave ~2.1× aggregate throughput on four tasks, but per-task latency was worse and scores were not identical to the single-slot configuration (pair_0000 clean moved 2.25 → 2.00). The 20-pair local comparison therefore uses the original single-slot `-c 4096` configuration for comparability.
+A four-slot/parallel experiment (`-np 4`, concurrency 4) gave ~2.1× aggregate throughput on four tasks, but per-task latency was worse and scores were not identical to the single-slot configuration (pair_0000 clean moved 2.25 → 2.00). The 40-pair local comparison therefore uses the original single-slot `-c 4096` configuration for comparability.
+
+Temperature 0.7 was tested against temperature 0.0 on 12 shared tasks (five complete pairs): mean absolute score difference **0.250**, max **0.600**, exact match **0.167**, Spearman **0.676**. Three of 15 attempts failed: one response omitted a rubric dimension and two connections dropped when the container exited 137 (OOM-killed). Temperature 0.0 remains the reproducible judging setting.
 
 Artifacts:
 
@@ -99,4 +101,9 @@ Artifacts:
 - `docs/results/pair_judge_local_20pairs_analysis_v0.1.4.json`
 - `docs/results/pair_judge_local_vs_decision_20pairs_v0.1.4.json`
 - `docs/results/pair_judge_local_20pairs_v0.1.4_rows.jsonl`
+- `docs/results/pair_judge_local_40pairs_v0.1.5.json`
+- `docs/results/pair_judge_local_40pairs_analysis_v0.1.5.json`
+- `docs/results/pair_judge_local_vs_decision_40pairs_v0.1.5.json`
+- `docs/results/pair_judge_local_40pairs_v0.1.5_rows.jsonl`
+- `docs/results/temperature_stability_local_4b_v0.1.5.json`
 - `docs/results/pusula_9b_smoke_v0.1.3.json`

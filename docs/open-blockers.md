@@ -26,7 +26,7 @@ These are the items that cannot be completed honestly on the current machine or 
 ## 4. What is *not* blocked
 
 - 40-pair synthetic decision-model evaluation.
-- Local 4B evaluation on a subset, being extended to all 40 pairs.
+- Local 4B evaluation on all 40 pairs (30/40 detection).
 - Prompt-variant and repeat-consistency checks.
 - Public read-speech ASR baselines with `small` and `large-v3-turbo`.
 - Rule-based compliance checks on synthetic calls.

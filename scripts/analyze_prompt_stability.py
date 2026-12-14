@@ -71,14 +71,13 @@ def _detection(rows: dict[str, dict]) -> tuple[int, int]:
     pairs: dict[str, dict[str, float]] = defaultdict(dict)
     for row in rows.values():
         pairs[row["pair_id"]][row["condition"]] = float(row["overall"])
-    correct = sum(
-        1
+    complete = [
+        conditions
         for conditions in pairs.values()
-        if "clean" in conditions
-        and "defect" in conditions
-        and conditions["clean"] > conditions["defect"]
-    )
-    return correct, len(pairs)
+        if "clean" in conditions and "defect" in conditions
+    ]
+    correct = sum(1 for conditions in complete if conditions["clean"] > conditions["defect"])
+    return correct, len(complete)
 
 
 def main() -> int:
