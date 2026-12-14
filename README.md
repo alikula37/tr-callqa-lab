@@ -29,7 +29,7 @@ A reproducible lab for measuring and steering the quality of Turkish call center
 |---|---|---|
 | 0 | Repository bootstrap | done |
 | 1 | Data manifest + synthetic calls | done |
-| 2 | ASR + diarization baseline | in progress (8-clip public ASR: WER 7.95%) |
+| 2 | ASR + diarization baseline | partial: 8-clip public ASR done (WER 7.95%); diarization pending |
 | 3 | Empathy rubric + human labels | in progress (rubric + tooling) |
 | 4 | Judge validation (E1) | in progress (hardened tooling; real E1 pending) |
 | 5 | QA scorecard + compliance RAG | in progress (hardened baseline) |
