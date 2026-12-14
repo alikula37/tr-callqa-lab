@@ -100,7 +100,7 @@ These are **synthetic baseline** results, not real-world performance.
 | Full-call decision judges (40 pairs) | Gemini **39/40**, delta **0.403**; Jev **37/40**, delta **0.470**; disagreement **0.209**; `wrong_policy` near-invisible |
 | Self-consistency (3 repeats) | Gemini exact repeat **1.0**, SD **0.0**, ICC **1.0**; Jev exact repeat **0.0**, SD **0.012**, ICC **0.996** |
 | Prompt-variant stability (5 pairs) | mean abs diff **0.021–0.050**, Spearman **0.939–1.000**; detection stable except one Gemini pair |
-| Local 4B temperature 0.7 vs 0.0 (5 pairs) | mean abs diff **0.250**, max **0.600**, Spearman **0.676**; **3/15** requests failed |
+| Local 4B temperature 0.7 vs 0.0 (5 pairs) | mean abs diff **0.250**, max **0.600**, Spearman **0.676**; **3/15** attempts failed |
 | Local Qwen3.5-4B Q4 judge (4 pairs) | detection **4/4**, mean delta **1.025**, local-vs-decision mean abs diff **0.433**; cancellation defect under-detected |
 | Local Qwen3.5-4B full-call (40 pairs) | detection **30/40**, delta **0.431**; misses 3/8 policy, 3/8 overtalk, 1/8 verification, 1/8 premature-close; Gemini 39/40, Jev 37/40 on the same tasks |
 | Pusula-9B Q3 smoke (1 pair) | clean **2.90** vs defect **3.00**; no detection on `missing_verification`; 9B runs but is much slower |

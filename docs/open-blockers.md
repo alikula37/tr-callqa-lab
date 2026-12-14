@@ -1,4 +1,4 @@
-# Open blockers (as of v0.1.4)
+# Open blockers (as of v0.1.5)
 
 These are the items that cannot be completed honestly on the current machine or without external data.
 

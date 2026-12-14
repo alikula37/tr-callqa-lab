@@ -109,7 +109,7 @@ These are **synthetic baseline** numbers, not real-world performance:
 | Prompt-variant stability (5 pairs) | mean abs diff **0.021–0.050**, Spearman **0.939–1.000**; one Gemini pair flips |
 | Local Qwen3.5-4B Q4 judge | 4-pair turn-level **4/4**, delta **1.025**; 40-pair full-call **30/40**, delta **0.431**, including 3/8 `wrong_policy` misses |
 | Pusula-9B Q3 smoke | 1 pair: clean **2.90** vs defect **3.00**; no detection; 9B runs but is much slower |
-| Local 4B temperature 0.7 vs 0.0 (5 pairs) | mean abs diff **0.250**, max **0.600**, Spearman **0.676**; **3/15** requests failed |
+| Local 4B temperature 0.7 vs 0.0 (5 pairs) | mean abs diff **0.250**, max **0.600**, Spearman **0.676**; **3/15** attempts failed |
 
 The compliance numbers come from injected defects; they show the baseline recovers the injector's signal, not that it works on real calls. See [`docs/report.md`](docs/report.md) for limitations.
 

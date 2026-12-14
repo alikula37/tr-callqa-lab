@@ -9,7 +9,7 @@
 
 ## Engineering notes
 
-- A four-slot `llama.cpp` configuration (`-np 4`, concurrency 4) improved aggregate throughput on a small test but changed scores (pair_0000 clean 2.25 → 2.00) and had worse per-task latency. The primary 20-pair comparison therefore uses the single-slot configuration.
+- A four-slot `llama.cpp` configuration (`-np 4`, concurrency 4) improved aggregate throughput on a small test but changed scores (pair_0000 clean 2.25 → 2.00) and had worse per-task latency. The v0.1.4 comparison therefore uses the single-slot configuration; v0.1.5 extends the same configuration to all 40 pairs.
 - The local 4B can show a larger mean clean−defect delta than Gemini while detecting fewer pairs. Detection rate and model agreement must be reported together; a large delta alone is not evidence of a better judge.
 - Pusula-9B is still limited by CPU speed on this host (>20 minutes per task). No larger machine is available; the 9B result remains a runtime smoke test.
 
