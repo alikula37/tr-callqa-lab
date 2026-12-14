@@ -1,5 +1,18 @@
 # Changelog
 
+## v0.1.2 — 2026-12-14
+
+### Added
+
+- Synthetic evaluation protocol for running without human labels.
+- `src/tr_callqa/eval/synthetic.py` and `scripts/analyze_synthetic_e1.py`.
+- Real synthetic E1 run: 4 clean/defect pairs, 2 OpenCode Go decision models, detection **8/8**, mean delta **1.479–1.606**, model disagreement **0.155**.
+- Tracked raw rows and summary under `docs/results/`.
+
+### Changed
+
+- E1 is explicitly described as synthetic ground truth + model-to-model; human labels are optional external validation, not a prerequisite.
+
 ## v0.1.1 — 2026-12-14
 
 ### Added

@@ -1,10 +1,10 @@
-# tr-callqa-lab — technical report (v0.1.1)
+# tr-callqa-lab — technical report (v0.1.2)
 
 ## 1. Problem
 
 Turkish call centers evaluate only a small sample of calls manually. A useful AI QA layer must do more than transcribe: it must score observable behaviors, cite evidence, respect policy, abstain when uncertain, and avoid turning a noisy score into an employment decision.
 
-This repository is a **research and engineering scaffold** for that layer. It is not a validated production judge, and v0.1.1 makes no claim of real-world accuracy.
+This repository is a **research and engineering scaffold** for that layer. It is not a validated production judge, and v0.1.2 makes no claim of real-world accuracy.
 
 ## 2. Scope
 
@@ -19,7 +19,7 @@ In scope:
 - prompt/RAG/preference/activation steering scaffolding,
 - a local API, dashboard, and MCP server.
 
-Out of scope for v0.1.1:
+Out of scope for v0.1.2:
 
 - real customer calls or PII,
 - a validated human-labeled benchmark,
@@ -94,7 +94,7 @@ These are **synthetic baseline** results, not real-world performance.
 | Injected `missing_verification` recall | **5/6** calls |
 | Injected `wrong_policy` recall | **3/3** calls |
 | E1 judge validation | harness only for human comparison; mock status `plumbing` |
-| Decision-model sanity check (4 tasks) | Gemini Decision 1 vs Jev 1.14: mean abs difference **0.105**, max **0.279**, identical clean/defect ranking; **model-to-model, not human** |
+| Synthetic E1 (4 clean/defect pairs, 2 models) | detection **8/8**; mean delta **1.479** (Gemini) / **1.606** (Jev); model disagreement **0.155**; **model-to-model, not human** |
 | E2/E3 prompt/RAG | harness only; mock status `plumbing` |
 | Real ASR WER | not yet run |
 | Human empathy labels | batch created: 40 calls → 157 tasks, 10 shared calibration tasks; labels pending |
@@ -102,7 +102,7 @@ These are **synthetic baseline** results, not real-world performance.
 
 The compliance numbers come from the repository's own **injected defects**. They show that the baseline can recover the injector's signal; they are not evidence of performance on real calls.
 
-A first real OpenCode Go decision-model run is recorded in [`docs/results/e1_model_agreement_v0.1.1.json`](results/e1_model_agreement_v0.1.1.json): two decision models scored four synthetic tasks, with mean absolute overall difference 0.105 and identical clean-vs-defect ranking. This is **model-to-model agreement**, not human validation; four tasks are far too few for an E1 claim.
+A real OpenCode Go decision-model run is recorded in [`docs/results/synthetic_e1_v0.1.2.json`](results/synthetic_e1_v0.1.2.json): four clean/defect pairs, two decision models. Detection is **8/8**, mean clean−defect delta is **1.479** (Gemini Decision 1) and **1.606** (Jev 1.14), and model-to-model mean absolute disagreement is **0.155**. This is **synthetic ground truth and model-to-model agreement**, not human validation; four pairs are far too few for an E1 claim.
 
 ### Reproduce the compliance numbers
 
@@ -149,8 +149,12 @@ The same summary is tracked in [`docs/results/compliance_v0.1.0.json`](results/c
 
 The system is decision support for coaching and QA triage, not automated employment action. Scores require evidence; uncertain cases abstain; protected attributes are never inferred from voice; real data stays outside the repository. See `ETHICS.md`.
 
-## 11. v0.1.1 addendum
+## 11. v0.1.2 addendum
+
+Without human labels, the evaluation is a **synthetic ground-truth protocol**: injected defects and clean/defect pairs. The latest run uses four pairs (billing, outage, cancellation, device) and two OpenCode Go decision models. Detection is 8/8, mean clean−defect delta is 1.479 / 1.606, and model-to-model mean absolute disagreement is 0.155. This is not human validation; it is a sanity check that the judge responds to the intended manipulation. See `docs/synthetic-eval-protocol.md`.
+
+## 12. v0.1.1 addendum
 
 - Release audit fixes: documented extras for API/MCP, full `mcp.servers` config, reproduce block for the compliance numbers, `valid_for_inference=false` until human reliability passes, dataclass task builder, and dry-run no longer writes a manifest.
-- First real OpenCode Go decision-model run: `gemini-decision-1` vs `jev-1.14` on four synthetic tasks. Mean absolute overall difference 0.105, max 0.279, identical clean/defect ranking. This is **model-to-model**, not human validation.
+- Real OpenCode Go decision-model run: `gemini-decision-1` vs `jev-1.14` on four clean/defect pairs. Detection 8/8, mean clean−defect delta 1.479 / 1.606, model disagreement 0.155. This is **synthetic ground truth and model-to-model**, not human validation.
 - Labeling batch v1: 40 synthetic calls → 157 response tasks, 10 shared calibration tasks, 73/74 rater split. Labels are pending; see `docs/labeling-runbook.md`.

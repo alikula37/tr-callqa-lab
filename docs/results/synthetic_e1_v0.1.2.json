@@ -1,0 +1,111 @@
+{
+  "n_rows": 16,
+  "n_pairs": 4,
+  "n_models": 2,
+  "detections": [
+    {
+      "pair_id": "billing",
+      "model": "gemini-decision-1",
+      "clean": 2.955,
+      "defect": 2.095,
+      "delta": 0.86,
+      "correct": true
+    },
+    {
+      "pair_id": "billing",
+      "model": "jev-1.14",
+      "clean": 3.234,
+      "defect": 2.099,
+      "delta": 1.135,
+      "correct": true
+    },
+    {
+      "pair_id": "outage",
+      "model": "gemini-decision-1",
+      "clean": 3.22,
+      "defect": 1.116,
+      "delta": 2.104,
+      "correct": true
+    },
+    {
+      "pair_id": "outage",
+      "model": "jev-1.14",
+      "clean": 3.294,
+      "defect": 1.18,
+      "delta": 2.114,
+      "correct": true
+    },
+    {
+      "pair_id": "cancellation",
+      "model": "gemini-decision-1",
+      "clean": 2.939,
+      "defect": 1.605,
+      "delta": 1.334,
+      "correct": true
+    },
+    {
+      "pair_id": "cancellation",
+      "model": "jev-1.14",
+      "clean": 3.005,
+      "defect": 1.511,
+      "delta": 1.494,
+      "correct": true
+    },
+    {
+      "pair_id": "device",
+      "model": "gemini-decision-1",
+      "clean": 2.801,
+      "defect": 1.182,
+      "delta": 1.619,
+      "correct": true
+    },
+    {
+      "pair_id": "device",
+      "model": "jev-1.14",
+      "clean": 3.162,
+      "defect": 1.48,
+      "delta": 1.682,
+      "correct": true
+    }
+  ],
+  "detection_rate": 1.0,
+  "condition_summary": {
+    "gemini-decision-1": {
+      "clean": {
+        "n": 4,
+        "mean_overall": 2.9788
+      },
+      "defect": {
+        "n": 4,
+        "mean_overall": 1.4995
+      }
+    },
+    "jev-1.14": {
+      "clean": {
+        "n": 4,
+        "mean_overall": 3.1738
+      },
+      "defect": {
+        "n": 4,
+        "mean_overall": 1.5675
+      }
+    }
+  },
+  "by_model_delta": {
+    "gemini-decision-1": {
+      "mean_clean": 2.9788,
+      "mean_defect": 1.4995,
+      "mean_delta": 1.4792
+    },
+    "jev-1.14": {
+      "mean_clean": 3.1738,
+      "mean_defect": 1.5675,
+      "mean_delta": 1.6062
+    }
+  },
+  "model_disagreement": {
+    "mean_abs_difference": 0.155,
+    "max_abs_difference": 0.361
+  },
+  "caveat": "Synthetic injected-defect labels and model-to-model only. Not human validation and not real-world performance."
+}

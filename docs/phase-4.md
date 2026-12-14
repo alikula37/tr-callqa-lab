@@ -53,7 +53,7 @@ The Phase 3–4 audit found measurement-layer problems; these are fixed in code 
 
 ## Open items
 
-- A 4-task OpenCode Go decision-model sanity check is recorded in `docs/results/e1_model_agreement_v0.1.1.json`; expand it to 150 tasks and pair it with human labels.
+- A synthetic E1 run (4 clean/defect pairs, 2 decision models) is recorded in `docs/results/synthetic_e1_v0.1.2.json`; expand to 20–40 pairs and add self-consistency. Human labels are optional external validation, not a prerequisite.
 - Run a local 3B/4B judge on the same set; compare calibration and bias.
 - Add bootstrap confidence intervals for QWK/ICC/MAE.
 - Add a calibration split: fit isotonic on dev, report ECE on test.

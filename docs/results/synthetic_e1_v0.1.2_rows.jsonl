@@ -1,0 +1,16 @@
+{"pair_id":"billing","condition":"clean","model":"gemini-decision-1","overall":2.955}
+{"pair_id":"billing","condition":"defect","model":"gemini-decision-1","overall":2.095}
+{"pair_id":"billing","condition":"clean","model":"jev-1.14","overall":3.234}
+{"pair_id":"billing","condition":"defect","model":"jev-1.14","overall":2.099}
+{"pair_id":"outage","condition":"clean","model":"gemini-decision-1","overall":3.22}
+{"pair_id":"outage","condition":"defect","model":"gemini-decision-1","overall":1.116}
+{"pair_id":"outage","condition":"clean","model":"jev-1.14","overall":3.294}
+{"pair_id":"outage","condition":"defect","model":"jev-1.14","overall":1.18}
+{"pair_id":"cancellation","condition":"clean","model":"gemini-decision-1","overall":2.939}
+{"pair_id":"cancellation","condition":"defect","model":"gemini-decision-1","overall":1.605}
+{"pair_id":"cancellation","condition":"clean","model":"jev-1.14","overall":3.005}
+{"pair_id":"cancellation","condition":"defect","model":"jev-1.14","overall":1.511}
+{"pair_id":"device","condition":"clean","model":"gemini-decision-1","overall":2.801}
+{"pair_id":"device","condition":"defect","model":"gemini-decision-1","overall":1.182}
+{"pair_id":"device","condition":"clean","model":"jev-1.14","overall":3.162}
+{"pair_id":"device","condition":"defect","model":"jev-1.14","overall":1.48}

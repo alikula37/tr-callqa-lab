@@ -35,7 +35,7 @@ A reproducible lab for measuring and steering the quality of Turkish call center
 | 5 | QA scorecard + compliance RAG | in progress (hardened baseline) |
 | 6 | Steering experiments (E2–E5) | in progress (harness + math) |
 | 7 | API + dashboard + MCP | done (local demo) |
-| 8 | Release + report | done (v0.1.1) |
+| 8 | Release + report | done (v0.1.2) |
 
 Phase notes live in [`docs/`](docs/). The technical report is [`docs/report.md`](docs/report.md). Start with [`docs/phase-0.md`](docs/phase-0.md) and follow the phases. Rater instructions are in [`docs/annotation-guide.md`](docs/annotation-guide.md).
 
@@ -99,7 +99,7 @@ These are **synthetic baseline** numbers, not real-world performance:
 | Clean-call false positives | **0/38** call level; **0/152** task level |
 | Injected `missing_verification` recall | **5/6** calls |
 | Injected `wrong_policy` recall | **3/3** calls |
-| E1/E2/E3 | harness only; mock runs are marked `plumbing`. A 4-task **model-to-model** sanity check is in `docs/results/e1_model_agreement_v0.1.1.json` (not human validation). |
+| Synthetic E1 (4 pairs, 2 models) | clean-vs-defect detection **8/8**, mean delta **1.48–1.61**, model disagreement **0.155**; not human validation |
 
 The compliance numbers come from injected defects; they show the baseline recovers the injector's signal, not that it works on real calls. See [`docs/report.md`](docs/report.md) for limitations.
 
