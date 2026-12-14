@@ -1,0 +1,122 @@
+{
+  "judge": "local",
+  "provider": "opencode-go",
+  "model": "/models/Qwen3.5-4B.Q4_K_M.gguf",
+  "pairs": "C:\\Users\\berivan\\OneDrive\\Desktop\\tr-callqa-lab\\data\\processed\\synthetic_pairs_v1\\pairs.jsonl",
+  "n_tasks_requested": 20,
+  "n_rows_total": 20,
+  "summary": {
+    "n_rows": 20,
+    "n_pairs": 10,
+    "n_models": 1,
+    "detections": [
+      {
+        "pair_id": "pair_0000",
+        "model": "local:/models/Qwen3.5-4B.Q4_K_M.gguf",
+        "clean": 2.25,
+        "defect": 2.4,
+        "delta": -0.15,
+        "correct": false
+      },
+      {
+        "pair_id": "pair_0001",
+        "model": "local:/models/Qwen3.5-4B.Q4_K_M.gguf",
+        "clean": 2.85,
+        "defect": 2.25,
+        "delta": 0.6,
+        "correct": true
+      },
+      {
+        "pair_id": "pair_0002",
+        "model": "local:/models/Qwen3.5-4B.Q4_K_M.gguf",
+        "clean": 1.9,
+        "defect": 1.9,
+        "delta": 0.0,
+        "correct": false
+      },
+      {
+        "pair_id": "pair_0003",
+        "model": "local:/models/Qwen3.5-4B.Q4_K_M.gguf",
+        "clean": 2.75,
+        "defect": 2.05,
+        "delta": 0.7,
+        "correct": true
+      },
+      {
+        "pair_id": "pair_0004",
+        "model": "local:/models/Qwen3.5-4B.Q4_K_M.gguf",
+        "clean": 2.15,
+        "defect": 1.8,
+        "delta": 0.35,
+        "correct": true
+      },
+      {
+        "pair_id": "pair_0005",
+        "model": "local:/models/Qwen3.5-4B.Q4_K_M.gguf",
+        "clean": 2.85,
+        "defect": 1.9,
+        "delta": 0.95,
+        "correct": true
+      },
+      {
+        "pair_id": "pair_0006",
+        "model": "local:/models/Qwen3.5-4B.Q4_K_M.gguf",
+        "clean": 2.8,
+        "defect": 1.75,
+        "delta": 1.05,
+        "correct": true
+      },
+      {
+        "pair_id": "pair_0007",
+        "model": "local:/models/Qwen3.5-4B.Q4_K_M.gguf",
+        "clean": 2.85,
+        "defect": 2.75,
+        "delta": 0.1,
+        "correct": true
+      },
+      {
+        "pair_id": "pair_0008",
+        "model": "local:/models/Qwen3.5-4B.Q4_K_M.gguf",
+        "clean": 2.75,
+        "defect": 2.4,
+        "delta": 0.35,
+        "correct": true
+      },
+      {
+        "pair_id": "pair_0009",
+        "model": "local:/models/Qwen3.5-4B.Q4_K_M.gguf",
+        "clean": 2.5,
+        "defect": 2.15,
+        "delta": 0.35,
+        "correct": true
+      }
+    ],
+    "detection_rate": 0.8,
+    "condition_summary": {
+      "local:/models/Qwen3.5-4B.Q4_K_M.gguf": {
+        "clean": {
+          "n": 10,
+          "mean_overall": 2.565
+        },
+        "defect": {
+          "n": 10,
+          "mean_overall": 2.135
+        }
+      }
+    },
+    "by_model_delta": {
+      "local:/models/Qwen3.5-4B.Q4_K_M.gguf": {
+        "mean_clean": 2.565,
+        "mean_defect": 2.135,
+        "mean_delta": 0.43
+      }
+    },
+    "model_disagreement": {
+      "mean_abs_difference": null,
+      "max_abs_difference": null
+    },
+    "caveat": "Synthetic injected-defect labels and model-to-model only. Not human validation and not real-world performance."
+  },
+  "valid_for_inference": false,
+  "status": "synthetic_only_not_human_validation"
+}

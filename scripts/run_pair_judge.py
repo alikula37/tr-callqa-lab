@@ -126,6 +126,7 @@ def main() -> int:
         "pairs": str(args.pairs),
         "n_tasks_requested": len(tasks),
         "n_rows_total": len(rows),
+        "valid_for_inference": False,
         "summary": summary,
     }
     args.out.parent.mkdir(parents=True, exist_ok=True)

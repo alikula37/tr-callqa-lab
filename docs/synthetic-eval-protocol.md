@@ -75,6 +75,23 @@ Detection by defect type (mean clean−defect delta):
 
 Artifact: `docs/results/pair_judge_decision_v0.1.3.json`. Rows are reproducible with `scripts/run_pair_judge.py` and `scripts/analyze_pair_judge.py`.
 
+## Local judge full-call comparison (10 pairs)
+
+The first 10 pairs were also scored by the local Qwen3.5-4B Q4 judge, so all three models are compared on exactly the same 20 tasks:
+
+| Model | Mean clean | Mean defect | Mean delta | Detection |
+|---|---:|---:|---:|---:|
+| local Qwen3.5-4B Q4 | 2.565 | 2.135 | **0.430** | **8/10** |
+| Gemini Decision 1 | 2.800 | 2.504 | 0.296 | 9/10 |
+| Jev 1.14 | 3.028 | 2.653 | 0.375 | **10/10** |
+
+- Local vs Gemini: mean absolute difference **0.391**, Spearman **0.500**.
+- Local vs Jev: mean absolute difference **0.509**, Spearman **0.608**.
+- All three models missed **0/10** pairs; 8 were detected by all, 2 only by decision models.
+- By defect: local catches **2/2** `missing_empathy`, **2/2** `overtalk`, **2/2** `premature_close`; only **1/2** `missing_verification` and **1/2** `wrong_policy`.
+
+The local 4B is a credible cheap first-pass empathy judge. It is not a verification or policy gate.
+
 ## Local judge result (4-pair turn-level)
 
 Qwen3.5-4B Turkish SFT Q4 was run with llama.cpp in Docker (CPU). On four clean/defect pairs:

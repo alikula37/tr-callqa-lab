@@ -52,18 +52,31 @@ Qwen3.5 is a reasoning model. The adapter sends `chat_template_kwargs.enable_thi
 - Qwen3.5-4B Q4_K_M (~2.7 GB) downloaded.
 - Windows Application Control blocks local `.exe` and `.dll` inference (`llama-server.exe`, `llama_cpp` DLL).
 - Workaround: official `ghcr.io/ggml-org/llama.cpp:server` container runs under Docker Desktop; model mounted from Windows.
-- An eight-task (four-pair) local run completed on CPU:
+- A four-pair **turn-level** local run completed on CPU:
   - billing: clean **2.65** vs defect **1.50** (delta 1.15)
   - outage: clean **2.85** vs defect **1.35** (delta 1.50)
   - cancellation: clean **2.50** vs defect **2.15** (delta 0.35)
   - device: clean **3.00** vs defect **1.90** (delta 1.10)
   - detection **4/4**, mean delta **1.025**
-  - local-vs-decision mean absolute difference **0.433**, max **0.718**
-- **Caveat:** the 4B judge is much less sensitive to the cancellation “no penalty” defect than the decision models. A local judge alone is not a compliance gate.
-- A **20-task (10-pair) full-dialogue** local run is in progress; the 40-pair decision-model comparison is already recorded in `docs/results/pair_judge_decision_v0.1.3.json`.
-- Bilge-9B / Pusula-9B were researched but not run: 9B Q3/Q4 is tight on 6 GB and CPU inference would be much slower.
+- A **10-pair full-dialogue** comparison on the same tasks as the decision models:
+
+| Model | Mean clean | Mean defect | Mean delta | Detection |
+|---|---:|---:|---:|---:|
+| local Qwen3.5-4B Q4 | 2.565 | 2.135 | **0.430** | **8/10** |
+| Gemini Decision 1 | 2.800 | 2.504 | 0.296 | 9/10 |
+| Jev 1.14 | 3.028 | 2.653 | 0.375 | **10/10** |
+
+- Local vs Gemini mean absolute difference **0.391**, Spearman **0.500**.
+- Local vs Jev mean absolute difference **0.509**, Spearman **0.608**.
+- All three models missed **0/10** pairs; 8 pairs were detected by all and 2 by only the decision models.
+- The local model catches **2/2** `missing_empathy`, **2/2** `overtalk`, and **2/2** `premature_close`, but only **1/2** `missing_verification` and **1/2** `wrong_policy`.
+- **Caveat:** the 4B judge is a credible cheap first-pass empathy judge, not a compliance gate. It misses verification and policy defects that the decision models catch.
+- Pusula-9B Q3_K_M (~4.68 GB) is downloaded; it has not been run yet (Docker memory limit and CPU speed).
 
 Artifacts:
 
 - `docs/results/local_judge_qwen35_4b_v0.1.3.json`
 - `docs/results/model_comparison_v0.1.3.json`
+- `docs/results/pair_judge_local_10pairs_v0.1.3.json`
+- `docs/results/pair_judge_local_analysis_v0.1.3.json`
+- `docs/results/pair_judge_local_vs_decision_v0.1.3.json`
