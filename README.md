@@ -105,6 +105,7 @@ These are **synthetic baseline** numbers, not real-world performance:
 | Synthetic E1 (4 pairs, 2 models) | clean-vs-defect detection **8/8**, mean delta **1.48–1.61**, model disagreement **0.155**; turn-level, not human validation |
 | Self-consistency (10 tasks × 3 repeats) | Gemini exact repeat **1.0**, SD **0.0**, ICC **1.0**; Jev exact repeat **0.0**, SD **0.012**, ICC **0.996** |
 | Local Qwen3.5-4B Q4 judge | 4-pair turn-level **4/4**, delta **1.025**; 10-pair full-call **8/10**, delta **0.430**, misses 1 verification + 1 policy pair |
+| Pusula-9B Q3 smoke | 1 pair: clean **2.90** vs defect **3.00**; no detection; 9B runs but is much slower |
 
 The compliance numbers come from injected defects; they show the baseline recovers the injector's signal, not that it works on real calls. See [`docs/report.md`](docs/report.md) for limitations.
 

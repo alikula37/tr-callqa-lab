@@ -1,0 +1,27 @@
+{
+  "label": "Pusula-9B Q3 local judge smoke test",
+  "generated_at": "2026-12-14",
+  "status": "synthetic_only_not_human_validation",
+  "valid_for_inference": false,
+  "model": "Pusula-9B.Q3_K_M.gguf",
+  "runtime": "llama.cpp server in Docker, CPU, --jinja, 4096 context, max_tokens=800",
+  "n_pairs_completed": 1,
+  "pairs": [
+    {
+      "pair_id": "pair_0000",
+      "scenario": "billing_dispute",
+      "defect": "missing_verification",
+      "clean": 2.9,
+      "defect": 3.0,
+      "delta": -0.1,
+      "detected": false
+    }
+  ],
+  "notes": [
+    "The model loads and returns valid judge JSON with --jinja and at least 800 max tokens.",
+    "With 400 max tokens the JSON is truncated; the 4B is much faster on this host.",
+    "A second pair was stopped: 9B prompt processing plus generation exceeds ~20 minutes per task on this host.",
+    "One pair is far too few to rank models; this only verifies the 9B runtime."
+  ],
+  "caveat": "Synthetic injected-defect label only. Not human validation and not real-world performance."
+}

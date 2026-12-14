@@ -71,7 +71,19 @@ Qwen3.5 is a reasoning model. The adapter sends `chat_template_kwargs.enable_thi
 - All three models missed **0/10** pairs; 8 pairs were detected by all and 2 by only the decision models.
 - The local model catches **2/2** `missing_empathy`, **2/2** `overtalk`, and **2/2** `premature_close`, but only **1/2** `missing_verification` and **1/2** `wrong_policy`.
 - **Caveat:** the 4B judge is a credible cheap first-pass empathy judge, not a compliance gate. It misses verification and policy defects that the decision models catch.
-- Pusula-9B Q3_K_M (~4.68 GB) is downloaded; it has not been run yet (Docker memory limit and CPU speed).
+- **Pusula-9B Q3_K_M** (~4.68 GB) was downloaded and loaded successfully with `--jinja` on CPU. It needs more output budget than the 4B: 400 tokens truncates the JSON, so use at least 800. A single-pair smoke test scored clean **2.90** vs defect **3.00** on a `missing_verification` pair, i.e. no detection on that pair. A second pair was stopped because 9B prompt processing plus generation exceeds ~20 minutes per task on this host; it is not suitable for a 40-pair sweep.
+
+Pusula-9B server command:
+
+```bash
+docker run -d --name callqa-pusula -p 8081:8080 \
+  -v "C:\path\to\models:/models" \
+  ghcr.io/ggml-org/llama.cpp:server \
+  -m /models/Pusula-9B.Q3_K_M.gguf -c 4096 -t 8 --jinja \
+  --host 0.0.0.0 --port 8080
+```
+
+The Docker Desktop VM has a 7.36 GiB memory limit, so the 4B server is stopped before loading the 9B. Pusula uses ~5.1 GiB at 4k context.
 
 Artifacts:
 

@@ -15,6 +15,7 @@
 
 - Full-call decision judging on 40 pairs: Gemini **39/40**, delta **0.403**; Jev **37/40**, delta **0.470**.
 - Local 4B full-call comparison on 10 pairs: **8/10**, delta **0.430**; Gemini **9/10**, Jev **10/10**; local-vs-decision Spearman **0.50–0.61**.
+- Pusula-9B Q3 loaded and ran (single-pair smoke: clean 2.90 vs defect 3.00, no detection); needs ≥800 output tokens and is much slower than the 4B.
 - Documented the unit-of-analysis effect: turn-level defects show much larger deltas than full-dialogue defects.
 - `wrong_policy` is nearly invisible to empathy judges (0.111 / 0.027), confirming that compliance must stay rule-based.
 
