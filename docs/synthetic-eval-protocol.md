@@ -57,7 +57,7 @@ Both decision models scored the **full dialogue**, not a single turn. The judge 
 | `gemini-decision-1` | 2.843 | 2.440 | **0.403** | **39/40** |
 | `jev-1.14` | 3.025 | 2.555 | **0.470** | **37/40** |
 
-Model-to-model mean absolute difference: **0.209** (max 0.535).
+Model-to-model mean absolute difference: **0.209** (max 0.535). Both models missed **0/40** pairs: 36 pairs were detected by both, 4 by only one. The errors are complementary, not shared.
 
 Detection by defect type (mean clean−defect delta):
 

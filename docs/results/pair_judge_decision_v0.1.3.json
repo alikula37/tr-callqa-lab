@@ -2,6 +2,7 @@
   "label": "clean/defect pair judge comparison on full-call transcripts",
   "generated_at": "2026-12-14",
   "status": "synthetic_only_not_human_validation",
+  "valid_for_inference": false,
   "source_rows": [
     "results\\pair_judge\\gemini_80.rows.jsonl",
     "results\\pair_judge\\jev_80.rows.jsonl"
@@ -99,6 +100,11 @@
         "detection": "5/8"
       }
     }
+  },
+  "detection_overlap": {
+    "pairs_with_all_models_correct": 36,
+    "pairs_with_no_model_correct": 0,
+    "pairs_with_partial_detection": 4
   },
   "model_disagreement": {
     "mean_abs_difference": 0.2085,
@@ -706,6 +712,5 @@
       }
     }
   ],
-  "caveat": "Synthetic injected-defect labels and model-to-model only. Full-dialogue transcripts; not human validation and not real-world performance.",
-  "valid_for_inference": false
+  "caveat": "Synthetic injected-defect labels and model-to-model only. Full-dialogue transcripts; not human validation and not real-world performance."
 }

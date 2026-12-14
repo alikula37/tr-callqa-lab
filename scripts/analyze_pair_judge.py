@@ -94,6 +94,26 @@ def main() -> int:
         }
 
     summary = summarize_synthetic(rows)
+    overlap = {
+        "pairs_with_all_models_correct": 0,
+        "pairs_with_no_model_correct": 0,
+        "pairs_with_partial_detection": 0,
+    }
+    for pair_id in meta:
+        votes = []
+        for model in models:
+            conditions = by_pair_model.get((pair_id, model), {})
+            if "clean" in conditions and "defect" in conditions:
+                votes.append(conditions["clean"] > conditions["defect"])
+        if not votes:
+            continue
+        if all(votes):
+            overlap["pairs_with_all_models_correct"] += 1
+        elif any(votes):
+            overlap["pairs_with_partial_detection"] += 1
+        else:
+            overlap["pairs_with_no_model_correct"] += 1
+
     per_pair = []
     for pair_id in sorted(meta):
         item = {
@@ -121,6 +141,7 @@ def main() -> int:
         "n_pairs": len(meta),
         "models": model_summary,
         "by_defect": by_defect,
+        "detection_overlap": overlap,
         "model_disagreement": summary["model_disagreement"],
         "per_pair": per_pair,
         "caveat": (
