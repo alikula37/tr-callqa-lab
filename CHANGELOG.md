@@ -1,5 +1,22 @@
 # Changelog
 
+## v0.1.4 — 2026-12-14
+
+### Added
+
+- Prompt-variant semantic-stability probes (`paraphrase`, `reverse_order`, `neutral_prefix`) and `scripts/analyze_prompt_stability.py`.
+- On 5 pairs: mean absolute movement **0.021–0.050**, Spearman **0.939–1.000**; one marginal Gemini pair flips under neutral context.
+- `faster-whisper large-v3-turbo` ASR baseline: wideband **WER 1.79% / CER 0.38%**; 8 kHz μ-law **WER 3.87% / CER 1.36%**.
+- `--cpu-threads` for ASR inference and `--concurrency` for the pair judge.
+- Local 4B 20-pair full-call comparison: **15/20**, delta **0.350**; Gemini **19/20**, Jev **20/20**; local-vs-decision Spearman **0.488**.
+- `scripts/compare_pair_judges.py` for shared-task model comparison.
+
+### Changed
+
+- The 20-pair local run uses the original single-slot 4B configuration. A four-slot/concurrency experiment changed scores (pair_0000 clean 2.25 → 2.00) and was not used for the primary comparison.
+- The 4B can have a larger mean delta than Gemini while detecting fewer pairs, so mean delta alone is not a sufficient judge metric.
+- Version bumped to **0.1.4**.
+
 ## v0.1.3 — 2026-12-14
 
 ### Added
@@ -10,7 +27,6 @@
 - Local **Qwen3.5-4B Turkish SFT Q4** judge running through `llama.cpp` in Docker; 4-pair turn-level detection **4/4**, delta **1.025**.
 - Public ASR baseline: `faster-whisper small`, 8 read Turkish utterances, wideband **WER 7.95% / CER 1.32%**; 8 kHz μ-law **WER 11.76% / CER 2.73%**.
 - Self-consistency run on 10 tasks × 3 repeats: Gemini exact repeat **1.0** / SD **0.0** / ICC **1.0**; Jev exact repeat **0.0** / SD **0.0122** / ICC **0.9964**.
-- Prompt-variant stability on 5 pairs: mean absolute movement **0.021–0.050**, Spearman **0.939–1.000**; one marginal Gemini pair flips under neutral context.
 
 ### Changed
 

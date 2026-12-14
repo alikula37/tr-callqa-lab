@@ -91,22 +91,23 @@ Detection by defect type (mean clean−defect delta):
 
 Artifact: `docs/results/pair_judge_decision_v0.1.3.json`. Rows are reproducible with `scripts/run_pair_judge.py` and `scripts/analyze_pair_judge.py`.
 
-## Local judge full-call comparison (10 pairs)
+## Local judge full-call comparison (20 pairs)
 
-The first 10 pairs were also scored by the local Qwen3.5-4B Q4 judge, so all three models are compared on exactly the same 20 tasks:
+The first 20 pairs (40 tasks) were scored by the local Qwen3.5-4B Q4 judge with the same single-slot configuration, so all three models are compared on exactly the same tasks:
 
 | Model | Mean clean | Mean defect | Mean delta | Detection |
 |---|---:|---:|---:|---:|
-| local Qwen3.5-4B Q4 | 2.565 | 2.135 | **0.430** | **8/10** |
-| Gemini Decision 1 | 2.800 | 2.504 | 0.296 | 9/10 |
-| Jev 1.14 | 3.028 | 2.653 | 0.375 | **10/10** |
+| local Qwen3.5-4B Q4 | 2.585 | 2.235 | **0.350** | **15/20** |
+| Gemini Decision 1 | 2.840 | 2.504 | 0.336 | 19/20 |
+| Jev 1.14 | 3.022 | 2.610 | 0.413 | **20/20** |
 
-- Local vs Gemini: mean absolute difference **0.391**, Spearman **0.500**.
-- Local vs Jev: mean absolute difference **0.509**, Spearman **0.608**.
-- All three models missed **0/10** pairs; 8 were detected by all, 2 only by decision models.
-- By defect: local catches **2/2** `missing_empathy`, **2/2** `overtalk`, **2/2** `premature_close`; only **1/2** `missing_verification` and **1/2** `wrong_policy`.
+- Local vs Gemini: mean absolute difference **0.372**, Spearman **0.488**.
+- Local vs Jev: mean absolute difference **0.480**, Spearman **0.488**.
+- All three models missed **0/20** pairs; 15 were detected by all, 5 only by decision models.
+- Local by defect: **4/4** `missing_empathy`, **3/4** `missing_verification`, **3/4** `overtalk`, **3/4** `premature_close`, **2/4** `wrong_policy`.
+- The 10-pair subset gave 8/10 for the 4B, 9/10 for Gemini, 10/10 for Jev; the 20-pair run is the primary result.
 
-The local 4B is a credible cheap first-pass empathy judge. It is not a verification or policy gate.
+The 4B can show a larger mean delta than Gemini (0.350 vs 0.336) while detecting fewer pairs (15/20 vs 19/20), so mean delta alone is not a sufficient judge metric. It is a credible cheap first-pass empathy judge, not a verification or policy gate.
 
 ## Local judge result (4-pair turn-level)
 

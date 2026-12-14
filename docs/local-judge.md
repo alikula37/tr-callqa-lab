@@ -58,19 +58,20 @@ Qwen3.5 is a reasoning model. The adapter sends `chat_template_kwargs.enable_thi
   - cancellation: clean **2.50** vs defect **2.15** (delta 0.35)
   - device: clean **3.00** vs defect **1.90** (delta 1.10)
   - detection **4/4**, mean delta **1.025**
-- A **10-pair full-dialogue** comparison on the same tasks as the decision models:
+- A **20-pair full-dialogue** comparison (40 tasks) with the same single-slot configuration:
 
 | Model | Mean clean | Mean defect | Mean delta | Detection |
 |---|---:|---:|---:|---:|
-| local Qwen3.5-4B Q4 | 2.565 | 2.135 | **0.430** | **8/10** |
-| Gemini Decision 1 | 2.800 | 2.504 | 0.296 | 9/10 |
-| Jev 1.14 | 3.028 | 2.653 | 0.375 | **10/10** |
+| local Qwen3.5-4B Q4 | 2.585 | 2.235 | **0.350** | **15/20** |
+| Gemini Decision 1 | 2.840 | 2.504 | 0.336 | 19/20 |
+| Jev 1.14 | 3.022 | 2.610 | 0.413 | **20/20** |
 
-- Local vs Gemini mean absolute difference **0.391**, Spearman **0.500**.
-- Local vs Jev mean absolute difference **0.509**, Spearman **0.608**.
-- All three models missed **0/10** pairs; 8 pairs were detected by all and 2 by only the decision models.
-- The local model catches **2/2** `missing_empathy`, **2/2** `overtalk`, and **2/2** `premature_close`, but only **1/2** `missing_verification` and **1/2** `wrong_policy`.
-- **Caveat:** the 4B judge is a credible cheap first-pass empathy judge, not a compliance gate. It misses verification and policy defects that the decision models catch.
+- Local vs Gemini mean absolute difference **0.372**, Spearman **0.488**.
+- Local vs Jev mean absolute difference **0.480**, Spearman **0.488**.
+- All three models missed **0/20** pairs; 15 were detected by all and 5 by only the decision models.
+- Local detection by defect: **4/4** `missing_empathy`, **3/4** `missing_verification`, **3/4** `overtalk`, **3/4** `premature_close`, **2/4** `wrong_policy`.
+- The 10-pair subset earlier gave 8/10 for the 4B, 9/10 for Gemini, and 10/10 for Jev; the 20-pair run is the primary result.
+- **Caveat:** the 4B can have a larger mean clean−defect gap than Gemini on this subset (0.350 vs 0.336) while detecting fewer pairs (15/20 vs 19/20). Mean delta alone is not a sufficient judge metric.
 - **Pusula-9B Q3_K_M** (~4.68 GB) was downloaded and loaded successfully with `--jinja` on CPU. It needs more output budget than the 4B: 400 tokens truncates the JSON, so use at least 800. A single-pair smoke test scored clean **2.90** vs defect **3.00** on a `missing_verification` pair, i.e. no detection on that pair. A second pair was stopped because 9B prompt processing plus generation exceeds ~20 minutes per task on this host; it is not suitable for a 40-pair sweep.
 
 Pusula-9B server command:
@@ -94,3 +95,8 @@ Artifacts:
 - `docs/results/pair_judge_local_10pairs_v0.1.3.json`
 - `docs/results/pair_judge_local_analysis_v0.1.3.json`
 - `docs/results/pair_judge_local_vs_decision_v0.1.3.json`
+- `docs/results/pair_judge_local_20pairs_v0.1.4.json`
+- `docs/results/pair_judge_local_20pairs_analysis_v0.1.4.json`
+- `docs/results/pair_judge_local_vs_decision_20pairs_v0.1.4.json`
+- `docs/results/pair_judge_local_20pairs_v0.1.4_rows.jsonl`
+- `docs/results/pusula_9b_smoke_v0.1.3.json`

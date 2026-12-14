@@ -1,0 +1,52 @@
+{
+  "label": "pair judges compared on shared tasks",
+  "generated_at": "2026-12-14",
+  "status": "synthetic_only_not_human_validation",
+  "valid_for_inference": false,
+  "source_rows": [
+    "results\\pair_judge\\local_qwen35_4b_20pairs.rows.jsonl",
+    "results\\pair_judge\\gemini_80.rows.jsonl",
+    "results\\pair_judge\\jev_80.rows.jsonl"
+  ],
+  "n_shared_tasks": 40,
+  "n_shared_pairs": 20,
+  "models": {
+    "local:/models/Qwen3.5-4B.Q4_K_M.gguf": {
+      "n_pairs": 20,
+      "mean_clean": 2.585,
+      "mean_defect": 2.235,
+      "mean_delta": 0.35,
+      "detection": "15/20"
+    },
+    "opencode:opencode-go/gemini-decision-1": {
+      "n_pairs": 20,
+      "mean_clean": 2.8397,
+      "mean_defect": 2.5038,
+      "mean_delta": 0.3359,
+      "detection": "19/20"
+    },
+    "opencode:opencode-go/jev-1.14": {
+      "n_pairs": 20,
+      "mean_clean": 3.0223,
+      "mean_defect": 2.6095,
+      "mean_delta": 0.4129,
+      "detection": "20/20"
+    }
+  },
+  "local_vs_decision": {
+    "local:/models/Qwen3.5-4B.Q4_K_M.gguf vs opencode:opencode-go/gemini-decision-1": {
+      "mean_abs_difference": 0.3724,
+      "spearman": 0.4883
+    },
+    "local:/models/Qwen3.5-4B.Q4_K_M.gguf vs opencode:opencode-go/jev-1.14": {
+      "mean_abs_difference": 0.4797,
+      "spearman": 0.4878
+    }
+  },
+  "detection_overlap": {
+    "pairs_with_all_models_correct": 15,
+    "pairs_with_no_model_correct": 0,
+    "pairs_with_partial_detection": 5
+  },
+  "caveat": "Synthetic injected-defect labels only. Not human validation."
+}

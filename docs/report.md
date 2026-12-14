@@ -1,10 +1,10 @@
-# tr-callqa-lab — technical report (v0.1.3)
+# tr-callqa-lab — technical report (v0.1.4)
 
 ## 1. Problem
 
 Turkish call centers evaluate only a small sample of calls manually. A useful AI QA layer must do more than transcribe: it must score observable behaviors, cite evidence, respect policy, abstain when uncertain, and avoid turning a noisy score into an employment decision.
 
-This repository is a **research and engineering scaffold** for that layer. It is not a validated production judge, and v0.1.3 makes no claim of real-world accuracy.
+This repository is a **research and engineering scaffold** for that layer. It is not a validated production judge, and v0.1.4 makes no claim of real-world accuracy.
 
 ## 2. Scope
 
@@ -19,7 +19,7 @@ In scope:
 - prompt/RAG/preference/activation steering scaffolding,
 - a local API, dashboard, and MCP server.
 
-Out of scope for v0.1.3:
+Out of scope for v0.1.4:
 
 - real customer calls or PII,
 - a validated human-labeled benchmark,
@@ -101,7 +101,7 @@ These are **synthetic baseline** results, not real-world performance.
 | Self-consistency (3 repeats) | Gemini exact repeat **1.0**, SD **0.0**, ICC **1.0**; Jev exact repeat **0.0**, SD **0.012**, ICC **0.996** |
 | Prompt-variant stability (5 pairs) | mean abs diff **0.021–0.050**, Spearman **0.939–1.000**; detection stable except one Gemini pair |
 | Local Qwen3.5-4B Q4 judge (4 pairs) | detection **4/4**, mean delta **1.025**, local-vs-decision mean abs diff **0.433**; cancellation defect under-detected |
-| Local Qwen3.5-4B full-call (10 pairs) | detection **8/10**, delta **0.430**; misses 1/2 `missing_verification` and 1/2 `wrong_policy`; Gemini 9/10, Jev 10/10 on the same tasks |
+| Local Qwen3.5-4B full-call (20 pairs) | detection **15/20**, delta **0.350**; misses 1/4 verification, 2/4 policy, 1/4 premature-close, 1/4 overtalk; Gemini 19/20, Jev 20/20 on the same tasks |
 | Pusula-9B Q3 smoke (1 pair) | clean **2.90** vs defect **3.00**; no detection on `missing_verification`; 9B runs but is much slower |
 | E2/E3 prompt/RAG | harness only; mock status `plumbing` |
 | Real ASR WER | `faster-whisper small` / `large-v3-turbo` on 8 public read utterances: wideband **7.95% / 1.79%**; 8 kHz μ-law **11.76% / 3.87%** |
@@ -116,7 +116,7 @@ A local **Qwen3.5-4B Turkish SFT Q4** judge was also run (llama.cpp in Docker, C
 
 The **40-pair** set scores whole dialogues rather than a single turn. With the same rubric, Gemini Decision 1 detects **39/40** pairs (mean delta **0.403**) and Jev 1.14 detects **37/40** (mean delta **0.470**); model disagreement is **0.209**. The delta is much smaller than the turn-level 4-pair result because clean context dilutes a local defect. By defect type, `premature_close` is most visible (≈0.75), `missing_empathy` and `missing_verification` are moderate, and `wrong_policy` is nearly invisible (0.111 for Gemini, 0.027 for Jev). Both models missed **0/40** pairs: 36 were detected by both and 4 by only one, so the errors are complementary. An empathy judge must not be used as a policy-compliance gate. See [`docs/results/pair_judge_decision_v0.1.3.json`](results/pair_judge_decision_v0.1.3.json).
 
-On the same 10 full-dialogue pairs, the local Qwen3.5-4B detects **8/10** (mean delta **0.430**), versus **9/10** for Gemini and **10/10** for Jev. Local-vs-Gemini mean absolute difference is **0.391** (Spearman **0.500**); local-vs-Jev is **0.509** (Spearman **0.608**). The local model catches all `missing_empathy`, `overtalk`, and `premature_close` pairs but misses one `missing_verification` and one `wrong_policy` pair; all three models missed **0/10** pairs. The 4B is a credible cheap first pass, not a compliance gate. See [`docs/results/pair_judge_local_vs_decision_v0.1.3.json`](results/pair_judge_local_vs_decision_v0.1.3.json).
+On the same 20 full-dialogue pairs, the local Qwen3.5-4B detects **15/20** (mean delta **0.350**), versus **19/20** for Gemini and **20/20** for Jev. Local-vs-Gemini mean absolute difference is **0.372** (Spearman **0.488**); local-vs-Jev is **0.480** (Spearman **0.488**). The local model catches all `missing_empathy` pairs but misses 1/4 verification, 1/4 overtalk, 1/4 premature-close, and 2/4 `wrong_policy` pairs; all three models missed **0/20** pairs. The 4B can have a larger mean delta than Gemini while detecting fewer pairs, so mean delta alone is not sufficient. It is a credible cheap first pass, not a compliance gate. See [`docs/results/pair_judge_local_vs_decision_20pairs_v0.1.4.json`](results/pair_judge_local_vs_decision_20pairs_v0.1.4.json).
 
 Pusula-9B Q3 was also loaded with llama.cpp (`--jinja`, 4k context) and ran. On one `missing_verification` pair it scored clean **2.90** vs defect **3.00**, so it did not detect the defect; this is a one-pair smoke test, not a ranking. It needs ≥800 output tokens (400 truncates the JSON) and is several times slower than the 4B on CPU. See [`docs/local-judge.md`](local-judge.md).
 
@@ -169,7 +169,15 @@ The same summary is tracked in [`docs/results/compliance_v0.1.3.json`](results/c
 
 The system is decision support for coaching and QA triage, not automated employment action. Scores require evidence; uncertain cases abstain; protected attributes are never inferred from voice; real data stays outside the repository. See `ETHICS.md`.
 
-## 11. v0.1.3 addendum
+## 11. v0.1.4 addendum
+
+Prompt-variant stability was tested on ten tasks (five pairs) with a reworded prompt plus reversed dimension order and with an irrelevant neutral prefix. Mean absolute score movement is **0.021–0.050**, Spearman rank correlation is **0.939–1.000**, and detection is stable except for one marginal Gemini pair that flips from miss to detection under the neutral prefix.
+
+The local **Qwen3.5-4B** full-call comparison was extended to **20 pairs**: detection **15/20** (mean delta **0.350**), versus **19/20** for Gemini and **20/20** for Jev. Local-vs-Gemini mean absolute difference is **0.372** (Spearman **0.488**); local-vs-Jev is **0.480** (Spearman **0.488**). The 4B catches all `missing_empathy` pairs but misses 1/4 verification, 1/4 overtalk, 1/4 premature-close, and 2/4 policy pairs. All three models missed **0/20** pairs. The 4B can have a larger mean delta than Gemini while detecting fewer pairs, so mean delta alone is not sufficient.
+
+The ASR baseline now includes **`faster-whisper large-v3-turbo`**: wideband **WER 1.79% / CER 0.38%**; after the 8 kHz μ-law round-trip, **WER 3.87% / CER 1.36%**. This is still read speech, not call-center telephony. All result summaries remain `valid_for_inference: false`.
+
+## 12. v0.1.3 addendum
 
 The synthetic set grew to **14 scenarios and 40 clean/defect pairs** (80 full-dialogue calls), with all five defect types represented eight times. On full-dialogue scoring, Gemini Decision 1 detects **39/40** pairs (mean delta **0.403**) and Jev 1.14 detects **37/40** (mean delta **0.470**). No pair was missed by both models: 36 were detected by both and 4 by only one. `wrong_policy` is nearly invisible to an empathy judge (delta 0.111 / 0.027), so compliance remains rule-based.
 
@@ -177,11 +185,11 @@ The local **Qwen3.5-4B Turkish SFT Q4** judge detects **8/10** pairs on the shar
 
 The public ASR baseline uses `faster-whisper small` on eight read Turkish utterances: wideband **WER 7.95% / CER 1.32%**; after an 8 kHz μ-law round-trip, **WER 11.76% / CER 2.73%**. This is not call-center telephony. All synthetic judge artifacts remain `valid_for_inference: false`.
 
-## 12. v0.1.2 addendum
+## 13. v0.1.2 addendum
 
 Without human labels, the evaluation is a **synthetic ground-truth protocol**: injected defects and clean/defect pairs. The v0.1.2 run uses four pairs (billing, outage, cancellation, device) and two OpenCode Go decision models. Detection is 8/8, mean clean−defect delta is 1.479 / 1.606, and model-to-model mean absolute disagreement is 0.155. This is not human validation; it is a sanity check that the judge responds to the intended manipulation. See `docs/synthetic-eval-protocol.md`.
 
-## 13. v0.1.1 addendum
+## 14. v0.1.1 addendum
 
 - Release audit fixes: documented extras for API/MCP, full `mcp.servers` config, reproduce block for the compliance numbers, `valid_for_inference=false` until human reliability passes, dataclass task builder, and dry-run no longer writes a manifest.
 - Real OpenCode Go decision-model run: `gemini-decision-1` vs `jev-1.14` on four clean/defect pairs. Detection 8/8, mean clean−defect delta 1.479 / 1.606, model disagreement 0.155. This is **synthetic ground truth and model-to-model**, not human validation.

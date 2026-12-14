@@ -1,0 +1,271 @@
+{
+  "label": "clean/defect pair judge comparison on full-call transcripts",
+  "generated_at": "2026-12-14",
+  "status": "synthetic_only_not_human_validation",
+  "valid_for_inference": false,
+  "source_rows": [
+    "results\\pair_judge\\local_qwen35_4b_20pairs.rows.jsonl"
+  ],
+  "n_rows": 40,
+  "n_pairs": 20,
+  "models": {
+    "local:/models/Qwen3.5-4B.Q4_K_M.gguf": {
+      "n_pairs": 20,
+      "mean_clean": 2.585,
+      "mean_defect": 2.235,
+      "mean_delta": 0.35,
+      "detection": "15/20"
+    }
+  },
+  "by_defect": {
+    "local:/models/Qwen3.5-4B.Q4_K_M.gguf": {
+      "missing_empathy": {
+        "n_pairs": 4,
+        "mean_clean": 2.575,
+        "mean_defect": 1.925,
+        "mean_delta": 0.65,
+        "detection": "4/4"
+      },
+      "missing_verification": {
+        "n_pairs": 4,
+        "mean_clean": 2.675,
+        "mean_defect": 2.1375,
+        "mean_delta": 0.5375,
+        "detection": "3/4"
+      },
+      "overtalk": {
+        "n_pairs": 4,
+        "mean_clean": 2.525,
+        "mean_defect": 2.2,
+        "mean_delta": 0.325,
+        "detection": "3/4"
+      },
+      "premature_close": {
+        "n_pairs": 4,
+        "mean_clean": 2.5625,
+        "mean_defect": 2.3625,
+        "mean_delta": 0.2,
+        "detection": "3/4"
+      },
+      "wrong_policy": {
+        "n_pairs": 4,
+        "mean_clean": 2.5875,
+        "mean_defect": 2.55,
+        "mean_delta": 0.0375,
+        "detection": "2/4"
+      }
+    }
+  },
+  "detection_overlap": {
+    "pairs_with_all_models_correct": 15,
+    "pairs_with_no_model_correct": 5,
+    "pairs_with_partial_detection": 0
+  },
+  "model_disagreement": {
+    "mean_abs_difference": null,
+    "max_abs_difference": null
+  },
+  "per_pair": [
+    {
+      "pair_id": "pair_0000",
+      "defect": "missing_verification",
+      "scenario": "billing_dispute",
+      "local:/models/Qwen3.5-4B.Q4_K_M.gguf": {
+        "clean": 2.25,
+        "defect": 2.4,
+        "delta": -0.15
+      }
+    },
+    {
+      "pair_id": "pair_0001",
+      "defect": "missing_empathy",
+      "scenario": "internet_outage",
+      "local:/models/Qwen3.5-4B.Q4_K_M.gguf": {
+        "clean": 2.85,
+        "defect": 2.25,
+        "delta": 0.6
+      }
+    },
+    {
+      "pair_id": "pair_0002",
+      "defect": "wrong_policy",
+      "scenario": "tariff_change",
+      "local:/models/Qwen3.5-4B.Q4_K_M.gguf": {
+        "clean": 1.9,
+        "defect": 1.9,
+        "delta": 0.0
+      }
+    },
+    {
+      "pair_id": "pair_0003",
+      "defect": "premature_close",
+      "scenario": "device_installment",
+      "local:/models/Qwen3.5-4B.Q4_K_M.gguf": {
+        "clean": 2.75,
+        "defect": 2.05,
+        "delta": 0.7
+      }
+    },
+    {
+      "pair_id": "pair_0004",
+      "defect": "overtalk",
+      "scenario": "cancellation_retention",
+      "local:/models/Qwen3.5-4B.Q4_K_M.gguf": {
+        "clean": 2.15,
+        "defect": 1.8,
+        "delta": 0.35
+      }
+    },
+    {
+      "pair_id": "pair_0005",
+      "defect": "missing_verification",
+      "scenario": "number_portability",
+      "local:/models/Qwen3.5-4B.Q4_K_M.gguf": {
+        "clean": 2.85,
+        "defect": 1.9,
+        "delta": 0.95
+      }
+    },
+    {
+      "pair_id": "pair_0006",
+      "defect": "missing_empathy",
+      "scenario": "roaming_charge",
+      "local:/models/Qwen3.5-4B.Q4_K_M.gguf": {
+        "clean": 2.8,
+        "defect": 1.75,
+        "delta": 1.05
+      }
+    },
+    {
+      "pair_id": "pair_0007",
+      "defect": "wrong_policy",
+      "scenario": "sim_loss",
+      "local:/models/Qwen3.5-4B.Q4_K_M.gguf": {
+        "clean": 2.85,
+        "defect": 2.75,
+        "delta": 0.1
+      }
+    },
+    {
+      "pair_id": "pair_0008",
+      "defect": "premature_close",
+      "scenario": "payment_arrangement",
+      "local:/models/Qwen3.5-4B.Q4_K_M.gguf": {
+        "clean": 2.75,
+        "defect": 2.4,
+        "delta": 0.35
+      }
+    },
+    {
+      "pair_id": "pair_0009",
+      "defect": "overtalk",
+      "scenario": "fair_usage",
+      "local:/models/Qwen3.5-4B.Q4_K_M.gguf": {
+        "clean": 2.5,
+        "defect": 2.15,
+        "delta": 0.35
+      }
+    },
+    {
+      "pair_id": "pair_0010",
+      "defect": "missing_verification",
+      "scenario": "device_warranty",
+      "local:/models/Qwen3.5-4B.Q4_K_M.gguf": {
+        "clean": 2.75,
+        "defect": 1.65,
+        "delta": 1.1
+      }
+    },
+    {
+      "pair_id": "pair_0011",
+      "defect": "missing_empathy",
+      "scenario": "e_invoice",
+      "local:/models/Qwen3.5-4B.Q4_K_M.gguf": {
+        "clean": 2.75,
+        "defect": 1.95,
+        "delta": 0.8
+      }
+    },
+    {
+      "pair_id": "pair_0012",
+      "defect": "wrong_policy",
+      "scenario": "complaint_escalation",
+      "local:/models/Qwen3.5-4B.Q4_K_M.gguf": {
+        "clean": 2.85,
+        "defect": 2.8,
+        "delta": 0.05
+      }
+    },
+    {
+      "pair_id": "pair_0013",
+      "defect": "premature_close",
+      "scenario": "vulnerable_customer",
+      "local:/models/Qwen3.5-4B.Q4_K_M.gguf": {
+        "clean": 2.75,
+        "defect": 2.55,
+        "delta": 0.2
+      }
+    },
+    {
+      "pair_id": "pair_0014",
+      "defect": "overtalk",
+      "scenario": "billing_dispute",
+      "local:/models/Qwen3.5-4B.Q4_K_M.gguf": {
+        "clean": 2.6,
+        "defect": 2.0,
+        "delta": 0.6
+      }
+    },
+    {
+      "pair_id": "pair_0015",
+      "defect": "missing_verification",
+      "scenario": "internet_outage",
+      "local:/models/Qwen3.5-4B.Q4_K_M.gguf": {
+        "clean": 2.85,
+        "defect": 2.6,
+        "delta": 0.25
+      }
+    },
+    {
+      "pair_id": "pair_0016",
+      "defect": "missing_empathy",
+      "scenario": "tariff_change",
+      "local:/models/Qwen3.5-4B.Q4_K_M.gguf": {
+        "clean": 1.9,
+        "defect": 1.75,
+        "delta": 0.15
+      }
+    },
+    {
+      "pair_id": "pair_0017",
+      "defect": "wrong_policy",
+      "scenario": "device_installment",
+      "local:/models/Qwen3.5-4B.Q4_K_M.gguf": {
+        "clean": 2.75,
+        "defect": 2.75,
+        "delta": 0.0
+      }
+    },
+    {
+      "pair_id": "pair_0018",
+      "defect": "premature_close",
+      "scenario": "cancellation_retention",
+      "local:/models/Qwen3.5-4B.Q4_K_M.gguf": {
+        "clean": 2.0,
+        "defect": 2.45,
+        "delta": -0.45
+      }
+    },
+    {
+      "pair_id": "pair_0019",
+      "defect": "overtalk",
+      "scenario": "number_portability",
+      "local:/models/Qwen3.5-4B.Q4_K_M.gguf": {
+        "clean": 2.85,
+        "defect": 2.85,
+        "delta": 0.0
+      }
+    }
+  ],
+  "caveat": "Synthetic injected-defect labels and model-to-model only. Full-dialogue transcripts; not human validation and not real-world performance."
+}
