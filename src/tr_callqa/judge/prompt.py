@@ -13,10 +13,24 @@ Empatiyi maksimize etme; sahte empati, boş vaat ve aşırı özür puanı düş
 Müşterinin korunan özelliklerini tahmin etme.
 Yanıtı yalnızca JSON olarak ver."""
 
+SYSTEM_PROMPT_PARAPHRASE = """Sen deneyimli bir Türkçe çağrı merkezi kalite denetçisisin.
+Ajanın görüşme boyunca gösterdiği empatiyi rubriğe göre değerlendir.
+Değerlendirmeyi yalnızca transkriptteki kanıta dayandır; kanıt yoksa güveni düşür.
+Empatiyi şişirme; sahte empati, boş vaat ve aşırı özür puanı düşürür.
+Müşterinin korunan özellikleri hakkında tahmin yürütme.
+Yanıtı sadece JSON biçiminde ver."""
 
-def _format_dimensions(rubric: EmpathyRubric) -> str:
+
+def _ordered_dimensions(rubric: EmpathyRubric, variant: str):
+    dimensions = list(rubric.dimensions)
+    if variant in {"paraphrase", "reverse_order"}:
+        dimensions.reverse()
+    return dimensions
+
+
+def _format_dimensions(rubric: EmpathyRubric, variant: str = "default") -> str:
     blocks = []
-    for dimension in rubric.dimensions:
+    for dimension in _ordered_dimensions(rubric, variant):
         anchors = "\n".join(
             f"  {score}: {text}" for score, text in sorted(dimension.anchors.items())
         )
@@ -27,9 +41,36 @@ def _format_dimensions(rubric: EmpathyRubric) -> str:
     return "\n".join(blocks)
 
 
-def build_judge_prompt(task: dict, rubric: EmpathyRubric) -> str:
-    dimensions = _format_dimensions(rubric)
-    instructions = "\n".join(f"- {item}" for item in rubric.instructions)
+def _paraphrased_instructions(rubric: EmpathyRubric) -> list[str]:
+    if len(rubric.instructions) < 7:
+        return list(rubric.instructions)
+    return [
+        "Her boyutu 0-4 arasında puanla; yalnızca kanıta dayan.",
+        "Kanıt yoksa 0 verme; güveni düşür.",
+        "Empatiyi şişirme; sahte empati, boş vaat ve aşırı özür puanı düşürür.",
+        "Empati tek başına yeterli değildir; çözüm ve uyum ayrı değerlendirilir.",
+        "Korunan özellikleri tahmin etme; yalnızca açıkça verilen bilgiyi kullan.",
+        "Her puan için kısa bir alıntı ekle.",
+        "İki anotatör bağımsız puanlar; anlaşmazlık adjudication ile çözülür.",
+    ]
+
+
+def _task_transcript(task: dict) -> str:
+    return task.get("transcript") or (
+        f"BAĞLAM:\n{task.get('context', '')}\n\n"
+        f"MÜŞTERİ:\n{task.get('customer_text', '')}\n\n"
+        f"AJAN YANITI:\n{task.get('agent_text', '')}"
+    )
+
+
+def build_judge_prompt(task: dict, rubric: EmpathyRubric, variant: str = "default") -> str:
+    if variant not in {"default", "paraphrase", "reverse_order", "neutral_prefix"}:
+        raise ValueError(f"unknown prompt variant: {variant}")
+    dimensions = _format_dimensions(rubric, variant)
+    instruction_items = (
+        _paraphrased_instructions(rubric) if variant == "paraphrase" else rubric.instructions
+    )
+    instructions = "\n".join(f"- {item}" for item in instruction_items)
     schema = {
         "scores": {
             dimension.id: {
@@ -37,15 +78,14 @@ def build_judge_prompt(task: dict, rubric: EmpathyRubric) -> str:
                 "confidence": "0-1 arası sayı",
                 "evidence": "transkriptten kısa alıntı",
             }
-            for dimension in rubric.dimensions
+            for dimension in _ordered_dimensions(rubric, variant)
         }
     }
-    transcript = task.get("transcript") or (
-        f"BAĞLAM:\n{task.get('context', '')}\n\n"
-        f"MÜŞTERİ:\n{task.get('customer_text', '')}\n\n"
-        f"AJAN YANITI:\n{task.get('agent_text', '')}"
-    )
-    return f"""{SYSTEM_PROMPT}
+    transcript = _task_transcript(task)
+    if variant == "neutral_prefix":
+        transcript = "Bu transkript bir çağrı merkezi görüşmesinden alınmıştır.\n\n" + transcript
+    system = SYSTEM_PROMPT_PARAPHRASE if variant == "paraphrase" else SYSTEM_PROMPT
+    return f"""{system}
 
 RUBRİK: {rubric.version}
 {instructions}
@@ -61,17 +101,22 @@ GÖRÜŞME:
 """
 
 
-def build_decision_questions(rubric: EmpathyRubric) -> list[dict]:
+def build_decision_questions(rubric: EmpathyRubric, variant: str = "default") -> list[dict]:
     questions = []
-    for dimension in rubric.dimensions:
+    for dimension in _ordered_dimensions(rubric, variant):
+        instruction = (
+            f"{dimension.description} Kanıta dayan; kanıt yoksa güveni düşür."
+            if variant == "paraphrase"
+            else (
+                f"{dimension.description} "
+                "Yalnızca transkriptteki kanıta dayan; kanıt yoksa düşük güven ver."
+            )
+        )
         questions.append(
             {
                 "type": "score",
                 "name": dimension.id,
-                "instructions": (
-                    f"{dimension.description} "
-                    "Yalnızca transkriptteki kanıta dayan; kanıt yoksa düşük güven ver."
-                ),
+                "instructions": instruction,
                 "levels": [
                     {"label": str(score), "description": text}
                     for score, text in sorted(dimension.anchors.items())
@@ -86,21 +131,25 @@ def build_decision_payload(
     rubric: EmpathyRubric,
     provider_id: str,
     model_id: str,
+    variant: str = "default",
 ) -> dict:
-    transcript = task.get("transcript") or (
-        f"BAĞLAM:\n{task.get('context', '')}\n\n"
-        f"MÜŞTERİ:\n{task.get('customer_text', '')}\n\n"
-        f"AJAN YANITI:\n{task.get('agent_text', '')}"
-    )
+    if variant not in {"default", "paraphrase", "reverse_order", "neutral_prefix"}:
+        raise ValueError(f"unknown prompt variant: {variant}")
+    transcript = _task_transcript(task)
+    if variant == "neutral_prefix":
+        transcript = "Bu transkript bir çağrı merkezi görüşmesinden alınmıştır.\n\n" + transcript
     guardrails = "\n".join(f"- {note}" for note in rubric.global_notes)
-    instructions = "\n".join(f"- {item}" for item in rubric.instructions)
+    instruction_items = (
+        _paraphrased_instructions(rubric) if variant == "paraphrase" else rubric.instructions
+    )
+    instructions = "\n".join(f"- {item}" for item in instruction_items)
     evidence = (
         f"RUBRİK: {rubric.version}\n"
         f"KURALLAR:\n{instructions}\n"
         f"GENEL NOTLAR:\n{guardrails}\n\n"
         f"GÖRÜŞME:\n{transcript}"
     )
-    questions = build_decision_questions(rubric)
+    questions = build_decision_questions(rubric, variant)
     questions.append(
         {
             "type": "predicate",

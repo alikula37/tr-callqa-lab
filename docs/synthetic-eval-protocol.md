@@ -39,6 +39,22 @@ Gemini is deterministic for identical inputs. Jev produces very small stochastic
 
 These are repeat-consistency results, **not semantic stability**: paraphrased prompts, different orderings, and temperature variation can still change scores. See `docs/results/self_consistency_decision_models_v0.1.3.json`.
 
+## Prompt-variant stability
+
+Ten tasks (five pairs) were scored under two perturbations:
+
+- **paraphrase** — reworded system/instructions and reversed dimension order,
+- **neutral prefix** — an irrelevant sentence prepended to the transcript.
+
+| Model | Variant | Mean abs diff | Max abs diff | Spearman | Detection |
+|---|---|---:|---:|---:|---:|
+| Gemini | paraphrase | 0.050 | 0.131 | 0.939 | 4/5 (same) |
+| Gemini | neutral prefix | 0.034 | 0.075 | 0.988 | 5/5 (one gained) |
+| Jev | paraphrase | 0.021 | 0.076 | 1.000 | 5/5 (same) |
+| Jev | neutral prefix | 0.024 | 0.063 | 1.000 | 5/5 (same) |
+
+Scores are stable on this subset: mean absolute movement is ≤0.05 and rank correlation ≥0.94. One Gemini pair flips from miss to detection when neutral context is added, so the marginal pair is context-sensitive. Five pairs and one repeat per variant are not a full semantic-stability guarantee. See `docs/results/prompt_stability_decision_models_v0.1.3.json`.
+
 ## Pair set v1
 
 `scripts/generate_synthetic_pairs.py --n-pairs 40 --seed 14` creates:

@@ -35,6 +35,7 @@ class LocalLLMJudge:
         timeout: int = 180,
         api_key: str | None = None,
         max_tokens: int = 640,
+        prompt_variant: str = "default",
     ) -> None:
         self.endpoint = endpoint
         self.model = model
@@ -42,6 +43,7 @@ class LocalLLMJudge:
         self.timeout = timeout
         self.api_key = api_key
         self.max_tokens = max_tokens
+        self.prompt_variant = prompt_variant
 
     @property
     def name(self) -> str:
@@ -74,7 +76,7 @@ class LocalLLMJudge:
         return body["choices"][0]["message"]["content"]
 
     def score(self, task: dict, rubric: EmpathyRubric) -> JudgeResult:
-        content = self._request(build_judge_prompt(task, rubric))
+        content = self._request(build_judge_prompt(task, rubric, variant=self.prompt_variant))
         raw = parse_json_content(content)
         scores: dict[str, JudgeScore] = {}
         for dimension in rubric.dimensions:

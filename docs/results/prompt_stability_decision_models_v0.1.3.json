@@ -1,0 +1,63 @@
+{
+  "label": "prompt-variant semantic stability (decision models)",
+  "generated_at": "2026-12-14",
+  "status": "synthetic_only_not_human_validation",
+  "valid_for_inference": false,
+  "n_tasks": 10,
+  "n_pairs": 5,
+  "variants": {
+    "paraphrase": "reworded system/instructions + reversed dimension order",
+    "neutral_prefix": "irrelevant neutral context prepended to transcript"
+  },
+  "models": {
+    "gemini-decision-1": {
+      "paraphrase": {
+        "n_tasks": 10,
+        "n_pairs": 5,
+        "mean_abs_difference": 0.0501,
+        "max_abs_difference": 0.1308,
+        "exact_match_rate": 0.0,
+        "mean_score_shift": 0.0182,
+        "spearman": 0.9394,
+        "default_detection": "4/5",
+        "variant_detection": "4/5"
+      },
+      "neutral_prefix": {
+        "n_tasks": 10,
+        "n_pairs": 5,
+        "mean_abs_difference": 0.0341,
+        "max_abs_difference": 0.075,
+        "exact_match_rate": 0.0,
+        "mean_score_shift": -0.0074,
+        "spearman": 0.9879,
+        "default_detection": "4/5",
+        "variant_detection": "5/5"
+      }
+    },
+    "jev-1.14": {
+      "paraphrase": {
+        "n_tasks": 10,
+        "n_pairs": 5,
+        "mean_abs_difference": 0.0207,
+        "max_abs_difference": 0.076,
+        "exact_match_rate": 0.0,
+        "mean_score_shift": 0.0108,
+        "spearman": 1.0,
+        "default_detection": "5/5",
+        "variant_detection": "5/5"
+      },
+      "neutral_prefix": {
+        "n_tasks": 10,
+        "n_pairs": 5,
+        "mean_abs_difference": 0.0238,
+        "max_abs_difference": 0.063,
+        "exact_match_rate": 0.0,
+        "mean_score_shift": 0.0103,
+        "spearman": 1.0,
+        "default_detection": "5/5",
+        "variant_detection": "5/5"
+      }
+    }
+  },
+  "caveat": "Five pairs, one repeat per variant; tests prompt sensitivity only, not human validity or full semantic stability."
+}

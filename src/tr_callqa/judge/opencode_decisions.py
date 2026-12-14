@@ -23,12 +23,14 @@ class OpenCodeDecisionsJudge:
         command: str = "opencode",
         api_base: str | None = None,
         timeout: int = 180,
+        prompt_variant: str = "default",
     ) -> None:
         self.provider_id = provider_id
         self.model_id = model_id
         self.command = command
         self.api_base = api_base
         self.timeout = timeout
+        self.prompt_variant = prompt_variant
 
     @property
     def name(self) -> str:
@@ -79,6 +81,7 @@ class OpenCodeDecisionsJudge:
             rubric,
             provider_id=self.provider_id,
             model_id=self.model_id,
+            variant=self.prompt_variant,
         )
         raw = self._call(payload)
         data = raw.get("data", raw)

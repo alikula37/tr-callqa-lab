@@ -99,6 +99,7 @@ These are **synthetic baseline** results, not real-world performance.
 | Synthetic pair set | **40 clean/defect pairs** → 80 full-dialogue calls |
 | Full-call decision judges (40 pairs) | Gemini **39/40**, delta **0.403**; Jev **37/40**, delta **0.470**; disagreement **0.209**; `wrong_policy` near-invisible |
 | Self-consistency (3 repeats) | Gemini exact repeat **1.0**, SD **0.0**, ICC **1.0**; Jev exact repeat **0.0**, SD **0.012**, ICC **0.996** |
+| Prompt-variant stability (5 pairs) | mean abs diff **0.021–0.050**, Spearman **0.939–1.000**; detection stable except one Gemini pair |
 | Local Qwen3.5-4B Q4 judge (4 pairs) | detection **4/4**, mean delta **1.025**, local-vs-decision mean abs diff **0.433**; cancellation defect under-detected |
 | Local Qwen3.5-4B full-call (10 pairs) | detection **8/10**, delta **0.430**; misses 1/2 `missing_verification` and 1/2 `wrong_policy`; Gemini 9/10, Jev 10/10 on the same tasks |
 | Pusula-9B Q3 smoke (1 pair) | clean **2.90** vs defect **3.00**; no detection on `missing_verification`; 9B runs but is much slower |
@@ -120,6 +121,8 @@ On the same 10 full-dialogue pairs, the local Qwen3.5-4B detects **8/10** (mean 
 Pusula-9B Q3 was also loaded with llama.cpp (`--jinja`, 4k context) and ran. On one `missing_verification` pair it scored clean **2.90** vs defect **3.00**, so it did not detect the defect; this is a one-pair smoke test, not a ranking. It needs ≥800 output tokens (400 truncates the JSON) and is several times slower than the 4B on CPU. See [`docs/local-judge.md`](local-judge.md).
 
 On **10 full-dialogue tasks × 3 repeats**, Gemini is exactly repeatable (exact rate **1.0**, within-task SD **0.0**, ICC **1.0**). Jev is not exactly repeatable (exact rate **0.0**) but its within-task SD is only **0.0122** and ICC is **0.9964**; exact repeat rate is therefore too strict a criterion for continuous scores. These are repeat-consistency results, not semantic stability; prompt paraphrases and temperature variation are separate tests.
+
+**Prompt-variant stability** was tested on ten tasks (five pairs) with a reworded prompt plus reversed dimension order and with an irrelevant neutral prefix. Mean absolute score movement is **0.021–0.050**, Spearman rank correlation is **0.939–1.000**, and detection is stable except for one marginal Gemini pair that flips from miss to detection under the neutral prefix. This is a small, one-repeat probe, not a full semantic-stability guarantee. See [`docs/results/prompt_stability_decision_models_v0.1.3.json`](results/prompt_stability_decision_models_v0.1.3.json).
 
 ### Reproduce the compliance numbers
 

@@ -10,6 +10,7 @@
 - Local **Qwen3.5-4B Turkish SFT Q4** judge running through `llama.cpp` in Docker; 4-pair turn-level detection **4/4**, delta **1.025**.
 - Public ASR baseline: `faster-whisper small`, 8 read Turkish utterances, wideband **WER 7.95% / CER 1.32%**; 8 kHz μ-law **WER 11.76% / CER 2.73%**.
 - Self-consistency run on 10 tasks × 3 repeats: Gemini exact repeat **1.0** / SD **0.0** / ICC **1.0**; Jev exact repeat **0.0** / SD **0.0122** / ICC **0.9964**.
+- Prompt-variant stability on 5 pairs: mean absolute movement **0.021–0.050**, Spearman **0.939–1.000**; one marginal Gemini pair flips under neutral context.
 
 ### Changed
 
