@@ -50,3 +50,32 @@ def test_local_judge_rejects_missing_dimension(monkeypatch) -> None:
     monkeypatch.setattr(judge, "_request", lambda prompt: json.dumps({"scores": {}}))
     with pytest.raises(ValueError, match="did not return dimension"):
         judge.score(TASK, rubric)
+
+
+def test_local_judge_request_disables_thinking(monkeypatch) -> None:
+    captured = {}
+
+    class FakeResponse:
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *args):
+            return False
+
+        def read(self):
+            return json.dumps({"choices": [{"message": {"content": "{}"}}]}).encode("utf-8")
+
+    def fake_urlopen(request, timeout):
+        captured["payload"] = json.loads(request.data.decode("utf-8"))
+        captured["timeout"] = timeout
+        return FakeResponse()
+
+    monkeypatch.setattr("tr_callqa.judge.local_llm.urllib.request.urlopen", fake_urlopen)
+    judge = LocalLLMJudge(endpoint="http://example.invalid", max_tokens=321, timeout=42)
+    assert judge._request("prompt") == "{}"
+
+    payload = captured["payload"]
+    assert payload["max_tokens"] == 321
+    assert payload["response_format"] == {"type": "json_object"}
+    assert payload["chat_template_kwargs"] == {"enable_thinking": False}
+    assert captured["timeout"] == 42
