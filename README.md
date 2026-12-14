@@ -31,13 +31,13 @@ A reproducible lab for measuring and steering the quality of Turkish call center
 | 1 | Data manifest + synthetic calls | done |
 | 2 | ASR + diarization baseline | in progress (real model run pending) |
 | 3 | Empathy rubric + human labels | in progress (rubric + tooling) |
-| 4 | Judge validation (E1) | planned |
+| 4 | Judge validation (E1) | in progress (judge + E1 tooling) |
 | 5 | QA scorecard + compliance RAG | planned |
 | 6 | Steering experiments (E2–E5) | planned |
 | 7 | API + dashboard + MCP | planned |
 | 8 | Release + report | planned |
 
-Phase notes live in [`docs/`](docs/). Start with [`docs/phase-0.md`](docs/phase-0.md), then [`docs/phase-1.md`](docs/phase-1.md), [`docs/phase-2.md`](docs/phase-2.md), and [`docs/phase-3.md`](docs/phase-3.md). The rater instructions are in [`docs/annotation-guide.md`](docs/annotation-guide.md).
+Phase notes live in [`docs/`](docs/). Start with [`docs/phase-0.md`](docs/phase-0.md), then [`docs/phase-1.md`](docs/phase-1.md), [`docs/phase-2.md`](docs/phase-2.md), [`docs/phase-3.md`](docs/phase-3.md), and [`docs/phase-4.md`](docs/phase-4.md). The rater instructions are in [`docs/annotation-guide.md`](docs/annotation-guide.md).
 
 ## Quickstart
 
@@ -70,6 +70,8 @@ src/tr_callqa/        Python package
   asr/                ASR adapters, Turkish normalization, WER/CER/entity metrics
   data/               Scenario templates and synthetic call generation
   empathy/            Rubric loading, annotation tasks, QWK/ICC metrics
+  judge/              Mock, local LLM, and OpenCode decisions adapters
+  eval/               Calibration, selective prediction, SQLite registry
 scripts/              Download and generation entry points
 configs/              Experiment configs (planned)
 data/manifests/       Dataset registry and license metadata
@@ -81,7 +83,7 @@ tests/                Unit, policy, and manifest tests
 docs/                 Architecture and phase notes
 ```
 
-Planned (Phase 4+): `judge/`, `rag/`, `eval/`, `api/`, and `mcp_server.py`.
+Planned (Phase 5+): `rag/`, `api/`, and `mcp_server.py`.
 
 ## Data
 
