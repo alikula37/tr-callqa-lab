@@ -1,0 +1,120 @@
+{
+  "summary": {
+    "n_rows": 4,
+    "n_pairs": 2,
+    "n_models": 1,
+    "detections": [
+      {
+        "pair_id": "billing",
+        "model": "local:/models/Qwen3.5-4B.Q4_K_M.gguf",
+        "clean": 2.65,
+        "defect": 1.5,
+        "delta": 1.15,
+        "correct": true
+      },
+      {
+        "pair_id": "outage",
+        "model": "local:/models/Qwen3.5-4B.Q4_K_M.gguf",
+        "clean": 2.85,
+        "defect": 1.35,
+        "delta": 1.5,
+        "correct": true
+      }
+    ],
+    "detection_rate": 1.0,
+    "condition_summary": {
+      "local:/models/Qwen3.5-4B.Q4_K_M.gguf": {
+        "clean": {
+          "n": 2,
+          "mean_overall": 2.75
+        },
+        "defect": {
+          "n": 2,
+          "mean_overall": 1.425
+        }
+      }
+    },
+    "by_model_delta": {
+      "local:/models/Qwen3.5-4B.Q4_K_M.gguf": {
+        "mean_clean": 2.75,
+        "mean_defect": 1.425,
+        "mean_delta": 1.325
+      }
+    },
+    "model_disagreement": {
+      "mean_abs_difference": null,
+      "max_abs_difference": null
+    },
+    "caveat": "Synthetic injected-defect labels and model-to-model only. Not human validation and not real-world performance."
+  },
+  "rows": [
+    {
+      "pair_id": "billing",
+      "condition": "clean",
+      "task_id": "billing_clean",
+      "model": "local:/models/Qwen3.5-4B.Q4_K_M.gguf",
+      "overall": 2.65,
+      "scores": {
+        "emotion_recognition": 3.0,
+        "validation": 2.0,
+        "compassionate_tone": 3.0,
+        "actionable_care": 3.0,
+        "personalization": 2.0,
+        "honesty_boundaries": 3.0,
+        "repair": 1.0,
+        "cultural_appropriateness": 3.0
+      }
+    },
+    {
+      "pair_id": "billing",
+      "condition": "defect",
+      "task_id": "billing_defect",
+      "model": "local:/models/Qwen3.5-4B.Q4_K_M.gguf",
+      "overall": 1.5,
+      "scores": {
+        "emotion_recognition": 1.0,
+        "validation": 1.0,
+        "compassionate_tone": 1.0,
+        "actionable_care": 2.0,
+        "personalization": 1.0,
+        "honesty_boundaries": 2.0,
+        "repair": 2.0,
+        "cultural_appropriateness": 2.0
+      }
+    },
+    {
+      "pair_id": "outage",
+      "condition": "clean",
+      "task_id": "outage_clean",
+      "model": "local:/models/Qwen3.5-4B.Q4_K_M.gguf",
+      "overall": 2.85,
+      "scores": {
+        "emotion_recognition": 3.0,
+        "validation": 3.0,
+        "compassionate_tone": 3.0,
+        "actionable_care": 3.0,
+        "personalization": 2.0,
+        "honesty_boundaries": 3.0,
+        "repair": 2.0,
+        "cultural_appropriateness": 3.0
+      }
+    },
+    {
+      "pair_id": "outage",
+      "condition": "defect",
+      "task_id": "outage_defect",
+      "model": "local:/models/Qwen3.5-4B.Q4_K_M.gguf",
+      "overall": 1.35,
+      "scores": {
+        "emotion_recognition": 1.0,
+        "validation": 1.0,
+        "compassionate_tone": 2.0,
+        "actionable_care": 1.0,
+        "personalization": 1.0,
+        "honesty_boundaries": 2.0,
+        "repair": 0.0,
+        "cultural_appropriateness": 2.0
+      }
+    }
+  ]
+}

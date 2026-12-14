@@ -101,6 +101,7 @@ These are **synthetic baseline** numbers, not real-world performance:
 | Injected `wrong_policy` recall | **15/16** calls |
 | Synthetic E1 (4 pairs, 2 models) | clean-vs-defect detection **8/8**, mean delta **1.48–1.61**, model disagreement **0.155**; not human validation |
 | Self-consistency (3 repeats) | exact repeat rate **1.0**, within-task SD **0.0**; deterministic endpoint |
+| Local Qwen3.5-4B Q4 judge (2 pairs) | detection **2/2**, mean delta **1.325**, local-vs-decision mean abs diff **0.413**; synthetic only |
 
 The compliance numbers come from injected defects; they show the baseline recovers the injector's signal, not that it works on real calls. See [`docs/report.md`](docs/report.md) for limitations.
 

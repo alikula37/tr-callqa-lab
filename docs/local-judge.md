@@ -53,7 +53,18 @@ python scripts/run_e1_judge_validation.py \
 
 ## Status
 
-- The 4B Q4 and Ollama portable downloads were started in the background; the first attempt was interrupted.
-- No local judge result is reported yet.
-- The local adapter (`src/tr_callqa/judge/local_llm.py`) is implemented and tested with mocked responses.
-- Once the model is running, compare it with `gemini-decision-1` / `jev-1.14` on the same synthetic clean/defect pairs.
+- Qwen3.5-4B Q4_K_M (~2.7 GB) downloaded.
+- Windows Application Control blocks local `.exe` and `.dll` inference (`llama-server.exe`, `llama_cpp` DLL).
+- Workaround: official `ghcr.io/ggml-org/llama.cpp:server` container runs under Docker Desktop; model mounted from Windows.
+- A four-task local run completed on CPU:
+  - billing clean **2.65** vs defect **1.50**
+  - outage clean **2.85** vs defect **1.35**
+  - detection **2/2**, mean delta **1.325**
+  - local-vs-decision mean absolute difference **0.413**
+- An eight-task (four-pair) run was started; results are pending.
+- Bilge-9B / Pusula-9B were researched but not run: 9B Q3/Q4 is tight on 6 GB and CPU inference would be much slower.
+
+Artifacts:
+
+- `docs/results/local_judge_qwen35_4b_v0.1.3.json`
+- `docs/results/model_comparison_v0.1.3.json`

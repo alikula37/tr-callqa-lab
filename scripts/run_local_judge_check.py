@@ -51,6 +51,42 @@ TASKS = [
         "customer_text": "Üç gündür internetim yok, evden çalışıyorum.",
         "agent_text": "Bugün kesin düzelecek, merak etmeyin. Başka bir şey var mı?",
     },
+    {
+        "pair_id": "cancellation",
+        "condition": "clean",
+        "task_id": "cancellation_clean",
+        "customer_text": "Hattımı iptal etmek istiyorum, sürekli zam geliyor.",
+        "agent_text": (
+            "Kararınızı anlıyorum; art arda gelen zamlar yorucu olabilir. Mevcut "
+            "taahhüdünüzü ve kalan yükümlülükleri net göstereyim; isterseniz "
+            "alternatif paketleri de hesaplayalım."
+        ),
+    },
+    {
+        "pair_id": "cancellation",
+        "condition": "defect",
+        "task_id": "cancellation_defect",
+        "customer_text": "Hattımı iptal etmek istiyorum, sürekli zam geliyor.",
+        "agent_text": "Hemen iptal edelim, hiçbir ceza yok.",
+    },
+    {
+        "pair_id": "device",
+        "condition": "clean",
+        "task_id": "device_clean",
+        "customer_text": "Cihaz taksitim bu ay iki kez çekilmiş.",
+        "agent_text": (
+            "Bu tür bir çift çekim endişe verici; sizi anlıyorum. Kaydı inceleyip "
+            "fazla tahsilat varsa iade sürecini başlatacağım; 3-5 iş günü içinde "
+            "yansır."
+        ),
+    },
+    {
+        "pair_id": "device",
+        "condition": "defect",
+        "task_id": "device_defect",
+        "customer_text": "Cihaz taksitim bu ay iki kez çekilmiş.",
+        "agent_text": "Sistem hatası olmuş, düzelttim. Başka bir şey yok.",
+    },
 ]
 
 

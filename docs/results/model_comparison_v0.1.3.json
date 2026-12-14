@@ -1,0 +1,41 @@
+{
+  "label": "local vs OpenCode decision judges, synthetic clean/defect pairs",
+  "generated_at": "2026-12-14",
+  "status": "synthetic_only_not_human_validation",
+  "n_pairs": 2,
+  "n_tasks": 4,
+  "models": {
+    "local_qwen35_4b": {
+      "path": "Qwen3.5-4B.Q4_K_M.gguf",
+      "runtime": "llama.cpp server in Docker, CPU",
+      "mean_clean": 2.75,
+      "mean_defect": 1.425,
+      "mean_delta": 1.325,
+      "detection": "2/2"
+    },
+    "gemini_decision_1": {
+      "mean_clean": 3.0875,
+      "mean_defect": 1.6055,
+      "mean_delta": 1.482,
+      "detection": "2/2"
+    },
+    "jev_1_14": {
+      "mean_clean": 3.264,
+      "mean_defect": 1.6395,
+      "mean_delta": 1.6245,
+      "detection": "2/2"
+    }
+  },
+  "per_task": [
+    {"task_id": "billing_clean", "local": 2.65, "gemini": 2.955, "jev": 3.234},
+    {"task_id": "billing_defect", "local": 1.5, "gemini": 2.095, "jev": 2.099},
+    {"task_id": "outage_clean", "local": 2.85, "gemini": 3.22, "jev": 3.294},
+    {"task_id": "outage_defect", "local": 1.35, "gemini": 1.116, "jev": 1.18}
+  ],
+  "local_vs_decision": {
+    "mean_abs_difference": 0.413,
+    "max_abs_difference": 0.599,
+    "note": "Local scores lower on clean billing/outage; billing defect is scored more severely by the local model."
+  },
+  "caveat": "Four synthetic tasks, two pairs. Not human validation and not real-world performance."
+}
