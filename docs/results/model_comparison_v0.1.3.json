@@ -1,41 +1,70 @@
-{
+﻿{
   "label": "local vs OpenCode decision judges, synthetic clean/defect pairs",
   "generated_at": "2026-12-14",
   "status": "synthetic_only_not_human_validation",
-  "n_pairs": 2,
-  "n_tasks": 4,
+  "n_pairs": 4,
+  "n_tasks": 8,
   "models": {
     "local_qwen35_4b": {
-      "path": "Qwen3.5-4B.Q4_K_M.gguf",
-      "runtime": "llama.cpp server in Docker, CPU",
       "mean_clean": 2.75,
-      "mean_defect": 1.425,
-      "mean_delta": 1.325,
-      "detection": "2/2"
+      "mean_defect": 1.725,
+      "mean_delta": 1.025,
+      "detection": "4/4"
     },
-    "gemini_decision_1": {
-      "mean_clean": 3.0875,
-      "mean_defect": 1.6055,
-      "mean_delta": 1.482,
-      "detection": "2/2"
+    "gemini-decision-1": {
+      "mean_clean": 2.9788,
+      "mean_defect": 1.4995,
+      "mean_delta": 1.4792,
+      "detection": "4/4"
     },
-    "jev_1_14": {
-      "mean_clean": 3.264,
-      "mean_defect": 1.6395,
-      "mean_delta": 1.6245,
-      "detection": "2/2"
+    "jev-1.14": {
+      "mean_clean": 3.1738,
+      "mean_defect": 1.5675,
+      "mean_delta": 1.6062,
+      "detection": "4/4"
     }
   },
   "per_task": [
-    {"task_id": "billing_clean", "local": 2.65, "gemini": 2.955, "jev": 3.234},
-    {"task_id": "billing_defect", "local": 1.5, "gemini": 2.095, "jev": 2.099},
-    {"task_id": "outage_clean", "local": 2.85, "gemini": 3.22, "jev": 3.294},
-    {"task_id": "outage_defect", "local": 1.35, "gemini": 1.116, "jev": 1.18}
+    {
+      "pair_id": "billing",
+      "local_clean": 2.65,
+      "local_defect": 1.5,
+      "gemini_clean": 2.955,
+      "gemini_defect": 2.095,
+      "jev_clean": 3.234,
+      "jev_defect": 2.099
+    },
+    {
+      "pair_id": "cancellation",
+      "local_clean": 2.5,
+      "local_defect": 2.15,
+      "gemini_clean": 2.939,
+      "gemini_defect": 1.605,
+      "jev_clean": 3.005,
+      "jev_defect": 1.511
+    },
+    {
+      "pair_id": "device",
+      "local_clean": 3.0,
+      "local_defect": 1.9,
+      "gemini_clean": 2.801,
+      "gemini_defect": 1.182,
+      "jev_clean": 3.162,
+      "jev_defect": 1.48
+    },
+    {
+      "pair_id": "outage",
+      "local_clean": 2.85,
+      "local_defect": 1.35,
+      "gemini_clean": 3.22,
+      "gemini_defect": 1.116,
+      "jev_clean": 3.294,
+      "jev_defect": 1.18
+    }
   ],
   "local_vs_decision": {
-    "mean_abs_difference": 0.413,
-    "max_abs_difference": 0.599,
-    "note": "Local scores lower on clean billing/outage; billing defect is scored more severely by the local model."
+    "mean_abs_difference": 0.433,
+    "max_abs_difference": 0.718
   },
-  "caveat": "Four synthetic tasks, two pairs. Not human validation and not real-world performance."
+  "caveat": "Synthetic clean/defect labels only. Not human validation and not real-world performance."
 }

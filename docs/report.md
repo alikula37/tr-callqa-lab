@@ -97,7 +97,7 @@ These are **synthetic baseline** results, not real-world performance.
 | Synthetic E1 (4 clean/defect pairs, 2 models) | detection **8/8**; mean delta **1.479** (Gemini) / **1.606** (Jev); model disagreement **0.155**; **model-to-model, not human** |
 | Scenario set | 14 telecom/accessibility scenarios; 200-call compliance run |
 | Self-consistency (3 repeats) | exact repeat rate **1.0**, within-task SD **0.0**; deterministic endpoint caveat |
-| Local Qwen3.5-4B Q4 judge (2 pairs) | detection **2/2**, mean delta **1.325**, local-vs-decision mean abs diff **0.413**; synthetic only |
+| Local Qwen3.5-4B Q4 judge (4 pairs) | detection **4/4**, mean delta **1.025**, local-vs-decision mean abs diff **0.433**; cancellation defect under-detected |
 | E2/E3 prompt/RAG | harness only; mock status `plumbing` |
 | Real ASR WER | not yet run |
 | Human empathy labels | batch created: 40 calls → 157 tasks, 10 shared calibration tasks; labels pending |
@@ -107,7 +107,7 @@ The compliance numbers come from the repository's own **injected defects**. They
 
 A real OpenCode Go decision-model run is recorded in [`docs/results/synthetic_e1_v0.1.2.json`](results/synthetic_e1_v0.1.2.json): four clean/defect pairs, two decision models. Detection is **8/8**, mean clean−defect delta is **1.479** (Gemini Decision 1) and **1.606** (Jev 1.14), and model-to-model mean absolute disagreement is **0.155**. A three-repeat run on the same four tasks was exactly identical (repeat rate 1.0, SD 0.0), so the decision endpoint is deterministic for identical inputs.
 
-A local **Qwen3.5-4B Turkish SFT Q4** judge was also run (llama.cpp in Docker, CPU) on two pairs: detection **2/2**, mean clean−defect delta **1.325**, local-vs-decision mean absolute difference **0.413**. See [`docs/results/model_comparison_v0.1.3.json`](results/model_comparison_v0.1.3.json). This is still **synthetic ground truth**, not human validation; four pairs are far too few for an E1 claim.
+A local **Qwen3.5-4B Turkish SFT Q4** judge was also run (llama.cpp in Docker, CPU) on four pairs: detection **4/4**, mean clean−defect delta **1.025**, local-vs-decision mean absolute difference **0.433**. It under-detects the cancellation “no penalty” defect (delta 0.35), so a local judge alone is not a compliance gate. See [`docs/results/model_comparison_v0.1.3.json`](results/model_comparison_v0.1.3.json). This is still **synthetic ground truth**, not human validation; four pairs are far too few for an E1 claim.
 
 ### Reproduce the compliance numbers
 

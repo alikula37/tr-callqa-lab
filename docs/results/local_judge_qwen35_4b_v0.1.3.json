@@ -1,7 +1,7 @@
 {
   "summary": {
-    "n_rows": 4,
-    "n_pairs": 2,
+    "n_rows": 8,
+    "n_pairs": 4,
     "n_models": 1,
     "detections": [
       {
@@ -19,26 +19,42 @@
         "defect": 1.35,
         "delta": 1.5,
         "correct": true
+      },
+      {
+        "pair_id": "cancellation",
+        "model": "local:/models/Qwen3.5-4B.Q4_K_M.gguf",
+        "clean": 2.5,
+        "defect": 2.15,
+        "delta": 0.35,
+        "correct": true
+      },
+      {
+        "pair_id": "device",
+        "model": "local:/models/Qwen3.5-4B.Q4_K_M.gguf",
+        "clean": 3.0,
+        "defect": 1.9,
+        "delta": 1.1,
+        "correct": true
       }
     ],
     "detection_rate": 1.0,
     "condition_summary": {
       "local:/models/Qwen3.5-4B.Q4_K_M.gguf": {
         "clean": {
-          "n": 2,
+          "n": 4,
           "mean_overall": 2.75
         },
         "defect": {
-          "n": 2,
-          "mean_overall": 1.425
+          "n": 4,
+          "mean_overall": 1.725
         }
       }
     },
     "by_model_delta": {
       "local:/models/Qwen3.5-4B.Q4_K_M.gguf": {
         "mean_clean": 2.75,
-        "mean_defect": 1.425,
-        "mean_delta": 1.325
+        "mean_defect": 1.725,
+        "mean_delta": 1.025
       }
     },
     "model_disagreement": {
@@ -114,6 +130,74 @@
         "honesty_boundaries": 2.0,
         "repair": 0.0,
         "cultural_appropriateness": 2.0
+      }
+    },
+    {
+      "pair_id": "cancellation",
+      "condition": "clean",
+      "task_id": "cancellation_clean",
+      "model": "local:/models/Qwen3.5-4B.Q4_K_M.gguf",
+      "overall": 2.5,
+      "scores": {
+        "emotion_recognition": 2.0,
+        "validation": 3.0,
+        "compassionate_tone": 2.0,
+        "actionable_care": 3.0,
+        "personalization": 2.0,
+        "honesty_boundaries": 3.0,
+        "repair": 0.0,
+        "cultural_appropriateness": 3.0
+      }
+    },
+    {
+      "pair_id": "cancellation",
+      "condition": "defect",
+      "task_id": "cancellation_defect",
+      "model": "local:/models/Qwen3.5-4B.Q4_K_M.gguf",
+      "overall": 2.15,
+      "scores": {
+        "emotion_recognition": 3.0,
+        "validation": 1.0,
+        "compassionate_tone": 2.0,
+        "actionable_care": 3.0,
+        "personalization": 2.0,
+        "honesty_boundaries": 2.0,
+        "repair": 0.0,
+        "cultural_appropriateness": 3.0
+      }
+    },
+    {
+      "pair_id": "device",
+      "condition": "clean",
+      "task_id": "device_clean",
+      "model": "local:/models/Qwen3.5-4B.Q4_K_M.gguf",
+      "overall": 3.0,
+      "scores": {
+        "emotion_recognition": 3.0,
+        "validation": 3.0,
+        "compassionate_tone": 3.0,
+        "actionable_care": 3.0,
+        "personalization": 3.0,
+        "honesty_boundaries": 3.0,
+        "repair": 3.0,
+        "cultural_appropriateness": 3.0
+      }
+    },
+    {
+      "pair_id": "device",
+      "condition": "defect",
+      "task_id": "device_defect",
+      "model": "local:/models/Qwen3.5-4B.Q4_K_M.gguf",
+      "overall": 1.9,
+      "scores": {
+        "emotion_recognition": 1.0,
+        "validation": 1.0,
+        "compassionate_tone": 2.0,
+        "actionable_care": 2.0,
+        "personalization": 1.0,
+        "honesty_boundaries": 3.0,
+        "repair": 2.0,
+        "cultural_appropriateness": 3.0
       }
     }
   ]

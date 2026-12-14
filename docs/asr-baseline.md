@@ -18,7 +18,7 @@ docker run --rm \
   -v "C:/path/to/asr_cache:/cache" \
   -e HF_HOME=/cache \
   python:3.12-slim sh -c \
-  "pip install faster-whisper 'av<19' --quiet && PYTHONPATH=/repo/src python /repo/scripts/run_asr_clips.py --manifest /data/manifest.jsonl --model small --out /data/results_small.json"
+  "pip install faster-whisper 'av<19' --quiet && PYTHONPATH=/repo/src python /repo/scripts/run_asr_clips.py --manifest /data/manifest.jsonl --audio-root /data --model small --out /data/results_small.json"
 ```
 
 ## What it measures

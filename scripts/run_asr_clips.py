@@ -21,6 +21,7 @@ from tr_callqa.asr.metrics import (  # noqa: E402
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--manifest", type=Path, required=True)
+    parser.add_argument("--audio-root", type=Path, default=None)
     parser.add_argument("--model", default="small")
     parser.add_argument("--device", default="cpu")
     parser.add_argument("--compute-type", default="int8")
@@ -39,10 +40,15 @@ def main() -> int:
     )
     results = []
     for row in rows:
-        result = backend.transcribe(row["audio_path"])
+        audio_path = (
+            args.audio_root / Path(row["audio_path"]).name
+            if args.audio_root
+            else row["audio_path"]
+        )
+        result = backend.transcribe(audio_path)
         results.append(
             {
-                "audio_path": row["audio_path"],
+                "audio_path": str(audio_path),
                 "reference": row["text"],
                 "hypothesis": result.text,
                 "wer": round(word_error_rate(row["text"], result.text), 4),

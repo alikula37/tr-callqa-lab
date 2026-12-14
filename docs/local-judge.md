@@ -56,12 +56,14 @@ python scripts/run_e1_judge_validation.py \
 - Qwen3.5-4B Q4_K_M (~2.7 GB) downloaded.
 - Windows Application Control blocks local `.exe` and `.dll` inference (`llama-server.exe`, `llama_cpp` DLL).
 - Workaround: official `ghcr.io/ggml-org/llama.cpp:server` container runs under Docker Desktop; model mounted from Windows.
-- A four-task local run completed on CPU:
-  - billing clean **2.65** vs defect **1.50**
-  - outage clean **2.85** vs defect **1.35**
-  - detection **2/2**, mean delta **1.325**
-  - local-vs-decision mean absolute difference **0.413**
-- An eight-task (four-pair) run was started; results are pending.
+- An eight-task (four-pair) local run completed on CPU:
+  - billing: clean **2.65** vs defect **1.50** (delta 1.15)
+  - outage: clean **2.85** vs defect **1.35** (delta 1.50)
+  - cancellation: clean **2.50** vs defect **2.15** (delta 0.35)
+  - device: clean **3.00** vs defect **1.90** (delta 1.10)
+  - detection **4/4**, mean delta **1.025**
+  - local-vs-decision mean absolute difference **0.433**, max **0.718**
+- **Caveat:** the 4B judge is much less sensitive to the cancellation “no penalty” defect than the decision models. A local judge alone is not a compliance gate.
 - Bilge-9B / Pusula-9B were researched but not run: 9B Q3/Q4 is tight on 6 GB and CPU inference would be much slower.
 
 Artifacts:
