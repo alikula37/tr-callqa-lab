@@ -39,10 +39,7 @@ def main() -> int:
     parser.add_argument("--endpoint", default="http://127.0.0.1:8080/v1/chat/completions")
     parser.add_argument("--model", default="qwen3.5-4b-tr")
     parser.add_argument("--provider", default="opencode-go")
-    parser.add_argument(
-        "--command",
-        default=r"C:\Users\berivan\AppData\Local\Programs\ai.opencode.desktop\resources\opencode-cli.exe",
-    )
+    parser.add_argument("--command", default="opencode")
     parser.add_argument("--timeout", type=int, default=600)
     parser.add_argument("--max-tokens", type=int, default=640)
     parser.add_argument("--temperature", type=float, default=0.0)

@@ -66,6 +66,6 @@ Artifacts:
 
 ## Next
 
-- Run the same clips through `large-v3-turbo` and a Turkish fine-tune.
+- Run a Turkish ASR fine-tune or `large-v3` and compare with the turbo baseline.
 - Add codec delay/packet-loss simulation and entity-level WER on telecom scenarios.
 - Move to a licensed Turkish call-center sample or the AppTek benchmark for a real ASR evaluation.

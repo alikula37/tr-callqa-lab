@@ -1,8 +1,8 @@
 {
   "judge": "local",
-  "provider": "opencode-go",
+  "provider": "local-llama.cpp",
   "model": "/models/Qwen3.5-4B.Q4_K_M.gguf",
-  "pairs": "C:\\Users\\berivan\\OneDrive\\Desktop\\tr-callqa-lab\\data\\processed\\synthetic_pairs_v1\\pairs.jsonl",
+  "pairs": "data/processed/synthetic_pairs_v1/pairs.jsonl",
   "n_tasks_requested": 20,
   "n_rows_total": 20,
   "summary": {

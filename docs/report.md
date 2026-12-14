@@ -151,7 +151,7 @@ The same summary is tracked in [`docs/results/compliance_v0.1.3.json`](results/c
 - The QA weights are face-valid, not empirically derived.
 - Rule-based compliance has limited coverage and morphology brittleness.
 - BM25 is a lexical baseline; Turkish suffix handling is heuristic.
-- The OpenCode `generate/decisions` path is an experimental API. v0.1.3 runs it through the local OpenCode CLI against the background server; results are recorded, but the API may change.
+- The OpenCode `generate/decisions` path is an experimental API. The v0.1.3/v0.1.4 runs use it through the local OpenCode CLI against the background server; results are recorded, but the API may change.
 - No human labels means no real E1/E2/E3 effect can be reported.
 
 ## 9. Roadmap

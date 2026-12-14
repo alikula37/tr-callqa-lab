@@ -29,13 +29,14 @@ A reproducible lab for measuring and steering the quality of Turkish call center
 |---|---|---|
 | 0 | Repository bootstrap | done |
 | 1 | Data manifest + synthetic calls | done |
-| 2 | ASR + diarization baseline | partial: 8-clip public ASR done (WER 7.95%); diarization pending |
+| 2 | ASR + diarization baseline | partial: 8-clip public ASR done (small WER 7.95%; large-v3-turbo 1.79%); diarization pending |
 | 3 | Empathy rubric + human labels | in progress (rubric + tooling) |
 | 4 | Judge validation (E1) | in progress (hardened tooling; real E1 pending) |
 | 5 | QA scorecard + compliance RAG | in progress (hardened baseline) |
 | 6 | Steering experiments (E2–E5) | in progress (harness + math) |
 | 7 | API + dashboard + MCP | done (local demo) |
-| 8 | Release + report | done (v0.1.4) |
+| 8 | Release + report | done (v0.1.3) |
+| 9 | v0.1.4 extensions | done (v0.1.4) |
 
 Phase notes live in [`docs/`](docs/). The technical report is [`docs/report.md`](docs/report.md). Start with [`docs/phase-0.md`](docs/phase-0.md) and follow the phases. Rater instructions are in [`docs/annotation-guide.md`](docs/annotation-guide.md).
 

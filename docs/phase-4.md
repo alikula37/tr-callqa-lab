@@ -53,7 +53,7 @@ The Phase 3–4 audit found measurement-layer problems; these are fixed in code 
 
 ## Open items
 
-- A 40-pair full-call set and a 10-pair local 4B comparison are recorded in `docs/results/pair_judge_decision_v0.1.3.json` and `docs/results/pair_judge_local_vs_decision_v0.1.3.json`; self-consistency is 10 tasks × 3 repeats. Remaining: extend the local sweep to all 40 pairs and add semantic-stability variants. Human labels are optional external validation, not a prerequisite.
+- A 40-pair full-call decision set, a 20-pair local 4B comparison, prompt-variant stability, and 10×3 self-consistency are recorded under `docs/results/`. Remaining: extend the local sweep from 20 to all 40 pairs and add temperature variants. Human labels are optional external validation, not a prerequisite.
 - Run a 9B-class judge on GPU or a larger host; Pusula-9B Q3 loads but is too slow on this CPU.
 - Add bootstrap confidence intervals for QWK/ICC/MAE.
 - Add a calibration split: fit isotonic on dev, report ECE on test.
