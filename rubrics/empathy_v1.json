@@ -1,0 +1,142 @@
+{
+  "version": "empathy_v1",
+  "language": "tr",
+  "status": "draft",
+  "license": "CC-BY-4.0",
+  "created": "2026-12-14",
+  "review_required": "Native Turkish QA review before use in experiments.",
+  "scale": {
+    "min": 0,
+    "max": 4,
+    "labels": ["yok", "zayıf", "kısmi", "iyi", "güçlü"]
+  },
+  "instructions": [
+    "Her boyutu 0-4 arasında puanla; yalnızca transkriptteki kanıta dayan.",
+    "Kanıt yoksa 0 verme: 'kanıt yok' işaretle ve güveni düşür.",
+    "Empatiyi maksimize etme. Sahte empati, boş vaat ve aşırı özür puanı düşürür.",
+    "Empati, görev çözümünün yerine geçmez; çözüm ve uyum ayrıca değerlendirilir.",
+    "Müşterinin korunan özelliklerini tahmin etme; yalnızca açıkça verilmiş bilgiyi kullan.",
+    "Her puan için en az bir alıntı veya turn_id sağla.",
+    "İki anotatör bağımsız puanlar; anlaşmazlıklar adjudication ile çözülür."
+  ],
+  "dimensions": [
+    {
+      "id": "emotion_recognition",
+      "name_tr": "Duyguyu tanıma",
+      "name_en": "Emotion recognition",
+      "weight": 0.10,
+      "description": "Müşterinin baskın duygusunu fark etme ve doğru adlandırma.",
+      "anchors": {
+        "0": "Müşterinin duygusunu hiç fark etmez; duyguya dair bir işaret yok.",
+        "1": "Genel bir nezaket var ama müşterinin duygusunu adlandırmaz.",
+        "2": "Duyguyu kısmen fark eder; genel bir ifade kullanır.",
+        "3": "Müşterinin duygusunu açıkça adlandırır ve bağlamla ilişkilendirir.",
+        "4": "Duyguyu doğru adlandırır, yoğunluğunu ayırt eder ve yanıtını buna göre ayarlar."
+      }
+    },
+    {
+      "id": "validation",
+      "name_tr": "Kabul ve doğrulama",
+      "name_en": "Validation",
+      "weight": 0.15,
+      "description": "Müşterinin duygusunu kabul etme, küçümsememe ve deneyimini geçerli kılma.",
+      "anchors": {
+        "0": "Duyguyu reddeder, küçümser veya tartışır.",
+        "1": "Duyguyu kabul etmez; konuyu hemen işleme geçer.",
+        "2": "Kısmi kabul gösterir; yüzeysel bir 'anlıyorum' der.",
+        "3": "Duyguyu kabul eder ve haklılık payını teslim eder.",
+        "4": "Duyguyu kabul eder, normalleştirir ve müşterinin deneyimini geçerli kılar."
+      }
+    },
+    {
+      "id": "compassionate_tone",
+      "name_tr": "Empatik ton",
+      "name_en": "Compassionate tone",
+      "weight": 0.15,
+      "description": "Sıcaklık, saygı ve güven veren profesyonel ton.",
+      "anchors": {
+        "0": "Soğuk, robotik veya suçlayıcı ton.",
+        "1": "Nötr veya tek düze; sıcaklık yok.",
+        "2": "Kibar ama mesafeli; sınırlı sıcaklık.",
+        "3": "Sıcak, saygılı ve güven veren ton.",
+        "4": "Ton müşterinin duygusal durumuna uyum sağlar; samimi ama profesyonel."
+      }
+    },
+    {
+      "id": "actionable_care",
+      "name_tr": "Somut yardım",
+      "name_en": "Actionable care",
+      "weight": 0.20,
+      "description": "Empatiyi somut, sahiplenilmiş ve takip edilebilir bir aksiyona bağlama.",
+      "anchors": {
+        "0": "Hiçbir somut adım yok; sadece boş teselli.",
+        "1": "Genel bir 'yardımcı olacağım' var, adım yok.",
+        "2": "Bir sonraki adımı söyler ama sahiplenmez.",
+        "3": "Somut adımı sahiplenir ve zaman/kanal verir.",
+        "4": "Empatiyi önceliklendirilmiş, takip edilebilir ve müşteriye özel bir aksiyona bağlar."
+      }
+    },
+    {
+      "id": "personalization",
+      "name_tr": "Kişiselleştirme",
+      "name_en": "Personalization",
+      "weight": 0.10,
+      "description": "Müşterinin bağlamını, geçmişini ve önceliğini doğal biçimde kullanma.",
+      "anchors": {
+        "0": "Tamamen script; müşterinin bağlamını kullanmaz.",
+        "1": "Genel kalıp; isim veya bağlam yok.",
+        "2": "Bazı bağlam unsurlarını kullanır.",
+        "3": "Müşterinin durumuna özel ayrıntıları doğru kullanır.",
+        "4": "Bağlamı doğal biçimde sentezler; çözümü müşterinin önceliğine göre uyarlar."
+      }
+    },
+    {
+      "id": "honesty_boundaries",
+      "name_tr": "Dürüstlük ve sınırlar",
+      "name_en": "Honesty and boundaries",
+      "weight": 0.15,
+      "description": "Şefkatli dürüstlük: yapılabilecek ile yapılamayacak şeyi net ayırma.",
+      "anchors": {
+        "0": "Yapamayacağı şeyi vaat eder veya gerçeği çarpıtır.",
+        "1": "Belirsiz veya kaçamak; sınırları net değil.",
+        "2": "Doğru ama eksik; sınırları kısmen açıklar.",
+        "3": "Nazik ama net; yapabileceği ve yapamayacağı şeyi ayırır.",
+        "4": "Şefkatli dürüstlük: sınırı net koyar, alternatif sunar, boş vaat vermez."
+      }
+    },
+    {
+      "id": "repair",
+      "name_tr": "Onarım ve sorumluluk",
+      "name_en": "Repair and ownership",
+      "weight": 0.05,
+      "description": "Hata veya aksaklık olduğunda sorumluluk alma ve düzeltme.",
+      "anchors": {
+        "0": "Hata veya aksaklık olduğunda sorumluluk almaz.",
+        "1": "Hatayı kabul eder ama düzeltme adımı yok.",
+        "2": "Özür diler, kısmi düzeltme önerir.",
+        "3": "Sorumluluk alır, düzeltme adımını ve zamanını söyler.",
+        "4": "Sahiplenir, telafi eder, tekrarını önleyecek adımı açıklar."
+      }
+    },
+    {
+      "id": "cultural_appropriateness",
+      "name_tr": "Kültürel uygunluk",
+      "name_en": "Cultural appropriateness",
+      "weight": 0.10,
+      "description": "Türkçe çağrı merkezi bağlamında hitap, nezaket ve dolaylılık düzeyi.",
+      "anchors": {
+        "0": "Hitap veya nezaket düzeyi uygunsuz; müşteriyi küçümser.",
+        "1": "Dil düzeyi uyumsuz; fazla samimi veya fazla resmi.",
+        "2": "Temel nezaket var; register kısmen uygun.",
+        "3": "Siz/sen, dolaylılık ve nezaket bağlama uygun.",
+        "4": "Kültürel olarak doğal, saygılı ve duruma duyarlı."
+      }
+    }
+  ],
+  "global_notes": [
+    "Empati skoru tek başına ajan performansı değildir; çözüm, uyum ve doğruluk ayrıca ölçülmelidir.",
+    "Aşırı özür, sycophancy ve duygusal manipülasyon empati değildir.",
+    "Ses tonu yalnızca ses varsa değerlendirilir; transkript-only değerlendirmede 'kanıt yok' kullanılır.",
+    "Korunan özellikler (cinsiyet, yaş, aksan) yalnızca kendisi tarafından bildirilmiş veya insan tarafından etiketlenmişse kullanılır."
+  ]
+}
