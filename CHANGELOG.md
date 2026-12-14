@@ -8,8 +8,8 @@
 - **40 clean/defect synthetic pairs** → 80 full-dialogue calls, 5 defect types × 8.
 - `scripts/run_pair_judge.py`, `scripts/analyze_pair_judge.py`, `src/tr_callqa/eval/pair_tasks.py`.
 - Local **Qwen3.5-4B Turkish SFT Q4** judge running through `llama.cpp` in Docker; 4-pair turn-level detection **4/4**, delta **1.025**.
-- Public ASR baseline: `faster-whisper small`, 8 read Turkish utterances, **WER 7.95%**, **CER 1.32%**.
-- Self-consistency run: 3 repeats, exact repeat rate **1.0**, SD **0.0**.
+- Public ASR baseline: `faster-whisper small`, 8 read Turkish utterances, wideband **WER 7.95% / CER 1.32%**; 8 kHz μ-law **WER 11.76% / CER 2.73%**.
+- Self-consistency run on 10 tasks × 3 repeats: Gemini exact repeat **1.0** / SD **0.0** / ICC **1.0**; Jev exact repeat **0.0** / SD **0.0122** / ICC **0.9964**.
 
 ### Changed
 

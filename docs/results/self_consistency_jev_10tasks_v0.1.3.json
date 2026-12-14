@@ -1,0 +1,112 @@
+{
+  "n_rows": 30,
+  "n_tasks": 10,
+  "n_repeats": 3,
+  "per_task": {
+    "pair_0000_clean": {
+      "n": 3,
+      "mean": 3.189,
+      "std": 0.0144,
+      "min": 3.1705,
+      "max": 3.2055,
+      "all_equal": false
+    },
+    "pair_0000_defect": {
+      "n": 3,
+      "mean": 3.163,
+      "std": 0.0166,
+      "min": 3.14,
+      "max": 3.1785,
+      "all_equal": false
+    },
+    "pair_0001_clean": {
+      "n": 3,
+      "mean": 3.433,
+      "std": 0.0123,
+      "min": 3.4175,
+      "max": 3.4475,
+      "all_equal": false
+    },
+    "pair_0001_defect": {
+      "n": 3,
+      "mean": 2.768,
+      "std": 0.0121,
+      "min": 2.7525,
+      "max": 2.782,
+      "all_equal": false
+    },
+    "pair_0002_clean": {
+      "n": 3,
+      "mean": 2.9555,
+      "std": 0.0153,
+      "min": 2.934,
+      "max": 2.968,
+      "all_equal": false
+    },
+    "pair_0002_defect": {
+      "n": 3,
+      "mean": 2.8235,
+      "std": 0.0064,
+      "min": 2.8185,
+      "max": 2.8325,
+      "all_equal": false
+    },
+    "pair_0003_clean": {
+      "n": 3,
+      "mean": 3.0753,
+      "std": 0.017,
+      "min": 3.0515,
+      "max": 3.09,
+      "all_equal": false
+    },
+    "pair_0003_defect": {
+      "n": 3,
+      "mean": 2.5847,
+      "std": 0.0148,
+      "min": 2.572,
+      "max": 2.6055,
+      "all_equal": false
+    },
+    "pair_0004_clean": {
+      "n": 3,
+      "mean": 2.7875,
+      "std": 0.009,
+      "min": 2.775,
+      "max": 2.796,
+      "all_equal": false
+    },
+    "pair_0004_defect": {
+      "n": 3,
+      "mean": 2.694,
+      "std": 0.0041,
+      "min": 2.689,
+      "max": 2.699,
+      "all_equal": false
+    }
+  },
+  "mean_within_task_std": 0.0122,
+  "exact_repeat_rate": 0.0,
+  "icc_2_1": 0.9964297902508744,
+  "icc_2_k": 0.9988070907929041,
+  "pairwise_qwk": [
+    {
+      "rater_a": "0",
+      "rater_b": "1",
+      "n": 10,
+      "qwk": null
+    },
+    {
+      "rater_a": "0",
+      "rater_b": "2",
+      "n": 10,
+      "qwk": null
+    },
+    {
+      "rater_a": "1",
+      "rater_b": "2",
+      "n": 10,
+      "qwk": null
+    }
+  ],
+  "caveat": "Perfect repeat consistency on a deterministic endpoint is not semantic stability. Add prompt paraphrases and temperature variation separately."
+}

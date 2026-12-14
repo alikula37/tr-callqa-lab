@@ -28,13 +28,16 @@ These require human labels, real calls, and a bias audit.
 
 ## Self-consistency
 
-The same `gemini-decision-1` model was called three times on four tasks. Scores were **identical** on every repeat:
+The same model was called three times on ten full-dialogue tasks:
 
-- exact repeat rate: **1.0**
-- within-task standard deviation: **0.0**
-- ICC(2,1) / ICC(2,k): **1.0**
+| Model | Exact repeat rate | Mean within-task SD | ICC(2,1) | ICC(2,k) |
+|---|---:|---:|---:|---:|
+| `gemini-decision-1` | **1.0** | **0.0** | **1.0** | **1.0** |
+| `jev-1.14` | **0.0** | **0.0122** | **0.9964** | **0.9988** |
 
-This is expected for a deterministic decision endpoint. It is **not** semantic stability: paraphrased prompts, different orderings, and temperature variation can still change the score. See `docs/results/self_consistency_gemini_v0.1.3.json`.
+Gemini is deterministic for identical inputs. Jev produces very small stochastic jitter: no task repeats exactly, but the ICC is still ~0.996. Exact repeat rate is therefore too strict a criterion for continuous scores; report ICC or within-task SD alongside it. QWK is not reported here because the scores are continuous, not discrete labels.
+
+These are repeat-consistency results, **not semantic stability**: paraphrased prompts, different orderings, and temperature variation can still change scores. See `docs/results/self_consistency_decision_models_v0.1.3.json`.
 
 ## Pair set v1
 

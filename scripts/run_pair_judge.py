@@ -44,6 +44,7 @@ def main() -> int:
     )
     parser.add_argument("--timeout", type=int, default=600)
     parser.add_argument("--max-tokens", type=int, default=640)
+    parser.add_argument("--repeat", type=int, default=0)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--resume", action="store_true")
     args = parser.parse_args()
@@ -108,6 +109,7 @@ def main() -> int:
                 "domain": task["domain"],
                 "defect": task["defect"],
                 "model": result.judge,
+                "repeat": args.repeat,
                 "overall": result.overall,
                 "scores": result.score_dict(),
             }

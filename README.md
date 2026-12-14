@@ -95,7 +95,7 @@ These are **synthetic baseline** numbers, not real-world performance:
 | Check | Result |
 |---|---|
 | Tests | 160+ passing; CI green |
-| Public ASR baseline | `faster-whisper small`, 8 read utterances: **WER 7.95%**, **CER 1.32%** |
+| Public ASR baseline | `faster-whisper small`, 8 read utterances: wideband **WER 7.95% / CER 1.32%**; 8 kHz μ-law **WER 11.76% / CER 2.73%** |
 | Synthetic pair set | **40 clean/defect pairs** → 80 calls, 5 defect types × 8 |
 | Full-call decision judges (40 pairs) | Gemini **39/40**, delta **0.403**; Jev **37/40**, delta **0.470**; disagreement **0.209**; `wrong_policy` near-invisible |
 | Human labeling batch | 40 calls → 157 tasks; 10 shared calibration tasks; labels pending |
@@ -103,7 +103,7 @@ These are **synthetic baseline** numbers, not real-world performance:
 | Injected `missing_verification` recall | **20/21** calls |
 | Injected `wrong_policy` recall | **15/16** calls |
 | Synthetic E1 (4 pairs, 2 models) | clean-vs-defect detection **8/8**, mean delta **1.48–1.61**, model disagreement **0.155**; turn-level, not human validation |
-| Self-consistency (3 repeats) | exact repeat rate **1.0**, within-task SD **0.0**; deterministic endpoint |
+| Self-consistency (10 tasks × 3 repeats) | Gemini exact repeat **1.0**, SD **0.0**, ICC **1.0**; Jev exact repeat **0.0**, SD **0.012**, ICC **0.996** |
 | Local Qwen3.5-4B Q4 judge (4 pairs) | detection **4/4**, mean delta **1.025**, local-vs-decision mean abs diff **0.433**; cancellation defect is under-detected |
 
 The compliance numbers come from injected defects; they show the baseline recovers the injector's signal, not that it works on real calls. See [`docs/report.md`](docs/report.md) for limitations.

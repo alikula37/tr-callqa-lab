@@ -98,10 +98,10 @@ These are **synthetic baseline** results, not real-world performance.
 | Scenario set | 14 telecom/accessibility scenarios; 200-call compliance run |
 | Synthetic pair set | **40 clean/defect pairs** → 80 full-dialogue calls |
 | Full-call decision judges (40 pairs) | Gemini **39/40**, delta **0.403**; Jev **37/40**, delta **0.470**; disagreement **0.209**; `wrong_policy` near-invisible |
-| Self-consistency (3 repeats) | exact repeat rate **1.0**, within-task SD **0.0**; deterministic endpoint caveat |
+| Self-consistency (3 repeats) | Gemini exact repeat **1.0**, SD **0.0**, ICC **1.0**; Jev exact repeat **0.0**, SD **0.012**, ICC **0.996** |
 | Local Qwen3.5-4B Q4 judge (4 pairs) | detection **4/4**, mean delta **1.025**, local-vs-decision mean abs diff **0.433**; cancellation defect under-detected |
 | E2/E3 prompt/RAG | harness only; mock status `plumbing` |
-| Real ASR WER | `faster-whisper small` on 8 public read utterances: **WER 7.95%**, **CER 1.32%** |
+| Real ASR WER | `faster-whisper small` on 8 public read utterances: wideband **WER 7.95% / CER 1.32%**; 8 kHz μ-law **WER 11.76% / CER 2.73%** |
 | Human empathy labels | batch created: 40 calls → 157 tasks, 10 shared calibration tasks; labels pending |
 | DPO/LoRA/activation steering | math/scaffold only; no model training |
 
@@ -112,6 +112,8 @@ A real OpenCode Go decision-model run is recorded in [`docs/results/synthetic_e1
 A local **Qwen3.5-4B Turkish SFT Q4** judge was also run (llama.cpp in Docker, CPU) on four turn-level pairs: detection **4/4**, mean clean−defect delta **1.025**, local-vs-decision mean absolute difference **0.433**. It under-detects the cancellation “no penalty” defect (delta 0.35), so a local judge alone is not a compliance gate. See [`docs/results/model_comparison_v0.1.3.json`](results/model_comparison_v0.1.3.json). This is still **synthetic ground truth**, not human validation; four pairs are far too few for an E1 claim.
 
 The **40-pair** set scores whole dialogues rather than a single turn. With the same rubric, Gemini Decision 1 detects **39/40** pairs (mean delta **0.403**) and Jev 1.14 detects **37/40** (mean delta **0.470**); model disagreement is **0.209**. The delta is much smaller than the turn-level 4-pair result because clean context dilutes a local defect. By defect type, `premature_close` is most visible (≈0.75), `missing_empathy` and `missing_verification` are moderate, and `wrong_policy` is nearly invisible (0.111 for Gemini, 0.027 for Jev). An empathy judge must not be used as a policy-compliance gate. See [`docs/results/pair_judge_decision_v0.1.3.json`](results/pair_judge_decision_v0.1.3.json).
+
+On **10 full-dialogue tasks × 3 repeats**, Gemini is exactly repeatable (exact rate **1.0**, within-task SD **0.0**, ICC **1.0**). Jev is not exactly repeatable (exact rate **0.0**) but its within-task SD is only **0.0122** and ICC is **0.9964**; exact repeat rate is therefore too strict a criterion for continuous scores. These are repeat-consistency results, not semantic stability; prompt paraphrases and temperature variation are separate tests.
 
 ### Reproduce the compliance numbers
 

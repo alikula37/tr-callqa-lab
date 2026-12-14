@@ -1,0 +1,62 @@
+{
+  "label": "10 tasks x 3 repeats, full-dialogue decision judges",
+  "generated_at": "2026-12-14",
+  "status": "synthetic_only_not_human_validation",
+  "n_tasks": 10,
+  "n_repeats": 3,
+  "models": {
+    "gemini-decision-1": {
+      "mean_within_task_std": 0.0,
+      "exact_repeat_rate": 1.0,
+      "icc_2_1": 1.0,
+      "icc_2_k": 1.0,
+      "pairwise_qwk": [
+        {
+          "rater_a": "0",
+          "rater_b": "1",
+          "n": 10,
+          "qwk": 1.0
+        },
+        {
+          "rater_a": "0",
+          "rater_b": "2",
+          "n": 10,
+          "qwk": 1.0
+        },
+        {
+          "rater_a": "1",
+          "rater_b": "2",
+          "n": 10,
+          "qwk": 1.0
+        }
+      ]
+    },
+    "jev-1.14": {
+      "mean_within_task_std": 0.0122,
+      "exact_repeat_rate": 0.0,
+      "icc_2_1": 0.9964297902508744,
+      "icc_2_k": 0.9988070907929041,
+      "pairwise_qwk": [
+        {
+          "rater_a": "0",
+          "rater_b": "1",
+          "n": 10,
+          "qwk": null
+        },
+        {
+          "rater_a": "0",
+          "rater_b": "2",
+          "n": 10,
+          "qwk": null
+        },
+        {
+          "rater_a": "1",
+          "rater_b": "2",
+          "n": 10,
+          "qwk": null
+        }
+      ]
+    }
+  },
+  "caveat": "Repeat consistency is not semantic stability; prompt paraphrases and temperature variation are separate tests."
+}

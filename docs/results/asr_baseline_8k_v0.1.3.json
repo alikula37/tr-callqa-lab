@@ -1,0 +1,65 @@
+{
+  "model": "faster-whisper:small",
+  "n": 8,
+  "wer": 0.1176,
+  "cer": 0.0273,
+  "samples": [
+    {
+      "audio_path": "/data/telephone/sample_000_8k.wav",
+      "reference": "Pasaportta o damgayı görünce, yani aile izni birden onaylanınca şaşırdım.",
+      "hypothesis": "Pasaportta o damgayı görünce yani aile izni birden onaylanınca şaşırdım.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "audio_path": "/data/telephone/sample_001_8k.wav",
+      "reference": "Dışarıda hafif bir yağmur varmış, deniz kenarında bu hava serinletmez mi sizi?",
+      "hypothesis": "Dışarıda hafif bir yağmur varmış, deniz kenarında bu hava serinletmez mi sizi?",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "audio_path": "/data/telephone/sample_002_8k.wav",
+      "reference": "Kedi mırlıyor. Kalbim resmen yerinden çıkacak!",
+      "hypothesis": "ne demurluyor kalbim resmen yerinden çıkacak",
+      "wer": 0.3333,
+      "cer": 0.1364
+    },
+    {
+      "audio_path": "/data/telephone/sample_003_8k.wav",
+      "reference": "Eczacı abla, şu adres bölümüne yapıştırdığım posta yine boş dönüyor, iğh, kutuları sayarken uğraştırdı.",
+      "hypothesis": "Ece acı abla, şu adres bölümüne yapıştırdığım posta yine boş dönüyor. İyi kutuları sayarken uğraştırdı.",
+      "wer": 0.2143,
+      "cer": 0.0404
+    },
+    {
+      "audio_path": "/data/telephone/sample_004_8k.wav",
+      "reference": "Sipariş fişleri neden yine yazıcıya gelmedi ki?",
+      "hypothesis": "sipariş fişlerin neden yine yazıcıya gelmedi ki?",
+      "wer": 0.1429,
+      "cer": 0.0217
+    },
+    {
+      "audio_path": "/data/telephone/sample_005_8k.wav",
+      "reference": "Otuz yıl arkadaşım, benim düğünümü bile unuttun. Bir daha yüzüme bakma!",
+      "hypothesis": "30 yıl arkadaşım benim düğünümü bile unuttun, bir daha yüzüme bakma.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "audio_path": "/data/telephone/sample_006_8k.wav",
+      "reference": "Kontroller gevşedi. Yerel para tahvili işim açıldı!",
+      "hypothesis": "Kontroller gevşedi. Yerel para tahvili işim açıldı.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "audio_path": "/data/telephone/sample_007_8k.wav",
+      "reference": "Bu karanlıkta fısıldanan sesler de neyin nesi böyle!",
+      "hypothesis": "Bu karanlıkta fısıldanan seslerde neyin nesi böyle?",
+      "wer": 0.25,
+      "cer": 0.0196
+    }
+  ],
+  "caveat": "Eight synthetic/read Turkish utterances, not call-center audio."
+}
