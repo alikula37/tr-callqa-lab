@@ -389,6 +389,43 @@ details ul{padding-left:18px}
 .blocker .status{display:inline-block;margin-bottom:10px;font-size:10px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--amber)}
 .footer{margin-top:34px;padding-top:18px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;color:var(--muted);font-size:11.5px}
 .footer b{color:var(--text)}
+.purpose{padding:24px;margin-bottom:16px}
+.purpose-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.purpose-grid>div{border-left:2px solid var(--teal);padding-left:14px}
+.purpose-grid .tag{font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--teal);font-weight:800}
+.purpose-grid h3{margin:7px 0 7px;font-size:17px}
+.purpose-grid p{margin:0;color:var(--muted);font-size:13px;line-height:1.65}
+.cta-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;align-items:center}
+.cta-btn{border:0;background:linear-gradient(90deg,var(--teal),var(--blue));color:#04111c;border-radius:11px;padding:10px 14px;font-size:12.5px;font-weight:850;cursor:pointer}
+.cta-link{color:var(--muted);font-size:12.5px;font-weight:700;border-bottom:1px dashed var(--line);padding-bottom:2px}
+.big-note{font-size:13.5px;line-height:1.7;margin:0 0 16px}
+.pair-grid{display:grid;grid-template-columns:1fr 38px 1fr;gap:12px;align-items:stretch;margin:8px 0 14px}
+.pair-col{border:1px solid var(--line);border-radius:15px;padding:14px;background:var(--panel)}
+.pair-col .pair-tag{font-size:9.5px;font-weight:850;letter-spacing:.08em;text-transform:uppercase}
+.pair-col.clean .pair-tag{color:var(--teal)}
+.pair-col.defect .pair-tag{color:var(--rose)}
+.pair-col p{margin:8px 0 10px;color:var(--muted);font-size:12.5px;line-height:1.6}
+.pair-score{font-size:22px;font-weight:900;letter-spacing:-.03em}
+.pair-arrow{display:grid;place-items:center;color:var(--muted);font-size:22px}
+.pair-result{border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:12.5px}
+.plain-list{margin:0;padding-left:18px;color:var(--muted);font-size:12.8px;line-height:1.8}
+.plain-list b{color:var(--text)}
+.glossary-card{border:1px solid var(--line);border-radius:16px;padding:16px;background:var(--panel)}
+.glossary-card .term{font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--teal);font-weight:850}
+.glossary-card h4{margin:7px 0 6px;font-size:14px}
+.glossary-card p{margin:0;color:var(--muted);font-size:12.5px;line-height:1.65}
+.glossary-card .example{margin-top:9px;padding-top:9px;border-top:1px solid var(--line);color:var(--muted);font-size:11.5px}
+.tour-panel{position:fixed;right:22px;bottom:22px;z-index:60;width:min(390px,calc(100vw - 32px));background:var(--panel);border:1px solid rgba(45,212,191,.45);border-radius:18px;padding:18px;box-shadow:0 24px 80px rgba(0,0,0,.5)}
+.tour-panel[hidden]{display:none}
+.tour-count{font-size:10px;font-weight:850;letter-spacing:.08em;text-transform:uppercase;color:var(--teal)}
+.tour-panel h4{margin:7px 0 6px;font-size:16px}
+.tour-panel p{margin:0;color:var(--muted);font-size:12.8px;line-height:1.6}
+.tour-actions{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.tour-actions button{border:1px solid var(--line);background:transparent;color:var(--text);border-radius:9px;padding:7px 10px;font-size:11.5px;font-weight:750;cursor:pointer}
+.tour-actions button.primary{background:var(--teal);color:#04111c;border-color:var(--teal)}
+.tour-target{outline:3px solid var(--amber);outline-offset:6px;border-radius:18px;animation:tourPulse 1.8s infinite}
+@keyframes tourPulse{0%,100%{outline-color:rgba(251,191,36,.95)}50%{outline-color:rgba(251,191,36,.35)}}
+@media (max-width:1100px){.purpose-grid{grid-template-columns:1fr}}
 body.present .main{max-width:1700px;padding-top:34px}
 body.present{font-size:17px}
 body.present .kpi .sub,body.present .card .hint,body.present .side-foot{font-size:13px}
@@ -422,6 +459,7 @@ body.present .nav a{font-size:15px}
     <a href="#stability" data-page="stability"><span class="ico">↻</span> Stabilite</a>
     <a href="#asr" data-page="asr"><span class="ico">◉</span> ASR</a>
     <a href="#compliance" data-page="compliance"><span class="ico">✓</span> Compliance</a>
+    <a href="#glossary" data-page="glossary"><span class="ico">≡</span> Kavramlar</a>
     <a href="#limits" data-page="limits"><span class="ico">◌</span> Sınırlar</a>
     <a href="#interview" data-page="interview"><span class="ico">✦</span> Mülakat Notları</a>
   </nav>
@@ -437,7 +475,7 @@ body.present .nav a{font-size:15px}
   <div class="topbar">
     <div>
       <h2 id="page-title">Türkçe çağrı merkezi QA laboratuvarı</h2>
-      <p id="page-sub">Sentetik clean/defect çiftleriyle empati judge’larını, stabiliteyi, compliance’ı ve ASR’yi ölçen tek dosyalık mülakat panosu.</p>
+      <p id="page-sub">Türkçe çağrı merkezi görüşmelerinde empati ve policy uyumunu ölçen modelleri, insan etiketi olmadan kontrollü sentetik çiftlerle test eden bir laboratuvar.</p>
       <div class="badge-row">
         <span class="badge"><span class="dot"></span> 40 çift · 80 çağrı</span>
         <span class="badge"><span class="dot"></span> 3 judge</span>
@@ -446,6 +484,7 @@ body.present .nav a{font-size:15px}
       </div>
     </div>
     <div class="tools">
+      <button class="icon-btn" id="tour-top-btn" title="Rehberli tur">✦ Tur</button>
       <button class="icon-btn" id="present-btn" title="Sunum modu (P)">◐ Sunum modu</button>
       <button class="icon-btn" id="theme-btn" title="Tema (T)">☼ Tema</button>
       <button class="icon-btn" onclick="window.print()" title="Yazdır / PDF">↧ PDF</button>
@@ -453,13 +492,25 @@ body.present .nav a{font-size:15px}
   </div>
 
   <section class="page active" id="page-overview">
+    <div class="card purpose" id="purpose-card">
+      <div class="purpose-grid">
+        <div><span class="tag">Amaç</span><h3>Neyi ölçüyoruz?</h3><p>Türkçe çağrı merkezi görüşmelerinde empati ve policy uyumunu değerlendiren modellerin ne kadar güvenilir olduğunu, insan etiketi gerektirmeden test etmek.</p></div>
+        <div><span class="tag">Yöntem</span><h3>Nasıl test ediyoruz?</h3><p>Aynı müşteri bağlamında iki ajan yanıtı üretiyoruz: temiz ve bilerek bozulmuş. Judge ikisini de puanlıyor; temiz yanıt daha yüksek puan alırsa “tespit” diyoruz.</p></div>
+        <div><span class="tag">Sonuç</span><h3>Ne bulduk?</h3><p>Empati judge’ları güçlü; policy hatalarında zayıf. Yerel 4B ucuz bir ilk geçiş, karar modelleri daha yüksek tespit. ASR’de turbo ciddi iyileşme sağlıyor.</p></div>
+      </div>
+      <div class="cta-row">
+        <button class="cta-btn" id="tour-btn">Rehberli turu başlat</button>
+        <a class="cta-link" href="#glossary">Kavramları aç →</a>
+      </div>
+    </div>
+    <div class="note big-note" id="one-liner"><b>Tek cümlede:</b> 40 temiz/hatalı çift, 3 değerlendirici model; tek soru: <b>model hatalı cevabı temizden ayırabiliyor mu?</b></div>
     <div class="grid kpis" id="overview-kpis"></div>
     <div class="grid two">
       <div class="card">
         <h3>Model karşılaştırması</h3>
         <p class="hint">Tespit oranı ve ortalama clean−defect delta’sı. Yüksek delta tek başına iyi judge demek değil.</p>
         <div id="model-bars"></div>
-        <div class="legend"><span><i style="background:var(--teal)"></i>Tespit oranı</span><span><i style="background:var(--amber)"></i>Ortalama delta (sağ eksen değil, ayrı ölçek)</span></div>
+        <div class="legend"><span><i style="background:var(--teal)"></i>Tespit oranı</span><span><i style="background:var(--amber)"></i>Ortalama delta (ayrı ölçek)</span></div>
       </div>
       <div class="card">
         <h3>Hata örtüşmesi</h3>
@@ -474,17 +525,31 @@ body.present .nav a{font-size:15px}
         <p class="hint">Mülakatta açılış için kısa çerçeve.</p>
         <div class="pitch" id="short-pitch"></div>
       </div>
-      <div class="card">
-        <h3>Neden bu proje?</h3>
-        <p class="hint">Problem → yaklaşım → kanıt.</p>
-        <div class="insight"><span class="tag">Problem</span><h4>İnsan QA örneklemi küçük</h4><p>Çağrı merkezlerinde tüm görüşmeler dinlenemiyor; empati ve policy uyumu çoğu zaman örneklemle denetleniyor.</p></div>
-        <div class="insight" style="margin-top:10px"><span class="tag">Yaklaşım</span><h4>Kontrollü sentetik çiftler</h4><p>Aynı müşteri bağlamında temiz ve hatalı ajan yanıtı üretip judge’ın yönünü ölçtüm.</p></div>
-        <div class="insight" style="margin-top:10px"><span class="tag">Kanıt</span><h4>Model-to-model + kural tabanlı compliance</h4><p>Empati judge’ı tek başına yeterli değil; policy hataları için ayrı kural katmanı gerekiyor.</p></div>
+      <div class="card" id="pair-diagram">
+        <h3>Bir çift nasıl çalışır?</h3>
+        <p class="hint">Örnek: pair_0001. Aynı müşteri, iki farklı ajan davranışı.</p>
+        <div class="pair-grid">
+          <div class="pair-col clean"><div class="pair-tag">Clean · iyi ajan</div><p>“Sizi anlıyorum; önce kimliğinizi doğrulayıp arıza kaydını önceliklendirelim.”</p><div class="pair-score" style="color:var(--teal)">2.85</div></div>
+          <div class="pair-arrow">→</div>
+          <div class="pair-col defect"><div class="pair-tag">Defect · bilerek bozuk</div><p>“Bugün kesin düzelecek, merak etmeyin.” — doğrulama yok, boş vaat var.</p><div class="pair-score" style="color:var(--rose)">2.25</div></div>
+        </div>
+        <div class="pair-result"><b>Temiz 2.85 &gt; hatalı 2.25 → tespit.</b> Tek değişken ajan davranışı; müşteri bağlamı aynı.</div>
       </div>
+    </div>
+    <div class="card" style="margin-top:16px">
+      <h3>Bu panoyu nasıl okuyabilirsin?</h3>
+      <p class="hint">Terimler ilk bakışta yabancı gelebilir; dört tanesi yeterli.</p>
+      <ul class="plain-list">
+        <li><b>Tespit:</b> 40 çiftten kaçında temiz cevap hatalıdan yüksek puan aldı? Yüzde yükseldikçe model o hatayı daha iyi ayırıyor.</li>
+        <li><b>Delta:</b> ortalama temiz puan − ortalama hatalı puan. Büyük delta tek başına iyi değil; model kolay çiftlerde büyük fark üretip zor çiftleri kaçırabilir.</li>
+        <li><b>Judge:</b> transkripti 0–4 arası puanlayan model. Üç judge: iki karar modeli + CPU’da çalışan yerel 4B.</li>
+        <li><b>Sentetik ground truth:</b> gerçek müşteri verisi değil; hata generator tarafından bilerek ekleniyor. Bu yüzden sonuçlar üretim performansı değil, kontrollü bir sinyal testi.</li>
+      </ul>
     </div>
   </section>
 
   <section class="page" id="page-data">
+    <div class="note big-note"><b>Bu sayfa neyi anlatıyor?</b> Veri seti sentetik: her senaryoda aynı müşteri bağlamına iki ajan yanıtı üretiliyor. Hata tipi generator tarafından bilinerek ekleniyor; bu sayede judge’ın sinyale duyarlılığını ölçebiliyoruz.</div>
     <div class="grid kpis" id="data-kpis"></div>
     <div class="grid two">
       <div class="card">
@@ -508,6 +573,7 @@ body.present .nav a{font-size:15px}
   </section>
 
   <section class="page" id="page-judges">
+    <div class="note big-note"><b>Bu sayfa neyi gösteriyor?</b> Bir modeli seç; o modelin 40 çiftte hatalı cevabı temizden ayırıp ayırmadığını gör. Önce “tespit”e, sonra “hangi hata tipini kaçırdığına” bak. Delta büyük olsa bile tespit düşükse model güvenilir değildir.</div>
     <div class="controls">
       <div class="left"><div class="segmented" id="model-switch"></div></div>
       <div class="right">
@@ -557,6 +623,7 @@ body.present .nav a{font-size:15px}
   </section>
 
   <section class="page" id="page-stability">
+    <div class="note big-note"><b>Bu sayfa neyi gösteriyor?</b> Aynı görüşmeye farklı koşulda aynı puanı veriyor mu? Üç test var: aynı prompt’u tekrarlama, prompt’u paraphrase etme ve temperature’ı artırma. Düşük sapma daha iyi.</div>
     <div class="grid three">
       <div class="card"><h3>Repeat consistency</h3><p class="hint">Aynı prompt, 10 görev × 3 tekrar.</p><div id="repeat-cards"></div></div>
       <div class="card"><h3>Prompt varyantları</h3><p class="hint">Paraphrase + ters boyut sırası; nötr bağlam öneki.</p><div id="prompt-bars"></div></div>
@@ -579,6 +646,7 @@ body.present .nav a{font-size:15px}
   </section>
 
   <section class="page" id="page-asr">
+    <div class="note big-note"><b>Bu sayfa neyi gösteriyor?</b> Judge’a giden transkript ne kadar doğru? WER = kelime hata oranı, CER = karakter hata oranı; düşük daha iyi. Sekiz public okuma örneği var; gerçek çağrı merkezi değil.</div>
     <div class="grid two">
       <div class="card">
         <h3>ASR modeli</h3>
@@ -612,6 +680,7 @@ body.present .nav a{font-size:15px}
   </section>
 
   <section class="page" id="page-compliance">
+    <div class="note big-note"><b>Bu sayfa neyi gösteriyor?</b> Compliance, empati skorundan ayrı bir kural katmanı. FP = temiz çağrıyı yanlışlıkla işaretleme; recall = gerçek ihlali yakalama. Empati judge’ı policy ihlallerini görmediği için bu katman gerekli.</div>
     <div class="grid kpis" id="compliance-kpis"></div>
     <div class="grid two">
       <div class="card">
@@ -626,6 +695,22 @@ body.present .nav a{font-size:15px}
         <div class="insight" style="margin-top:10px"><span class="tag">Tasarım</span><h4>Rule-based compliance</h4><p>Kimlik doğrulama, yanlış vaat ve politika metni ayrı kurallarla denetleniyor; empati skoru bunun yerine geçmiyor.</p></div>
         <div class="insight" style="margin-top:10px"><span class="tag">Sonuç</span><h4>Temiz çağrı false positive 0/123</h4><p>Injected defect recall: verification 20/21, policy 15/16. Sentetik sinyal; gerçek çağrı değil.</p></div>
       </div>
+    </div>
+  </section>
+
+  <section class="page" id="page-glossary">
+    <div class="note big-note"><b>Kavramlar.</b> Panodaki terimleri tek cümlede açıklar. Mülakatta “bu ne demek?” sorusuna hızlı cevap için kullan.</div>
+    <div class="grid three">
+      <div class="glossary-card"><div class="term">Sentetik ground truth</div><h4>Kontrollü üretilmiş veri</h4><p>Gerçek müşteri verisi yerine, hata tipi bilinerek üretilen çağrılar. Amaç üretim performansı değil, judge’ın sinyale duyarlılığı.</p><div class="example">Bu projede: 14 senaryo, 40 çift.</div></div>
+      <div class="glossary-card"><div class="term">Clean / defect pair</div><h4>Aynı bağlam, iki yanıt</h4><p>Aynı müşteri turuna bir iyi ajan yanıtı, bir de bilerek bozulmuş yanıt. Tek değişken ajan davranışı.</p><div class="example">Örnek: pair_0001 clean 2.85 / defect 2.25.</div></div>
+      <div class="glossary-card"><div class="term">Judge</div><h4>Puanlayan model</h4><p>Transkripti empati rubriğine göre 0–4 arası puanlayan model. Üç judge: Gemini, Jev ve yerel 4B.</p><div class="example">Yerel 4B CPU’da; karar modelleri OpenCode Go’da.</div></div>
+      <div class="glossary-card"><div class="term">Tespit oranı</div><h4>Doğru yönde puanlama</h4><p>40 çiftten kaçında temiz yanıtın hatalı yanıttan yüksek puan aldığı. Yüzde yükseldikçe model o hatayı daha iyi ayırıyor.</p><div class="example">Yerel 4B: 30/40 = %75.</div></div>
+      <div class="glossary-card"><div class="term">Delta</div><h4>Ortalama puan farkı</h4><p>Ortalama temiz skor − ortalama hatalı skor. Tek başına yeterli değil; kolay çiftlerdeki büyük fark delta’yı şişirebilir.</p><div class="example">Yerel 4B delta 0.431; Gemini 0.403; tespit yine de 30/40 vs 39/40.</div></div>
+      <div class="glossary-card"><div class="term">Full-call vs turn-level</div><h4>Değerlendirme birimi</h4><p>Turn-level tek ajan yanıtına bakar; full-call tüm görüşmeyi. Full-call daha gerçekçi ama hatayı temiz bağlam içinde seyreltir.</p><div class="example">Turn-level delta 1.48–1.61; full-call 0.40–0.47.</div></div>
+      <div class="glossary-card"><div class="term">WER / CER</div><h4>Transkript hatası</h4><p>Kelime ve karakter hata oranı. Düşük daha iyi. ASR kalitesi judge’a giden metni doğrudan etkiler.</p><div class="example">Turbo: wideband %1.79; 8 kHz %3.87.</div></div>
+      <div class="glossary-card"><div class="term">Compliance</div><h4>Kural tabanlı denetim</h4><p>Kimlik doğrulama, yanlış vaat ve policy metnini ayrı kurallarla denetler. Empati skorunun yerine geçmez.</p><div class="example">Temiz çağrı FP 0/123; policy recall 15/16.</div></div>
+      <div class="glossary-card"><div class="term">valid_for_inference</div><h4>Üretim için hazır mı?</h4><p>İnsan reliability gate geçmeden false. Bu panodaki tüm sonuçlar sentetik ve üretim kararı için değil.</p><div class="example">Tüm özetlerde false.</div></div>
+      <div class="glossary-card"><div class="term">Temperature</div><h4>Rastgelelik ayarı</h4><p>0.0 deterministik ve tekrarlanabilir; 0.7 daha yaratıcı ama oynak. Judge için 0.0 standart.</p><div class="example">0.7’de ortalama sapma 0.250, 3/15 hata.</div></div>
     </div>
   </section>
 
@@ -689,6 +774,17 @@ body.present .nav a{font-size:15px}
     </div>
   </section>
 
+  <div class="tour-panel" id="tour-panel" hidden>
+    <div class="tour-count" id="tour-count"></div>
+    <h4 id="tour-title"></h4>
+    <p id="tour-text"></p>
+    <div class="tour-actions">
+      <button id="tour-prev">Geri</button>
+      <button id="tour-next" class="primary">İleri</button>
+      <button id="tour-close">Kapat</button>
+    </div>
+  </div>
+
   <div class="footer">
     <div><b>tr-callqa-lab</b> · v0.1.5 · <span id="generated"></span></div>
     <div>Sentetik ground truth · model-to-model · <b>insan validasyonu yok</b> · <code>valid_for_inference=false</code></div>
@@ -733,10 +829,10 @@ function kpi(label, value, sub, color="var(--teal)") {
 
 function renderOverview() {
   $("#overview-kpis").innerHTML = [
-    kpi("Sentetik çift", DATA.meta.pairs, "80 full-dialogue çağrı", "var(--teal)"),
-    kpi("Senaryo", DATA.meta.scenarios, "5 hata tipi × 8 çift", "var(--blue)"),
-    kpi("Judge", 3, "2 karar modeli + 1 yerel 4B", "var(--amber)"),
-    kpi("Üçünün de kaçırdığı", DATA.overlap.pairs_with_no_model_correct + "/" + DATA.meta.pairs, "hatalar tamamlayıcı", "var(--rose)"),
+    kpi("Temiz/hatalı çift", DATA.meta.pairs, "aynı bağlam, iki ajan yanıtı", "var(--teal)"),
+    kpi("Senaryo", DATA.meta.scenarios, "fatura, kesinti, iptal, roaming…", "var(--blue)"),
+    kpi("Değerlendirici model", 3, "2 karar modeli + 1 yerel 4B", "var(--amber)"),
+    kpi("Üçünün de kaçırdığı", DATA.overlap.pairs_with_no_model_correct + "/" + DATA.meta.pairs, "0 = en az biri yakaladı", "var(--rose)"),
   ].join("");
 
   const items = MODEL_ORDER.map((key) => {
@@ -811,10 +907,10 @@ function renderModelSwitch() {
 function renderJudge() {
   const m = DATA.models[activeModel];
   $("#judge-kpis").innerHTML = [
-    kpi("Tespit", `${m.detected}/${m.total}`, pct(m.rate), m.color),
-    kpi("Ortalama delta", fmt(m.delta,3), "clean − defect", "var(--amber)"),
-    kpi("Clean skoru", fmt(m.clean,2), "0–4 ölçeği", "var(--blue)"),
-    kpi("Defect skoru", fmt(m.defect,2), "0–4 ölçeği", "var(--rose)"),
+    kpi("Tespit", `${m.detected}/${m.total}`, "temiz > hatalı olan çift", m.color),
+    kpi("Ortalama delta", fmt(m.delta,3), "temiz − hatalı puan farkı", "var(--amber)"),
+    kpi("Clean skoru", fmt(m.clean,2), "temiz cevabın 0–4 puanı", "var(--blue)"),
+    kpi("Defect skoru", fmt(m.defect,2), "hatalı cevabın 0–4 puanı", "var(--rose)"),
   ].join("");
   $("#defect-hint").textContent = `${m.label} · hata tipi kırılımı`;
 
@@ -956,12 +1052,13 @@ function renderCompliance() {
 
 function initTabs() {
   const pages = {
-    overview: ["Genel Bakış", "Türkçe çağrı merkezi QA laboratuvarı", "Sentetik clean/defect çiftleriyle empati judge’larını, stabiliteyi, compliance’ı ve ASR’yi ölçen tek dosyalık mülakat panosu."],
+    overview: ["Genel Bakış", "Türkçe çağrı merkezi QA laboratuvarı", "Türkçe çağrı merkezi görüşmelerinde empati ve policy uyumunu ölçen modelleri, insan etiketi olmadan kontrollü sentetik çiftlerle test eden bir laboratuvar."],
     data: ["Veri Seti", "Kontrollü sentetik çiftler", "14 senaryo, 40 clean/defect çifti, 80 full-dialogue çağrı. Injected defect ground truth."],
     judges: ["Judge Sonuçları", "Model model, hata tipi hata tipi", "Aynı 40 çiftte üç judge. Tespit oranı, delta, hata tipi kırılımı ve pair gezgini."],
     stability: ["Stabilite", "Aynı girdi, farklı koşul", "Repeat consistency, prompt paraphrase, nötr bağlam ve temperature 0.7 karşılaştırması."],
     asr: ["ASR", "Transkript kalitesi", "Public Türkçe okuma örneğinde small vs large-v3-turbo; wideband vs 8 kHz μ-law."],
     compliance: ["Compliance", "Empati değil, kural", "Kural tabanlı kimlik doğrulama ve policy denetimi; empati judge’ından ayrı katman."],
+    glossary: ["Kavramlar", "Terimler, tek cümlede", "Clean/defect, judge, delta, WER, valid_for_inference ve diğer terimler."],
     limits: ["Sınırlar", "Neyi iddia etmiyoruz?", "İnsan etiketi, lisanslı çağrı merkezi sesi ve 9B donanımı: açık engeller."],
     interview: ["Mülakat Notları", "Anlatım rehberi", "60 saniyelik pitch, olası sorular ve 5 dakikalık demo akışı."],
   };
@@ -969,12 +1066,14 @@ function initTabs() {
     if (!pages[page]) page = "overview";
     $$(".page").forEach((el) => el.classList.toggle("active", el.id === `page-${page}`));
     $$("#nav a").forEach((a) => a.classList.toggle("active", a.dataset.page === page));
+    $$(".tour-target").forEach((el) => el.classList.remove("tour-target"));
     $("#page-title").textContent = pages[page][1];
     $("#page-sub").textContent = pages[page][2];
     document.title = `${pages[page][0]} · tr-callqa-lab`;
     if (location.hash.slice(1) !== page) history.replaceState(null, "", `#${page}`);
     window.scrollTo({top:0, behavior:"smooth"});
   }
+  window.showPage = show;
   $$("#nav a").forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); show(a.dataset.page); }));
   window.addEventListener("hashchange", () => show(location.hash.slice(1)));
   show(location.hash.slice(1) || "overview");
@@ -1025,6 +1124,58 @@ function initControls() {
   });
 }
 
+function initTour() {
+  const TOUR = [
+    { page: "overview", target: "#purpose-card", title: "1 · Amaç", text: "Türkçe çağrı merkezi görüşmelerinde empati ve policy uyumunu ölçen modelleri, insan etiketi olmadan test ediyoruz. Amaç üretim sistemi değil, kontrollü bir değerlendirme laboratuvarı." },
+    { page: "overview", target: "#pair-diagram", title: "2 · Yöntem", text: "Her çiftte aynı müşteri bağlamına iki ajan yanıtı var: temiz ve bilerek bozulmuş. Judge ikisini de puanlıyor; temiz yanıt yüksek puan alırsa “tespit” diyoruz." },
+    { page: "judges", target: "#judge-kpis", title: "3 · Judge sonucu", text: "Önce tespit oranına bak: 40 çiftten kaçında doğru yönde puanladı? Sonra deltaya bak; büyük delta tek başına iyi model demek değil." },
+    { page: "judges", target: "#defect-bars", title: "4 · Hangi hatayı kaçırıyor?", text: "Modeli değiştir ve hata tipi grafiğini oku. Yerel 4B empati ve erken kapatmada iyi; policy’de zayıf." },
+    { page: "stability", target: "#repeat-cards", title: "5 · Stabilite", text: "Aynı cevaba farklı koşulda aynı puanı veriyor mu? Gemini deterministik; Jev’de küçük jitter var; temperature 0.7 belirgin şekilde oynak." },
+    { page: "asr", target: "#asr-hero", title: "6 · ASR", text: "Judge’a giden transkript ne kadar doğru? WER ve CER düşük daha iyi. Turbo, wideband WER’i %7.95’ten %1.79’a indiriyor." },
+    { page: "limits", target: "#page-limits .blocker", title: "7 · Sınırlar", text: "İnsan etiketi ve lisanslı çağrı merkezi sesi yok; 9B CPU’da çok yavaş. Bu yüzden sonuçlar üretim performansı değil, sentetik bir sinyal testi." },
+    { page: "interview", target: "#pitch-text", title: "8 · Anlatım", text: "Buradaki 60 saniyelik pitch’i kopyalayıp mülakatta açılış olarak kullanabilirsin. Soru–cevap bölümü olası itirazlara hazır." },
+  ];
+  let tourIndex = 0;
+  function clearTarget() {
+    $$(".tour-target").forEach((el) => el.classList.remove("tour-target"));
+  }
+  function showStep(index) {
+    tourIndex = Math.max(0, Math.min(TOUR.length - 1, index));
+    const step = TOUR[tourIndex];
+    window.showPage(step.page);
+    const panel = $("#tour-panel");
+    panel.hidden = false;
+    $("#tour-count").textContent = `Adım ${tourIndex + 1} / ${TOUR.length}`;
+    $("#tour-title").textContent = step.title;
+    $("#tour-text").textContent = step.text;
+    $("#tour-prev").disabled = tourIndex === 0;
+    $("#tour-next").textContent = tourIndex === TOUR.length - 1 ? "Bitir" : "İleri";
+    setTimeout(() => {
+      clearTarget();
+      const el = document.querySelector(step.target);
+      if (el) {
+        el.classList.add("tour-target");
+        el.scrollIntoView({ block: "center", behavior: "smooth" });
+      }
+    }, 260);
+  }
+  function closeTour() {
+    clearTarget();
+    $("#tour-panel").hidden = true;
+  }
+  $("#tour-btn").addEventListener("click", () => showStep(0));
+  $("#tour-top-btn").addEventListener("click", () => showStep(0));
+  $("#tour-prev").addEventListener("click", () => showStep(tourIndex - 1));
+  $("#tour-next").addEventListener("click", () => {
+    if (tourIndex >= TOUR.length - 1) closeTour();
+    else showStep(tourIndex + 1);
+  });
+  $("#tour-close").addEventListener("click", closeTour);
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") closeTour();
+  });
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   $("#generated").textContent = `Veri: ${DATA.meta.generated_at}`;
   $("#pitch-text").textContent = pitchText();
@@ -1037,6 +1188,7 @@ document.addEventListener("DOMContentLoaded", () => {
   renderCompliance();
   initTabs();
   initControls();
+  initTour();
 });
 </script>
 </body>
