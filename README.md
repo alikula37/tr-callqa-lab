@@ -31,7 +31,7 @@ A reproducible lab for measuring and steering the quality of Turkish call center
 | 1 | Data manifest + synthetic calls | done |
 | 2 | ASR + diarization baseline | in progress (real model run pending) |
 | 3 | Empathy rubric + human labels | in progress (rubric + tooling) |
-| 4 | Judge validation (E1) | in progress (judge + E1 tooling) |
+| 4 | Judge validation (E1) | in progress (hardened tooling; real E1 pending) |
 | 5 | QA scorecard + compliance RAG | planned |
 | 6 | Steering experiments (E2–E5) | planned |
 | 7 | API + dashboard + MCP | planned |

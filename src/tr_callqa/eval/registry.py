@@ -14,16 +14,24 @@ CREATE TABLE IF NOT EXISTS runs (
   dataset_hash TEXT,
   model_id TEXT,
   prompt_hash TEXT,
+  rubric_version TEXT,
+  provider TEXT,
+  model_digest TEXT,
+  temperature REAL,
+  seed INTEGER,
+  git_commit TEXT,
+  cost REAL,
   config_json TEXT
 );
 
 CREATE TABLE IF NOT EXISTS samples (
-  sample_id TEXT PRIMARY KEY,
   run_id TEXT NOT NULL,
+  sample_id TEXT NOT NULL,
   task_id TEXT,
   call_id TEXT,
   condition_name TEXT,
-  output_json TEXT
+  output_json TEXT,
+  PRIMARY KEY (run_id, sample_id)
 );
 
 CREATE TABLE IF NOT EXISTS judge_scores (
@@ -34,7 +42,8 @@ CREATE TABLE IF NOT EXISTS judge_scores (
   dimension TEXT NOT NULL,
   score REAL NOT NULL,
   confidence REAL,
-  evidence TEXT
+  evidence TEXT,
+  probabilities_json TEXT
 );
 
 CREATE TABLE IF NOT EXISTS human_ratings (
@@ -75,13 +84,33 @@ def create_run(
     dataset_hash: str = "",
     model_id: str = "",
     prompt_hash: str = "",
+    rubric_version: str = "",
+    provider: str = "",
+    model_digest: str = "",
+    temperature: float | None = None,
+    seed: int | None = None,
+    git_commit: str = "",
+    cost: float | None = None,
     config: dict | None = None,
 ) -> None:
     connection.execute(
         """
-        INSERT OR REPLACE INTO runs
-        (run_id, created_at, dataset_hash, model_id, prompt_hash, config_json)
-        VALUES (?, ?, ?, ?, ?, ?)
+        INSERT INTO runs
+        (run_id, created_at, dataset_hash, model_id, prompt_hash, rubric_version,
+         provider, model_digest, temperature, seed, git_commit, cost, config_json)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        ON CONFLICT(run_id) DO UPDATE SET
+          dataset_hash=excluded.dataset_hash,
+          model_id=excluded.model_id,
+          prompt_hash=excluded.prompt_hash,
+          rubric_version=excluded.rubric_version,
+          provider=excluded.provider,
+          model_digest=excluded.model_digest,
+          temperature=excluded.temperature,
+          seed=excluded.seed,
+          git_commit=excluded.git_commit,
+          cost=excluded.cost,
+          config_json=excluded.config_json
         """,
         (
             run_id,
@@ -89,6 +118,13 @@ def create_run(
             dataset_hash,
             model_id,
             prompt_hash,
+            rubric_version,
+            provider,
+            model_digest,
+            temperature,
+            seed,
+            git_commit,
+            cost,
             json.dumps(config or {}, ensure_ascii=False),
         ),
     )
@@ -106,13 +142,18 @@ def add_sample(
 ) -> None:
     connection.execute(
         """
-        INSERT OR REPLACE INTO samples
-        (sample_id, run_id, task_id, call_id, condition_name, output_json)
+        INSERT INTO samples
+        (run_id, sample_id, task_id, call_id, condition_name, output_json)
         VALUES (?, ?, ?, ?, ?, ?)
+        ON CONFLICT(run_id, sample_id) DO UPDATE SET
+          task_id=excluded.task_id,
+          call_id=excluded.call_id,
+          condition_name=excluded.condition_name,
+          output_json=excluded.output_json
         """,
         (
-            sample_id,
             run_id,
+            sample_id,
             task_id,
             call_id,
             condition_name,
@@ -131,14 +172,25 @@ def log_judge_score(
     judge_model: str = "",
     confidence: float | None = None,
     evidence: str = "",
+    probabilities: dict | None = None,
 ) -> None:
     connection.execute(
         """
         INSERT INTO judge_scores
-        (run_id, sample_id, judge_model, dimension, score, confidence, evidence)
-        VALUES (?, ?, ?, ?, ?, ?, ?)
+        (run_id, sample_id, judge_model, dimension, score, confidence, evidence,
+         probabilities_json)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?)
         """,
-        (run_id, sample_id, judge_model, dimension, float(score), confidence, evidence),
+        (
+            run_id,
+            sample_id,
+            judge_model,
+            dimension,
+            float(score),
+            confidence,
+            evidence,
+            json.dumps(probabilities or {}, ensure_ascii=False),
+        ),
     )
     connection.commit()
 
@@ -188,8 +240,12 @@ def fetch_run(connection: sqlite3.Connection, run_id: str) -> dict | None:
     samples = connection.execute(
         "SELECT COUNT(*) AS n FROM samples WHERE run_id = ?", (run_id,)
     ).fetchone()
+    scores = connection.execute(
+        "SELECT COUNT(*) AS n FROM judge_scores WHERE run_id = ?", (run_id,)
+    ).fetchone()
     return {
         "run": dict(row),
         "n_samples": int(samples["n"]),
+        "n_judge_scores": int(scores["n"]),
         "metrics": [dict(metric) for metric in metrics],
     }

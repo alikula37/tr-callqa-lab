@@ -2,8 +2,10 @@ import pytest
 
 from tr_callqa.empathy.metrics import (
     cohen_kappa,
+    concordance_correlation_coefficient,
     group_by_task,
     icc_2_1,
+    icc_2_k,
     pairwise_qwk,
     quadratic_weighted_kappa,
 )
@@ -55,4 +57,26 @@ def test_pairwise_qwk_and_grouping() -> None:
     pairs = pairwise_qwk(grouped)
     assert len(pairs) == 1
     assert pairs[0]["n"] == 2
+    assert pairs[0]["qwk"] is not None
     assert 0.0 <= float(pairs[0]["qwk"]) <= 1.0
+
+
+def test_constant_agreement_is_undefined_not_perfect() -> None:
+    assert quadratic_weighted_kappa([4, 4, 4], [4, 4, 4]) is None
+    assert cohen_kappa([4, 4, 4], [4, 4, 4]) is None
+    assert icc_2_1([[2, 2], [2, 2], [2, 2]]) is None
+
+
+def test_icc_2_k_is_defined() -> None:
+    value = icc_2_k([[0, 0], [1, 1], [2, 2], [3, 3]])
+    assert value == pytest.approx(1.0)
+
+
+def test_ccc_perfect_and_undefined() -> None:
+    assert concordance_correlation_coefficient([0, 1, 2], [0, 1, 2]) == pytest.approx(1.0)
+    assert concordance_correlation_coefficient([2, 2, 2], [2, 2, 2]) is None
+
+
+def test_out_of_range_rating_is_rejected() -> None:
+    with pytest.raises(ValueError, match="outside"):
+        quadratic_weighted_kappa([0, 5], [0, 4])

@@ -14,6 +14,8 @@ def reliability_curve(
     prob = np.asarray(y_prob, dtype=float)
     if truth.shape != prob.shape:
         raise ValueError("y_true and y_prob must have the same shape")
+    if np.any((prob < 0.0) | (prob > 1.0)):
+        raise ValueError("y_prob must be in [0, 1]")
     if n_bins <= 0:
         raise ValueError("n_bins must be positive")
 
@@ -40,10 +42,10 @@ def expected_calibration_error(
     y_true: list[int],
     y_prob: list[float],
     n_bins: int = 10,
-) -> float:
+) -> float | None:
     truth = np.asarray(y_true, dtype=float)
     if truth.size == 0:
-        return 0.0
+        return None
     total = 0.0
     for row in reliability_curve(y_true, y_prob, n_bins=n_bins):
         if row["count"]:
@@ -51,12 +53,31 @@ def expected_calibration_error(
     return round(float(total), 4)
 
 
-def brier_score(y_true: list[int], y_prob: list[float]) -> float:
+def brier_score(y_true: list[int], y_prob: list[float]) -> float | None:
     truth = np.asarray(y_true, dtype=float)
     prob = np.asarray(y_prob, dtype=float)
     if truth.shape != prob.shape:
         raise ValueError("y_true and y_prob must have the same shape")
+    if truth.size == 0:
+        return None
+    if np.any((prob < 0.0) | (prob > 1.0)):
+        raise ValueError("y_prob must be in [0, 1]")
     return round(float(np.mean((prob - truth) ** 2)), 4)
+
+
+def calibration_slope_intercept(
+    y_true: list[float],
+    y_pred: list[float],
+) -> tuple[float, float] | None:
+    """OLS calibration of observed human scores on judge scores."""
+    truth = np.asarray(y_true, dtype=float)
+    pred = np.asarray(y_pred, dtype=float)
+    if truth.shape != pred.shape:
+        raise ValueError("y_true and y_pred must have the same shape")
+    if truth.size < 2 or truth.std() == 0.0 or pred.std() == 0.0:
+        return None
+    slope, intercept = np.polyfit(pred, truth, 1)
+    return round(float(slope), 4), round(float(intercept), 4)
 
 
 def risk_coverage_curve(
@@ -67,6 +88,8 @@ def risk_coverage_curve(
     hits = np.asarray(correct, dtype=float)
     if conf.shape != hits.shape:
         raise ValueError("confidences and correct must have the same shape")
+    if np.any((conf < 0.0) | (conf > 1.0)):
+        raise ValueError("confidences must be in [0, 1]")
     if conf.size == 0:
         return []
 

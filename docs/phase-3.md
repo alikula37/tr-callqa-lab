@@ -4,7 +4,7 @@
 
 - `rubrics/empathy_v1.json`: eight dimensions, 0–4 anchors, weights, Turkish instructions.
 - `src/tr_callqa/empathy/rubric.py`: loading and validation.
-- `src/tr_callqa/empathy/annotation.py`: response-level and call-level tasks, annotation records.
+- `src/tr_callqa/empathy/annotation.py`: response-level and call-level tasks, per-dimension missing/evidence records, rater-facing export that hides defects.
 - `src/tr_callqa/empathy/metrics.py`: quadratic weighted kappa, Cohen's kappa, ICC(2,1), pairwise QWK.
 - `scripts/export_annotation_tasks.py`: JSONL export for Label Studio/Argilla.
 - `scripts/compute_agreement.py`: QWK/ICC report.
@@ -44,4 +44,7 @@ The export produces one task per agent response, with the preceding customer tur
 - Adjudication workflow and rater training.
 - Power analysis for the planned effect size.
 - Decide whether call-level or response-level is the primary unit.
+- Pilot the missing/NA flow: `repair` should be N/A when no rupture occurred.
+- Run EFA/CFA and weight-sensitivity before freezing the composite.
+- Native review of fake empathy, compassionate refusal, and over-apology anchors.
 - Add examples of "fake empathy" and "compassionate refusal" to the guide.

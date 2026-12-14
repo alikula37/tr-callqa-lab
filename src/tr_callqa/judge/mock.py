@@ -13,6 +13,10 @@ class MockJudge:
         self.default_score = default_score
         self.model = model
 
+    @property
+    def name(self) -> str:
+        return self.model
+
     def _score_for(self, task_id: str, dimension: str) -> float:
         digest = hashlib.sha256(f"{task_id}:{dimension}".encode()).digest()
         offset = (digest[0] % 3) - 1  # -1, 0, +1

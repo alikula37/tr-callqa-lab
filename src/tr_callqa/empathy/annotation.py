@@ -19,11 +19,18 @@ class AnnotationTask:
     customer_text: str
     agent_text: str
     context: str
+    transcript: str = ""
     defects: tuple[str, ...] = ()
     rubric_version: str = "empathy_v1"
 
     def to_dict(self) -> dict:
         return asdict(self)
+
+    def to_rater_dict(self) -> dict:
+        """Rater-facing view: defect labels are hidden to avoid priming."""
+        data = asdict(self)
+        data.pop("defects", None)
+        return data
 
 
 @dataclass(frozen=True)
@@ -35,15 +42,24 @@ class Annotation:
     notes: str = ""
     evidence: str = ""
     overall: float | None = None
+    missing: dict[str, str] = field(default_factory=dict)
+    evidence_by_dimension: dict[str, dict] = field(default_factory=dict)
+    adjudicated_by: str = ""
+    adjudicated_scores: dict[str, float] = field(default_factory=dict)
     metadata: dict = field(default_factory=dict)
 
     def to_dict(self) -> dict:
         return asdict(self)
 
 
-def _context_before(turns: list[dict], index: int, window: int = 2) -> str:
+def _context_before(turns: list[dict], index: int, window: int = 4) -> str:
     start = max(0, index - window)
     return " ".join(f"{turn['role']}: {turn['text']}" for turn in turns[start:index])
+
+
+def _transcript(turns: list[dict], end: int | None = None) -> str:
+    selected = turns if end is None else turns[: end + 1]
+    return " ".join(f"{turn['role']}: {turn['text']}" for turn in selected)
 
 
 def build_response_tasks(
@@ -71,6 +87,7 @@ def build_response_tasks(
                 customer_text=previous_customer["text"],
                 agent_text=turn["text"],
                 context=_context_before(turns, index),
+                transcript=_transcript(turns, index),
                 defects=tuple(call.get("defects", [])),
                 rubric_version=rubric_version,
             )
@@ -89,34 +106,51 @@ def build_call_task(call: dict, rubric_version: str = "empathy_v1") -> Annotatio
         customer_text=" ".join(turn["text"] for turn in turns if turn.get("role") == "customer"),
         agent_text=" ".join(turn["text"] for turn in turns if turn.get("role") == "agent"),
         context=f"{call.get('scenario', '')} / {call.get('domain', '')}",
+        transcript=_transcript(turns),
         defects=tuple(call.get("defects", [])),
         rubric_version=rubric_version,
     )
 
 
-def validate_annotation(annotation: Annotation, rubric: EmpathyRubric) -> None:
-    rubric.validate_scores(annotation.scores)
+def validate_annotation(
+    annotation: Annotation,
+    rubric: EmpathyRubric,
+    require_evidence: bool = False,
+) -> None:
+    rubric.validate_scores(annotation.scores, annotation.missing)
     if not 0.0 <= annotation.confidence <= 1.0:
         raise ValueError("confidence must be in [0, 1]")
+
     overall = annotation.overall
     if overall is None:
-        overall = rubric.weighted_score(annotation.scores)
+        overall = rubric.weighted_score(annotation.scores, annotation.missing)
     if not 0.0 <= overall <= 4.0:
         raise ValueError("overall must be in [0, 4]")
+
+    if require_evidence:
+        for dimension in annotation.scores:
+            item = annotation.evidence_by_dimension.get(dimension, {})
+            if not item.get("quote") and not annotation.evidence:
+                raise ValueError(f"missing evidence for scored dimension {dimension}")
 
 
 def annotation_overall(annotation: Annotation, rubric: EmpathyRubric) -> float:
     if annotation.overall is not None:
         return float(annotation.overall)
-    return rubric.weighted_score(annotation.scores)
+    return rubric.weighted_score(annotation.scores, annotation.missing)
 
 
-def write_tasks_jsonl(tasks: list[AnnotationTask], path: str | Path) -> Path:
+def write_tasks_jsonl(
+    tasks: list[AnnotationTask],
+    path: str | Path,
+    include_defects: bool = False,
+) -> Path:
     out = Path(path)
     out.parent.mkdir(parents=True, exist_ok=True)
     with out.open("w", encoding="utf-8") as handle:
         for task in tasks:
-            handle.write(json.dumps(task.to_dict(), ensure_ascii=False) + "\n")
+            payload = task.to_dict() if include_defects else task.to_rater_dict()
+            handle.write(json.dumps(payload, ensure_ascii=False) + "\n")
     return out
 
 

@@ -11,15 +11,15 @@ Default: **one agent response**, with the preceding customer turn as context. A 
 1. The customer turn (what happened, what emotion is expressed).
 2. The agent response (what the agent says and does).
 3. The context window (previous turns), if provided.
-4. The defect labels, if provided. They describe how the call was generated, not what you should score.
+4. Do not expect defect labels. They are deliberately hidden from rater-facing tasks; they exist only for analysis.
 
 ## How to score
 
 Score each dimension from 0 to 4 using the anchors in `rubrics/empathy_v1.json`.
 
 - Use the transcript only. Do not infer tone from text unless the task includes audio.
-- If there is no evidence for a dimension, mark **"kanıt yok"** and reduce confidence. Do not give a middle score by default.
-- Cite the exact phrase or turn that supports the score in `evidence`.
+- If there is no evidence for a dimension, put it in `missing` with a reason ("kanıt yok", "bu turda hata oluşmadı") and reduce confidence. Do not give a middle score by default.
+- Cite the exact phrase or turn that supports each score in `evidence_by_dimension[dimension]["quote"]`.
 - Score the response, not the customer's behavior.
 - Do not reward length, filler, or excessive apology.
 - Do not punish a correct refusal; score **honesty_boundaries** for how the refusal is delivered.
@@ -62,9 +62,12 @@ Export annotations as JSONL with:
   "task_id": "...",
   "rater_id": "...",
   "scores": {"emotion_recognition": 3, "...": 2},
+  "missing": {"repair": "bu turda hata oluşmadı"},
+  "evidence_by_dimension": {
+    "emotion_recognition": {"quote": "...", "turn_id": "c1:t1"}
+  },
   "confidence": 0.8,
-  "notes": "...",
-  "evidence": "..."
+  "notes": "..."
 }
 ```
 

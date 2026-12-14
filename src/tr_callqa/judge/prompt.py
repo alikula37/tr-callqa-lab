@@ -40,6 +40,11 @@ def build_judge_prompt(task: dict, rubric: EmpathyRubric) -> str:
             for dimension in rubric.dimensions
         }
     }
+    transcript = task.get("transcript") or (
+        f"BAĞLAM:\n{task.get('context', '')}\n\n"
+        f"MÜŞTERİ:\n{task.get('customer_text', '')}\n\n"
+        f"AJAN YANITI:\n{task.get('agent_text', '')}"
+    )
     return f"""{SYSTEM_PROMPT}
 
 RUBRİK: {rubric.version}
@@ -48,14 +53,8 @@ RUBRİK: {rubric.version}
 BOYUTLAR:
 {dimensions}
 
-BAĞLAM:
-{task.get("context", "")}
-
-MÜŞTERİ:
-{task.get("customer_text", "")}
-
-AJAN YANITI:
-{task.get("agent_text", "")}
+GÖRÜŞME:
+{transcript}
 
 Şu JSON şemasında yanıt ver:
 {json.dumps(schema, ensure_ascii=False, indent=2)}
@@ -88,13 +87,36 @@ def build_decision_payload(
     provider_id: str,
     model_id: str,
 ) -> dict:
-    evidence = (
+    transcript = task.get("transcript") or (
         f"BAĞLAM:\n{task.get('context', '')}\n\n"
         f"MÜŞTERİ:\n{task.get('customer_text', '')}\n\n"
         f"AJAN YANITI:\n{task.get('agent_text', '')}"
     )
+    guardrails = "\n".join(f"- {note}" for note in rubric.global_notes)
+    instructions = "\n".join(f"- {item}" for item in rubric.instructions)
+    evidence = (
+        f"RUBRİK: {rubric.version}\n"
+        f"KURALLAR:\n{instructions}\n"
+        f"GENEL NOTLAR:\n{guardrails}\n\n"
+        f"GÖRÜŞME:\n{transcript}"
+    )
+    questions = build_decision_questions(rubric)
+    questions.append(
+        {
+            "type": "predicate",
+            "name": "has_sufficient_evidence",
+            "instructions": (
+                "Transkript, en az bir empati boyutunu güvenilir biçimde "
+                "puanlamak için yeterli kanıt içeriyor mu?"
+            ),
+            "criteria": {
+                "true": "Yeterli kanıt var.",
+                "false": "Kanıt yok veya çok zayıf.",
+            },
+        }
+    )
     return {
         "model": {"providerID": provider_id, "id": model_id},
         "input": [{"type": "text", "text": evidence}],
-        "questions": build_decision_questions(rubric),
+        "questions": questions,
     }

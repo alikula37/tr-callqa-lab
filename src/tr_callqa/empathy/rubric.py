@@ -29,21 +29,55 @@ class EmpathyRubric:
     def dimension_ids(self) -> tuple[str, ...]:
         return tuple(dimension.id for dimension in self.dimensions)
 
-    def validate_scores(self, scores: dict[str, float]) -> None:
-        missing = set(self.dimension_ids) - set(scores)
+    def validate_scores(
+        self,
+        scores: dict[str, float],
+        missing: dict[str, str] | None = None,
+    ) -> None:
+        missing = missing or {}
+        unknown_missing = set(missing) - set(self.dimension_ids)
+        if unknown_missing:
+            raise ValueError(f"unknown missing dimensions: {sorted(unknown_missing)}")
+        overlap = set(scores) & set(missing)
+        if overlap:
+            raise ValueError(f"dimensions both scored and missing: {sorted(overlap)}")
+
+        unscored = set(self.dimension_ids) - set(scores) - set(missing)
+        if unscored:
+            raise ValueError(f"missing dimensions: {sorted(unscored)}")
+
         extra = set(scores) - set(self.dimension_ids)
-        if missing:
-            raise ValueError(f"missing dimensions: {sorted(missing)}")
         if extra:
             raise ValueError(f"unknown dimensions: {sorted(extra)}")
+
         for name, value in scores.items():
             if not 0.0 <= float(value) <= 4.0:
                 raise ValueError(f"{name} must be in [0, 4], got {value}")
 
-    def weighted_score(self, scores: dict[str, float]) -> float:
-        self.validate_scores(scores)
-        total = sum(dimension.weight * float(scores[dimension.id]) for dimension in self.dimensions)
-        return round(total, 4)
+        for name, reason in missing.items():
+            if not str(reason).strip():
+                raise ValueError(f"{name} is missing but has no reason")
+
+    def weighted_score(
+        self,
+        scores: dict[str, float],
+        missing: dict[str, str] | None = None,
+        renormalize: bool = True,
+    ) -> float:
+        """Weighted score on the 0-4 scale.
+
+        Missing dimensions are excluded and the remaining weights are
+        renormalized by default. With `renormalize=False`, missing dimensions
+        count as zero.
+        """
+        self.validate_scores(scores, missing)
+        available = [dimension for dimension in self.dimensions if dimension.id in scores]
+        if not available:
+            raise ValueError("at least one dimension must be scored")
+
+        weight_sum = sum(dimension.weight for dimension in available) if renormalize else 1.0
+        total = sum(dimension.weight * float(scores[dimension.id]) for dimension in available)
+        return round(total / weight_sum, 4)
 
     def score_label(self, score: float) -> str:
         index = max(0, min(len(self.labels) - 1, int(round(score))))

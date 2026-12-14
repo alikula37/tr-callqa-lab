@@ -91,16 +91,44 @@ class OpenCodeDecisionsJudge:
             name = answer.get("name", "")
             if name not in rubric.dimension_ids:
                 continue
-            probabilities = {
-                int(item["value"]): float(item["probability"])
-                for item in answer.get("probabilities", [])
-                if "value" in item and "probability" in item
-            }
+
+            probabilities: dict[int, float] = {}
+            for item in answer.get("probabilities", []):
+                if "value" not in item or "probability" not in item:
+                    continue
+                try:
+                    value = int(float(item["value"]))
+                except (TypeError, ValueError) as exc:
+                    raise ValueError(f"invalid probability level: {item['value']!r}") from exc
+                probability = float(item["probability"])
+                if value not in {0, 1, 2, 3, 4}:
+                    raise ValueError(f"probability level must be 0..4, got {value}")
+                if not 0.0 <= probability <= 1.0:
+                    raise ValueError(f"probability must be in [0, 1], got {probability}")
+                probabilities[value] = probability
+
+            if probabilities:
+                total = sum(probabilities.values())
+                if abs(total - 1.0) > 1e-3:
+                    raise ValueError(f"probabilities for {name} sum to {total}, not 1")
+                score = sum(value * probability for value, probability in probabilities.items())
+            elif "score" in answer:
+                score = float(answer["score"])
+            else:
+                raise ValueError(f"answer for {name} has neither probabilities nor score")
+
+            confidence = float(answer.get("confidence", 0.0))
+            if not 0.0 <= confidence <= 1.0:
+                raise ValueError(f"confidence must be in [0, 1], got {confidence}")
+            if not 0.0 <= score <= 4.0:
+                raise ValueError(f"score must be in [0, 4], got {score}")
+
             scores[name] = JudgeScore(
                 dimension=name,
-                score=float(answer["score"]),
-                confidence=float(answer.get("confidence", 0.0)),
+                score=round(score, 4),
+                confidence=confidence,
                 probabilities=probabilities,
+                evidence=str(answer.get("evidence", "")),
             )
 
         missing = set(rubric.dimension_ids) - set(scores)

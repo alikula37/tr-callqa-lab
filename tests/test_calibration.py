@@ -3,6 +3,7 @@ import pytest
 from tr_callqa.eval.calibration import (
     IsotonicCalibrator,
     brier_score,
+    calibration_slope_intercept,
     expected_calibration_error,
     reliability_curve,
     risk_coverage_curve,
@@ -51,3 +52,20 @@ def test_isotonic_learns_separation() -> None:
 def test_isotonic_requires_fit() -> None:
     with pytest.raises(RuntimeError, match="not fitted"):
         IsotonicCalibrator().predict([0.5])
+
+
+def test_empty_calibration_is_undefined() -> None:
+    assert expected_calibration_error([], []) is None
+    assert brier_score([], []) is None
+
+
+def test_invalid_probability_is_rejected() -> None:
+    with pytest.raises(ValueError, match="\\[0, 1\\]"):
+        expected_calibration_error([1], [1.7])
+    with pytest.raises(ValueError, match="\\[0, 1\\]"):
+        brier_score([1], [1.7])
+
+
+def test_calibration_slope_intercept() -> None:
+    assert calibration_slope_intercept([0, 1, 2], [0, 1, 2]) == (1.0, 0.0)
+    assert calibration_slope_intercept([2, 2, 2], [0, 1, 2]) is None

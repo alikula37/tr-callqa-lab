@@ -38,7 +38,9 @@ def test_decision_payload_is_well_formed() -> None:
     assert payload["input"][0]["type"] == "text"
     assert "Faturam yüksek" in payload["input"][0]["text"]
     assert "Sizi anlıyorum" in payload["input"][0]["text"]
-    assert len(payload["questions"]) == len(rubric.dimensions)
+    assert "sahte empati" in payload["input"][0]["text"].lower()
+    assert len(payload["questions"]) == len(rubric.dimensions) + 1
+    assert payload["questions"][-1]["name"] == "has_sufficient_evidence"
 
 
 def test_judge_prompt_contains_evidence_and_schema() -> None:

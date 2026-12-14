@@ -37,6 +37,20 @@ python scripts/run_e1_judge_validation.py \
 
 The mock run is a plumbing check. Its QWK is not evidence.
 
+## Audit fixes
+
+The Phase 3–4 audit found measurement-layer problems; these are fixed in code and tests:
+
+- Missing/NA dimensions are representable with a reason and renormalized weights.
+- Defect labels are hidden from rater-facing JSONL to prevent priming.
+- QWK/Cohen/ICC return `None` when agreement is mathematically undefined (constant scores).
+- Human reliability uses ICC(2,k); judge-vs-human agreement uses CCC.
+- ECE validates probabilities, returns `None` when empty, and is explicitly labeled binary.
+- OpenCode scores are computed as the probability-weighted expectation; probabilities are validated.
+- Decisions payload includes the rubric guardrails and an evidence-sufficiency predicate.
+- E1 writes a run directory with dataset/prompt hashes, per-task errors, a registry, and explicit `status`/`valid_for_inference`.
+- A malformed judge response quarantines that task instead of aborting the run.
+
 ## Open items
 
 - Run the OpenCode adapter on a small task set and record model, prompt hash, and cost.

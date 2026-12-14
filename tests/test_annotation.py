@@ -1,3 +1,4 @@
+import json
 from pathlib import Path
 
 import pytest
@@ -81,3 +82,25 @@ def test_annotation_roundtrip(tmp_path) -> None:
     assert len(rows) == 2
     assert rows[0]["rater_id"] == "r1"
     assert rubric.weighted_score(rows[0]["scores"]) == 2.0
+
+
+def test_missing_dimension_is_allowed_with_reason() -> None:
+    rubric = load_rubric(RUBRIC)
+    scores = {dimension: 3.0 for dimension in rubric.dimension_ids}
+    scores.pop("repair")
+    annotation = Annotation(
+        task_id="c1:t1",
+        rater_id="r1",
+        scores=scores,
+        missing={"repair": "no error occurred in this turn"},
+    )
+    validate_annotation(annotation, rubric)
+    assert annotation_overall(annotation, rubric) == 3.0
+
+
+def test_rater_export_hides_defects(tmp_path) -> None:
+    tasks = build_response_tasks(CALL)
+    path = write_tasks_jsonl(tasks, tmp_path / "tasks.jsonl")
+    row = json.loads(path.read_text(encoding="utf-8").splitlines()[0])
+    assert "defects" not in row
+    assert "transcript" in row

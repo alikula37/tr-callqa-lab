@@ -33,7 +33,7 @@ def test_opencode_adapter_parses_scores(monkeypatch) -> None:
     judge = OpenCodeDecisionsJudge(provider_id="opencode-go", model_id="test")
     monkeypatch.setattr(judge, "_call", lambda payload: _fake_response(rubric))
     result = judge.score(TASK, rubric)
-    assert result.overall == 3.0
+    assert result.overall == 3.3
     assert result.scores["repair"].probabilities[3] == 0.7
     assert result.scores["repair"].confidence == 0.8
     assert result.judge == "opencode:opencode-go/test"
