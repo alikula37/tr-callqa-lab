@@ -27,8 +27,8 @@ A reproducible lab for measuring and steering the quality of Turkish call center
 
 | Phase | Topic | Status |
 |---|---|---|
-| 0 | Repository bootstrap | in progress |
-| 1 | Data manifest + synthetic calls | planned |
+| 0 | Repository bootstrap | done |
+| 1 | Data manifest + synthetic calls | in progress |
 | 2 | ASR + diarization baseline | planned |
 | 3 | Empathy rubric + human labels | planned |
 | 4 | Judge validation (E1) | planned |
@@ -36,6 +36,8 @@ A reproducible lab for measuring and steering the quality of Turkish call center
 | 6 | Steering experiments (E2–E5) | planned |
 | 7 | API + dashboard + MCP | planned |
 | 8 | Release + report | planned |
+
+Phase notes live in [`docs/`](docs/). Start with [`docs/phase-0.md`](docs/phase-0.md).
 
 ## Quickstart
 
@@ -45,36 +47,55 @@ uv run pytest -q
 uv run ruff check .
 ```
 
+On Windows, if Application Control blocks the repo-local `.venv`, run the tests with the system Python instead:
+
+```powershell
+python -m pytest -q
+python -m ruff check .
+```
+
 Optional extras:
 
 ```bash
-uv sync --extra audio --extra asr --extra mcp
+uv sync --extra data --extra audio --extra asr --extra mcp
 ```
 
 ## Repository layout
 
+Current (Phase 0–1):
+
 ```text
 src/tr_callqa/        Python package
-  audio/              VAD, channel simulation, audio utilities
-  asr/                ASR adapters and Turkish normalization
-  empathy/            Empathy rubric and measurement battery
-  judge/              Local LLM and OpenCode judge adapters
-  rag/                Policy retrieval and compliance checks
-  eval/               Metrics, calibration, experiment registry
-  api/                FastAPI service
-  mcp_server.py       MCP server for OpenCode
-configs/              Experiment configs
-data/                 Data manifests and download scripts (no raw audio in git)
+  audio/              WAV I/O, TTS adapters, channel simulation
+  data/               Scenario templates and synthetic call generation
+scripts/              Download and generation entry points
+configs/              Experiment configs (planned)
+data/manifests/       Dataset registry and license metadata
+data/                 Downloaded data is gitignored
 experiments/          Per-experiment code and reports
-rubrics/              Versioned JSON rubrics
-results/              Small metrics artifacts (no audio/models)
-tests/                Unit and smoke tests
+rubrics/              Versioned JSON rubrics (planned, Phase 3)
+results/              Small metrics artifacts
+tests/                Unit, policy, and manifest tests
 docs/                 Architecture and phase notes
 ```
 
+Planned (Phase 2+): `asr/`, `empathy/`, `judge/`, `rag/`, `eval/`, `api/`, and `mcp_server.py`.
+
 ## Data
 
-Raw audio and model weights are not committed. See [`DATA_LICENSES.md`](DATA_LICENSES.md) and [`data/README.md`](data/README.md). Download scripts pin dataset revisions and write checksums.
+Raw audio and model weights are not committed. See [`DATA_LICENSES.md`](DATA_LICENSES.md) and [`data/manifests/sources.yaml`](data/manifests/sources.yaml).
+
+Download scripts pin dataset revisions and record provenance metadata. Checksums and a full dataset registry schema land in Phase 2. The current default sources are deliberately narrow:
+
+- `atasoglu/turkish-emotional-speech-11h` — Apache-2.0, synthetic.
+- `emreseyhan/Turkish-customer-service-conversations` — text only, license declared but provenance unverified.
+- `RsGoksel/turkish-asr-benchmark-public` — ASR evaluation, mixed per-subset licenses.
+
+Three sources are explicitly excluded after a license review: `issai/Turkish_Speech_Corpus`, `veripazari/tr-full-dataset`, and `Anilosan15/Synthetic_Turkish_TTS_Data`. The reasons are recorded in `DATA_LICENSES.md` and `data/manifests/sources.yaml`.
+
+## Local MCP (Phase 7)
+
+[`opencode.example.jsonc`](opencode.example.jsonc) is a target configuration for the MCP server. The `tr_callqa.mcp_server` module does not exist yet; do not enable it until Phase 7.
 
 ## Ethics
 

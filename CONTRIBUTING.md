@@ -10,6 +10,13 @@ uv run pytest -q
 uv run ruff check .
 ```
 
+On Windows, if Application Control blocks the repo-local `.venv`:
+
+```powershell
+python -m pytest -q
+python -m ruff check .
+```
+
 ## Workflow
 
 1. Pick a phase issue.
@@ -28,7 +35,9 @@ Use conventional commits:
 - `feat(data): add synthetic call generator`
 - `feat(asr): add Turkish ASR baseline`
 - `test(empathy): add rubric validation`
-- `docs: add phase 1 report`
+- `docs: add phase-1 report`
+
+Phase notes use `docs/phase-<n>.md`. Keep them short: what changed, why, verification, next.
 
 ## Data rules
 

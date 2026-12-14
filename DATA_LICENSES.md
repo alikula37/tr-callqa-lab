@@ -1,23 +1,43 @@
-# Data licenses and provenance
+# Data licensing
 
-No raw audio, transcripts, or model weights are committed to this repository. Download scripts fetch data into `data/`, which is gitignored.
+This repository contains **code and manifests only**. No dataset files are redistributed, mirrored, or bundled. Every dataset is fetched at runtime by a script from its original host, under the terms set by that host's publisher. Running these scripts means you agree to the upstream terms, not to any license granted by this repository.
 
-Before using a dataset, verify its current license and terms on the source page. This table is a research note, not legal advice.
+The code is Apache-2.0. **That license does not extend to any dataset.** Each source keeps its own license.
 
-## Primary sources
+## Included in the manifest
 
-| Source | What it provides | License | Used for |
-|---|---|---|---|
-| [Turkish customer service conversations](https://huggingface.co/datasets/emreseyhan/Turkish-customer-service-conversations) | 2,695 Turkish customer-service dialogues in ChatML format | CC BY 4.0 (derived from a Kaggle dataset) | Scenario seeds, empathy/QA patterns |
-| [Synthetic Turkish TTS Data](https://huggingface.co/datasets/Anilosan15/Synthetic_Turkish_TTS_Data) | 13,000 synthetic Turkish TTS clips, ~28h50m, 4 speakers, 16 kHz | CC BY 4.0 | Synthetic call generation, ASR tests |
-| [Turkish ASR Benchmark](https://huggingface.co/datasets/RsGoksel/turkish-asr-benchmark-public) | Public Turkish ASR test sets + normalizer + scorer | CC BY 4.0 | ASR model comparison |
-| [ISSAI Turkish Speech Corpus](https://huggingface.co/datasets/issai/Turkish_Speech_Corpus) | 218.2 hours, 186,171 utterances | MIT | Turkish ASR training/evaluation |
-| [TR-Full Dataset](https://huggingface.co/datasets/veripazari/tr-full-dataset) | 41,427 segments, 222 speakers, emotion labels | CC BY 4.0 | ASR + emotion experiments |
-| [Turkish Emotional Speech (11h)](https://huggingface.co/datasets/atasoglu/turkish-emotional-speech-11h) | Synthetic emotional speech, 8 emotions, 5 speakers | Apache 2.0 | Empathy/prosody experiments |
+| Source | Declared license | Status | Commercial use | Role |
+|---|---|---|---|---|
+| [Turkish Emotional Speech (11h)](https://huggingface.co/datasets/atasoglu/turkish-emotional-speech-11h) | Apache-2.0 | verified | yes | Clean synthetic speech/emotion corpus; primary audio fixture |
+| [Turkish customer service conversations](https://huggingface.co/datasets/emreseyhan/Turkish-customer-service-conversations) | CC BY 4.0 (declared) | declared_only | yes, per card | Text-only scenario seeds; attribute both layers |
+| [Turkish ASR Benchmark](https://huggingface.co/datasets/RsGoksel/turkish-asr-benchmark-public) | mixed per subset: CC BY 4.0 / CC0; scripts MIT | mixed | per subset | ASR evaluation only; keep per-subset bookkeeping |
 
-## Notes
+### Caveats
 
-- The Turkish customer-service dialogue set appears to contain translated material. Clean and localize it before using it as a Turkish benchmark.
-- Synthetic TTS is not a substitute for real call center audio. Report sim-to-real gaps.
-- Do not mix licenses in a way that changes the terms of a third-party dataset.
-- If a dataset is non-commercial, do not use it in a commercial deployment.
+- `emreseyhan/...` is a ChatML reformat of a Kaggle dataset. The original Kaggle metadata says "Other (specified in description)" while the description says CC BY 4.0. Treat the license as **declared, not verified**. Attribute `emreseyhan` and Anıl Sevinç.
+- `RsGoksel/...` mixes subsets. Common Voice carries a "do not attempt speaker identification" clause. Do not flatten the licenses into one.
+- `atasoglu/...` is fully synthetic (TTS voices). Intended emotion labels and judged emotion can disagree; treat labels as noisy.
+
+## Deliberately excluded
+
+These were reviewed and are **not** used. They remain documented so a future contributor does not silently add them.
+
+| Source | Why excluded |
+|---|---|
+| `issai/Turkish_Speech_Corpus` | Declared MIT, but the audio is third-party broadcast content collected from YouTube; the upstream rights do not support that grant. Do not redistribute or bundle. |
+| `veripazari/tr-full-dataset` | A merge of 88 source datasets published under a single blanket CC BY 4.0. Per-source terms are not traceable. Duplicate of `Codyfederer/tr-full-dataset`. |
+| `Anilosan15/Synthetic_Turkish_TTS_Data` | Audio was generated with a TTS service whose terms disallow commercial use without a separate agreement and require provider credit. The `cc` tag is not a valid SPDX identifier. Treat as non-commercial/experimental at best; do not make it the default. |
+
+## Attribution
+
+If you use or publish results from these datasets, cite the sources above and their originating papers, following each upstream card. CC BY 4.0 attribution must be preserved in derived artifacts, including model cards and papers.
+
+## Operational rules
+
+1. `data/manifests/sources.yaml` must record `license.status` (`verified`, `declared_only`, `mixed`, `excluded`).
+2. Pin a dataset revision/commit hash. Licenses and file contents change.
+3. CI must reject commits containing `*.wav`, `*.flac`, `*.parquet`, or dataset JSON files.
+4. Never put real customer calls or PII in this repository.
+5. If a source looks misattributed, open an issue; it will be removed from the manifest.
+
+Last reviewed: 2026-12-14.
