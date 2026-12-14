@@ -554,11 +554,11 @@ body.present .nav a{font-size:15px}
         <p class="hint">Tespit oranı ve ortalama clean−defect delta’sı. Yüksek delta tek başına iyi judge demek değil.</p>
         <div id="model-bars"></div>
         <div class="legend"><span><i style="background:var(--teal)"></i>Tespit oranı</span><span><i style="background:var(--amber)"></i>Ortalama delta (ayrı ölçek)</span></div>
-        <div class="note" style="margin-top:12px"><b>Hibrit sonucu:</b> 3-model ortalaması 39/40; compliance kuralıyla 40/40. <a href="#hybrid">Hibrit sekmesini aç →</a></div>
+        <div class="note" style="margin-top:12px"><b>Hibrit sonucu:</b> 120 çiftte Gemini 115/120, ortalama 114/120, kural ile 120/120. 40 çiftlik 3-model alt kümesi: 39/40 → 40/40. <a href="#hybrid">Hibrit sekmesini aç →</a></div>
       </div>
       <div class="card">
         <h3>Hata örtüşmesi</h3>
-        <p class="hint">40 çiftte üç modelin tespit kesişimi.</p>
+        <p class="hint">120 çiftte judge ve kuralın kapsama kesişimi.</p>
         <div class="donut-wrap" id="overlap-donut"></div>
       </div>
     </div>
@@ -584,9 +584,9 @@ body.present .nav a{font-size:15px}
       <h3>Bu panoyu nasıl okuyabilirsin?</h3>
       <p class="hint">Terimler ilk bakışta yabancı gelebilir; dört tanesi yeterli.</p>
       <ul class="plain-list">
-        <li><b>Tespit:</b> 40 çiftten kaçında temiz cevap hatalıdan yüksek puan aldı? Yüzde yükseldikçe model o hatayı daha iyi ayırıyor.</li>
+        <li><b>Tespit:</b> 120 çiftte temiz cevap hatalıdan yüksek puan aldı mı? Yerel 4B için bu 40 çiftlik alt küme. Yüzde yükseldikçe model o hatayı daha iyi ayırıyor.</li>
         <li><b>Delta:</b> ortalama temiz puan − ortalama hatalı puan. Büyük delta tek başına iyi değil; model kolay çiftlerde büyük fark üretip zor çiftleri kaçırabilir.</li>
-        <li><b>Judge:</b> transkripti 0–4 arası puanlayan model. Üç judge: iki karar modeli + CPU’da çalışan yerel 4B.</li>
+        <li><b>Judge:</b> transkripti 0–4 arası puanlayan model. Ana deneyde 2 karar modeli + kural; yerel 4B 40 çiftlik alt kümede.</li>
         <li><b>Sentetik ground truth:</b> gerçek müşteri verisi değil; hata generator tarafından bilerek ekleniyor. Bu yüzden sonuçlar üretim performansı değil, kontrollü bir sinyal testi.</li>
       </ul>
     </div>
@@ -710,7 +710,7 @@ body.present .nav a{font-size:15px}
       </div>
       <div class="card">
         <h3>Birinin açığını diğeri kapatıyor mu?</h3>
-        <p class="hint">3-model ortalamasının, tek modellerin kaçırdığı çiftlerde kapsaması.</p>
+        <p class="hint">40 çiftlik 3-model alt kümesinde, tek modellerin kaçırdığı çiftlerde kapsaması.</p>
         <div id="hybrid-coverage"></div>
         <div class="note" style="margin-top:12px"><b>Sonuç:</b> ortalama, Jev’in 3/3 ve yerel 4B’nin 9/10 kaçırdığı çifti kapatıyor. Yalnızca `pair_0000` kalıyor; onu da compliance kuralı yakalıyor.</div>
       </div>
@@ -741,7 +741,7 @@ body.present .nav a{font-size:15px}
       <div class="insight"><span class="tag">Kural katmanı</span><h4>Compliance 16/40 · 0 temiz alarm</h4><p>7/8 verification, 8/8 policy. Empati hatalarını yakalamaz; o yüzden judge şart. Sentetik temiz çağrılarda alarm yok.</p></div>
       <div class="insight"><span class="tag">Öneri</span><h4>Model + kural + insan</h4><p>Otomatik skor: 3-model ortalama. Policy/verification: kural. Anlaşmazlık: insan. Tek bir modeli “her şeyi yapan” sistem yapma.</p></div>
     </div>
-    <div class="note big-note" style="margin-top:16px"><b>Kritik nüans:</b> Gemini + compliance da 40/40; 3-model ortalaması en iyi tek modeli sayıca geçmiyor (39/40). Değeri, Jev’in 3 ve yerel 4B’nin 9 kaçırdığı çifti kapatması ve tek sağlayıcıya bağımlılığı azaltması. Çoğunluk oyu 37/40 ile daha kötü; zayıf modeller iyi modeli override edebiliyor.</div>
+    <div class="note big-note" style="margin-top:16px"><b>Kritik nüans:</b> 40 çiftlik 3-model alt kümesinde Gemini + compliance 40/40; 3-model ortalaması en iyi tek modeli sayıca geçmiyor (39/40). Değeri, Jev’in 3 ve yerel 4B’nin 9 kaçırdığı çifti kapatması ve tek sağlayıcıya bağımlılığı azaltması. Çoğunluk oyu 37/40 ile daha kötü; zayıf modeller iyi modeli override edebiliyor.</div>
     <div class="note big-note" style="margin-top:16px"><b>Dürüst sınır:</b> 40/40 sonucu sentetik çiftlerde ve aynı generator’ın kurallarıyla elde edildi. Temiz-only false-positive testi yok; 0/40 temiz alarm yalnızca bu set için geçerli. Gerçek çağrıda kural kapsamı ve FP ayrıca ölçülmeli.</div>
   </section>
 
@@ -824,10 +824,10 @@ body.present .nav a{font-size:15px}
   <section class="page" id="page-glossary">
     <div class="note big-note"><b>Kavramlar.</b> Panodaki terimleri tek cümlede açıklar. Mülakatta “bu ne demek?” sorusuna hızlı cevap için kullan.</div>
     <div class="grid three">
-      <div class="glossary-card"><div class="term">Sentetik ground truth</div><h4>Kontrollü üretilmiş veri</h4><p>Gerçek müşteri verisi yerine, hata tipi bilinerek üretilen çağrılar. Amaç üretim performansı değil, judge’ın sinyale duyarlılığı.</p><div class="example">Bu projede: 14 senaryo, 40 çift.</div></div>
+      <div class="glossary-card"><div class="term">Sentetik ground truth</div><h4>Kontrollü üretilmiş veri</h4><p>Gerçek müşteri verisi yerine, hata tipi bilinerek üretilen çağrılar. Amaç üretim performansı değil, judge’ın sinyale duyarlılığı.</p><div class="example">Ana örneklem: 14 senaryo, 120 çift; yerel 4B 40 çift alt küme.</div></div>
       <div class="glossary-card"><div class="term">Clean / defect pair</div><h4>Aynı bağlam, iki yanıt</h4><p>Aynı müşteri turuna bir iyi ajan yanıtı, bir de bilerek bozulmuş yanıt. Tek değişken ajan davranışı.</p><div class="example">Örnek: pair_0001 clean 2.85 / defect 2.25.</div></div>
-      <div class="glossary-card"><div class="term">Judge</div><h4>Puanlayan model</h4><p>Transkripti empati rubriğine göre 0–4 arası puanlayan model. Üç judge: Gemini, Jev ve yerel 4B.</p><div class="example">Yerel 4B CPU’da; karar modelleri OpenCode Go’da.</div></div>
-      <div class="glossary-card"><div class="term">Tespit oranı</div><h4>Doğru yönde puanlama</h4><p>40 çiftten kaçında temiz yanıtın hatalı yanıttan yüksek puan aldığı. Yüzde yükseldikçe model o hatayı daha iyi ayırıyor.</p><div class="example">Yerel 4B: 30/40 = %75.</div></div>
+      <div class="glossary-card"><div class="term">Judge</div><h4>Puanlayan model</h4><p>Transkripti empati rubriğine göre 0–4 arası puanlayan model. Ana deneyde Gemini + Jev + kural; yerel 4B 40 çiftlik alt kümede.</p><div class="example">Yerel 4B CPU’da; karar modelleri OpenCode Go’da.</div></div>
+      <div class="glossary-card"><div class="term">Tespit oranı</div><h4>Doğru yönde puanlama</h4><p>120 çiftte temiz yanıtın hatalı yanıttan yüksek puan aldığı çiftler. Yerel 4B alt kümede 30/40. Yüzde yükseldikçe model o hatayı daha iyi ayırıyor.</p><div class="example">Gemini 115/120; yerel 4B 30/40.</div></div>
       <div class="glossary-card"><div class="term">Delta</div><h4>Ortalama puan farkı</h4><p>Ortalama temiz skor − ortalama hatalı skor. Tek başına yeterli değil; kolay çiftlerdeki büyük fark delta’yı şişirebilir.</p><div class="example">Yerel 4B delta 0.431; Gemini 0.403; tespit yine de 30/40 vs 39/40.</div></div>
       <div class="glossary-card"><div class="term">Full-call vs turn-level</div><h4>Değerlendirme birimi</h4><p>Turn-level tek ajan yanıtına bakar; full-call tüm görüşmeyi. Full-call daha gerçekçi ama hatayı temiz bağlam içinde seyreltir.</p><div class="example">Turn-level delta 1.48–1.61; full-call 0.40–0.47.</div></div>
       <div class="glossary-card"><div class="term">WER / CER</div><h4>Transkript hatası</h4><p>Kelime ve karakter hata oranı. Düşük daha iyi. ASR kalitesi judge’a giden metni doğrudan etkiler.</p><div class="example">Turbo: wideband %1.79; 8 kHz %3.87.</div></div>
@@ -877,7 +877,7 @@ body.present .nav a{font-size:15px}
         <h3>Soru–cevap hazırlığı</h3>
         <p class="hint">En olası itirazlara kısa cevaplar.</p>
         <details><summary>Neden sentetik veri kullandın?</summary><p>İnsan etiketi yokken controlled manipulation en dürüst seçenek: aynı müşteri bağlamında temiz ve hatalı ajan yanıtı üretip judge’ın yönünü ölçüyorum. Gerçek çağrı performansı iddiası değil.</p></details>
-        <details><summary>Neden üç farklı judge?</summary><p>Tek modelin hata modunu görmek için değil, hataların örtüşüp örtüşmediğini görmek için. 40 çiftte üç modelin de kaçırdığı çift 0; 11 çiftte yalnızca karar modelleri yakaladı.</p></details>
+        <details><summary>Neden üç farklı judge?</summary><p>Tek modelin hata modunu görmek için değil, hataların örtüşüp örtüşmediğini görmek için. 40 çiftlik alt kümede üç modelin de kaçırdığı çift 0; 11 çiftte yalnızca karar modelleri yakaladı.</p></details>
         <details><summary>Hibrit ne kazandırıyor?</summary><p>120 çiftte Gemini 115/120, Jev 111/120, ortalama 114/120. Kural katmanı 6 çifti daha yakalayınca 120/120 ve sentetik temiz çağrılarda 0 alarm oluyor. Gemini+compliance da 120/120; ensemble’ın değeri tek sağlayıcıya bağımlılığı azaltması. 40 çiftlik 3-model alt kümesinde 39/40 → 40/40. Bu sentetik; clean-only FP ve gerçek çağrı ayrıca ölçülmeli.</p></details>
         <details><summary>En önemli bulgu ne?</summary><p>Empati judge’ı `wrong_policy`’yi neredeyse görmüyor (4B delta 0.044, 3/8 tespit). Compliance ayrı ve kural tabanlı kalmalı. Ayrıca ortalama delta tek başına yanıltıcı; tespit oranı şart.</p></details>
         <details><summary>4B neden Gemini’den iyi/kötü?</summary><p>4B’nin ortalama delta’sı 0.431, Gemini’nin 0.403; ama tespit 30/40 vs 39/40. 4B empati ve erken kapatmada iyi, policy’de zayıf. Ucuz ilk geçiş olarak değerli; tek başına karar aracı değil.</p></details>
@@ -1005,14 +1005,14 @@ function renderOverview() {
 
   $("#overview-insights").innerHTML = `
     <div class="insight"><span class="tag">01 · Kural katmanı</span><h4>${compOnly} çifti yalnızca kural yakalıyor</h4><p>120 çiftin ${both}’inde judge ve kural birlikte; ${judgeOnly}’inde yalnızca judge; ${compOnly}’ünde yalnızca kural. Hiçbirinin kaçırdığı: <b>${neither}</b>.</p></div>
-    <div class="insight"><span class="tag">02 · Metrik tuzağı</span><h4>Ortalama en iyi tek modeli geçmiyor</h4><p>Gemini 115/120, ortalama 114/120. Ensemble’ın değeri sayı değil, sağlayıcı bağımsızlığı ve Jev/4B’nin kör noktalarını kapatması.</p></div>
+    <div class="insight"><span class="tag">02 · Metrik tuzağı</span><h4>Ortalama en iyi tek modeli geçmiyor</h4><p>Gemini 115/120, ortalama 114/120. Ensemble’ın değeri sayı değil, sağlayıcı bağımsızlığı ve Jev’in kör noktasını kapatması; 4B ayrı 40 çift alt kümede.</p></div>
     <div class="insight"><span class="tag">03 · Dürüst sınır</span><h4>Sentetik ground truth</h4><p>İnsan etiketi yok; tüm sonuçlar <code>valid_for_inference=false</code>. Bu bir üretim iddiası değil.</p></div>`;
 
   $("#short-pitch").textContent = pitchText();
 }
 
 function pitchText() {
-  return "Türkçe çağrı merkezi QA/empati değerlendirmesi için kontrollü bir laboratuvar kurdum. 120 temiz/hatalı çift ürettim; aynı müşteri bağlamında ajan yanıtını bozarak judge’ın yönünü ölçtüm. Gemini 115/120, Jev 111/120, ikisinin ortalaması 114/120 tespit etti. Ortalama en iyi tek modeli geçmiyor; değeri Jev’in ve yerel modelin kör noktalarını kapatması. Kalan 6 çifti kural tabanlı compliance yakalıyor: 120/120 ve sentetik temiz çağrılarda 0 yanlış alarm. En kritik bulgu: empati judge’ı wrong_policy’yi neredeyse görmüyor; bu yüzden compliance ayrı katman. Yerel 4B’yi CPU nedeniyle 40 çiftlik alt kümede tuttum. Sınır: insan etiketi ve lisanslı çağrı merkezi sesi yok; bu yüzden sonuçlar sentetik ground truth ve model-to-model, üretim performansı değil.";
+  return "Türkçe çağrı merkezi QA/empati değerlendirmesi için kontrollü bir laboratuvar kurdum. 120 temiz/hatalı çift ürettim; aynı müşteri bağlamında ajan yanıtını bozarak judge’ın yönünü ölçtüm. Gemini 115/120, Jev 111/120, ikisinin ortalaması 114/120 tespit etti. Ortalama en iyi tek modeli geçmiyor; değeri Jev’in kör noktasını kapatması. Kalan 6 çifti kural tabanlı compliance yakalıyor: 120/120 ve sentetik temiz çağrılarda 0 yanlış alarm. En kritik bulgu: empati judge’ı wrong_policy’yi neredeyse görmüyor; bu yüzden compliance ayrı katman. Yerel 4B’yi CPU nedeniyle 40 çiftlik alt kümede tuttum. Sınır: insan etiketi ve lisanslı çağrı merkezi sesi yok; bu yüzden sonuçlar sentetik ground truth ve model-to-model, üretim performansı değil.";
 }
 
 function renderExpanded() {
@@ -1020,7 +1020,7 @@ function renderExpanded() {
   const union = ex.with_compliance.mean_plus_compliance;
   $("#expanded-kpis").innerHTML = [
     kpi("Ana örneklem", ex.n_pairs, `${ex.n_calls} full-dialogue çağrı`, "var(--teal)"),
-    kpi("Gemini", `${ex.single.gemini.detected}/${ex.n_pairs}`, `%${fmt(ex.single.gemini.detection_rate*100,1)} · CI ${ex.single.gemini.wilson_95[0]*100}–${ex.single.gemini.wilson_95[1]*100}`, "var(--blue)"),
+    kpi("Gemini", `${ex.single.gemini.detected}/${ex.n_pairs}`, `%${fmt(ex.single.gemini.detection_rate*100,1)} · CI ${(ex.single.gemini.wilson_95[0]*100).toFixed(1)}–${(ex.single.gemini.wilson_95[1]*100).toFixed(1)}`, "var(--blue)"),
     kpi("Ortalama + kural", `${union.detected}/${ex.n_pairs}`, "0 temiz alarm", "var(--violet)"),
     kpi("Yerel 4B alt küme", "30/40", "CPU nedeniyle 40 çift", "var(--amber)"),
   ].join("");
@@ -1064,7 +1064,7 @@ function renderExpanded() {
   $("#expanded-insights").innerHTML = `
     <div class="insight"><span class="tag">01 · Örneklem</span><h4>40 → 120 çift</h4><p>Oranlar benzer kaldı; güven aralıkları daraldı. Gemini %95.8 (CI %90.6–98.2), Jev %92.5 (CI %86.4–96.0).</p></div>
     <div class="insight"><span class="tag">02 · Kural katkısı</span><h4>${overlap.compliance_only} çifti yalnızca kural yakalıyor</h4><p>${overlap.neither} çift hiçbirinin kaçırmadığı; ${overlap.both} çiftte judge ve kural birlikte. Kural, doğrulama/policy açığını kapatıyor.</p></div>
-    <div class="insight"><span class="tag">03 · Ensemble gerçeği</span><h4>Ortalama en iyi tek modeli geçmiyor</h4><p>Gemini ${ex.single.gemini.detected}/120, ortalama ${ex.mean.detected}/120. Değeri sayı değil; Jev’in ve yerel modelin kör noktalarını kapatması.</p></div>
+    <div class="insight"><span class="tag">03 · Ensemble gerçeği</span><h4>Ortalama en iyi tek modeli geçmiyor</h4><p>Gemini ${ex.single.gemini.detected}/120, ortalama ${ex.mean.detected}/120. Değeri sayı değil; Jev’in kör noktasını kapatması; 4B ayrı 40 çift alt kümede.</p></div>
     <div class="insight"><span class="tag">04 · Yerel 4B</span><h4>40 çiftlik alt küme</h4><p>CPU’da 120 çift pratik değil; yerel 4B 30/40 ile ayrı raporlanıyor. Karar modelleri 120 çiftte.</p></div>`;
 }
 
@@ -1287,7 +1287,7 @@ function initTabs() {
     overview: ["Genel Bakış", "Türkçe çağrı merkezi QA laboratuvarı", "Türkçe çağrı merkezi görüşmelerinde empati ve policy uyumunu ölçen modelleri, insan etiketi olmadan kontrollü sentetik çiftlerle test eden bir laboratuvar. Ana deney 120 çift; yerel 4B 40 çiftlik alt kümede."],
     expanded: ["120 Çift", "Ana örneklem: 120 çift", "2 karar modeli + kural katmanı, 240 full-dialogue çağrı. Yerel 4B 40 çiftlik alt kümede."],
     data: ["Veri Seti", "Kontrollü sentetik çiftler", "14 senaryo, 40 clean/defect çifti, 80 full-dialogue çağrı. Injected defect ground truth."],
-    judges: ["Judge Sonuçları", "Model model, hata tipi hata tipi", "Aynı 40 çiftte üç judge. Tespit oranı, delta, hata tipi kırılımı ve pair gezgini."],
+    judges: ["Judge Sonuçları", "Model model, hata tipi hata tipi", "40 çiftlik alt kümede üç judge. Tespit oranı, delta, hata tipi kırılımı ve pair gezgini."],
     hybrid: ["Hibrit", "Modeller birbirini kapatıyor mu?", "3-model ortalama, compliance kuralı ve insan triyajı; tek modelin kör noktasını dengeleyen sistem."],
     stability: ["Stabilite", "Aynı girdi, farklı koşul", "Repeat consistency, prompt paraphrase, nötr bağlam ve temperature 0.7 karşılaştırması."],
     asr: ["ASR", "Transkript kalitesi", "Public Türkçe okuma örneğinde small vs large-v3-turbo; wideband vs 8 kHz μ-law."],

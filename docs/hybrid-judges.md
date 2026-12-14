@@ -1,4 +1,4 @@
-# Hybrid judge evaluation (v0.1.6)
+# Hybrid judge evaluation (v0.1.7)
 
 Question: the three judges fail on different pairs. Can we combine them so one covers another's blind spot?
 
@@ -87,4 +87,13 @@ python scripts/evaluate_hybrid_judges.py
 python scripts/build_interview_dashboard.py
 ```
 
-Artifact: `docs/results/hybrid_judges_v0.1.6.json`.
+Expanded 120-pair run:
+
+```bash
+python scripts/generate_synthetic_pairs.py --n-pairs 120 --seed 2026 --out data/processed/synthetic_pairs_v2
+# run Gemini and Jev on the 240 tasks, then:
+python scripts/evaluate_expanded_experiment.py
+python scripts/build_interview_dashboard.py
+```
+
+Artifact: `docs/results/hybrid_judges_v0.1.6.json` (40-pair) and `docs/results/expanded_decision_120pairs_v0.1.7.json` (120-pair).

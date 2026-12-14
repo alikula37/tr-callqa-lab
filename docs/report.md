@@ -96,15 +96,17 @@ These are **synthetic baseline** results, not real-world performance.
 | E1 judge validation | harness only for human comparison; mock status `plumbing` |
 | Synthetic E1 (4 clean/defect pairs, 2 models) | turn-level detection **8/8**; mean delta **1.479** (Gemini) / **1.606** (Jev); model disagreement **0.155**; **model-to-model, not human** |
 | Scenario set | 14 telecom/accessibility scenarios; 200-call compliance run |
-| Synthetic pair set | **40 clean/defect pairs** → 80 full-dialogue calls |
-| Full-call decision judges (40 pairs) | Gemini **39/40**, delta **0.403**; Jev **37/40**, delta **0.470**; disagreement **0.209**; `wrong_policy` near-invisible |
+| Main sample | **120 clean/defect pairs** → 240 full-dialogue calls; 24 pairs per defect |
+| Main decision judges (120 pairs) | Gemini **115/120** (95.8%, CI 90.6–98.2), Jev **111/120** (92.5%, CI 86.4–96.0), mean **114/120** (95.0%, CI 89.5–97.7) |
+| 40-pair subset | **40 clean/defect pairs** → 80 calls; 8 pairs per defect, used for local 4B and 3-model hybrid |
+| Full-call decision judges (40-pair subset) | Gemini **39/40**, delta **0.403**; Jev **37/40**, delta **0.470**; disagreement **0.209**; `wrong_policy` near-invisible |
 | Self-consistency (3 repeats) | Gemini exact repeat **1.0**, SD **0.0**, ICC **1.0**; Jev exact repeat **0.0**, SD **0.012**, ICC **0.996** |
 | Prompt-variant stability (5 pairs) | mean abs diff **0.021–0.050**, Spearman **0.939–1.000**; detection stable except one Gemini pair |
 | Local 4B temperature 0.7 vs 0.0 (5 pairs) | mean abs diff **0.250**, max **0.600**, Spearman **0.676**; **3/15** attempts failed |
 | Local Qwen3.5-4B Q4 judge (4 pairs) | detection **4/4**, mean delta **1.025**, local-vs-decision mean abs diff **0.433**; cancellation defect under-detected |
 | Local Qwen3.5-4B full-call (40 pairs) | detection **30/40**, delta **0.431**; misses 3/8 policy, 3/8 overtalk, 1/8 verification, 1/8 premature-close; Gemini 39/40, Jev 37/40 on the same tasks |
-| Hybrid 3-model mean | detection **39/40**, delta **0.435**; covers all 3 Jev misses and 9/10 local misses; only `pair_0000` remains |
-| Hybrid + rule compliance | **40/40** on synthetic pairs, **0/40** clean flags; majority vote is worse (37/40); consensus is 29 auto + 11 human review |
+| Hybrid 3-model mean (40-pair subset) | detection **39/40**, delta **0.435**; covers all 3 Jev misses and 9/10 local misses; only `pair_0000` remains |
+| Hybrid + rule compliance (40-pair subset) | **40/40** on synthetic pairs, **0/40** clean flags; majority vote is worse (37/40); consensus is 29 auto + 11 human review |
 | Expanded decision set (120 pairs) | Gemini **115/120** (95.8%, CI 90.6–98.2), Jev **111/120** (92.5%, CI 86.4–96.0), mean **114/120** |
 | Expanded + rule compliance | **120/120**, **0/120** clean flags; 6 only rule, 70 only judge, 44 both, 0 neither |
 | Pusula-9B Q3 smoke (1 pair) | clean **2.90** vs defect **3.00**; no detection on `missing_verification`; 9B runs but is much slower |

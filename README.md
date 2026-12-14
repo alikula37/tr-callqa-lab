@@ -94,7 +94,7 @@ python scripts/create_labeling_batch.py --n-calls 40 --seed 14 --shared 10
 
 ## Interview dashboard
 
-A self-contained, offline HTML dashboard is tracked at [`docs/interview-dashboard.html`](docs/interview-dashboard.html). Open it directly in a browser; no server or extra dependencies are needed. It includes model selectors, a pair explorer, a hybrid-judge panel, stability/ASR/compliance panels, a presentation mode, and a 60-second interview pitch.
+A self-contained, offline HTML dashboard is tracked at [`docs/interview-dashboard.html`](docs/interview-dashboard.html). Open it directly in a browser; no server or extra dependencies are needed. It includes a **120 Çift** main-sample tab, model selectors, a pair explorer, a hybrid-judge panel, stability/ASR/compliance panels, a presentation mode, and a 60-second interview pitch.
 
 Live: https://alikula37.github.io/tr-callqa-lab/
 
@@ -108,10 +108,12 @@ These are **synthetic baseline** numbers, not real-world performance:
 
 | Check | Result |
 |---|---|
-| Tests | 160+ passing; CI green |
+| Tests | 180+ passing; CI green |
 | Public ASR baseline | 8 read utterances: `small` wideband **WER 7.95%**; `large-v3-turbo` wideband **1.79%**, 8 kHz μ-law **3.87%** |
-| Synthetic pair set | **40 clean/defect pairs** → 80 calls, 5 defect types × 8 |
-| Full-call decision judges (40 pairs) | Gemini **39/40**, delta **0.403**; Jev **37/40**, delta **0.470**; both-wrong **0/40**; `wrong_policy` near-invisible |
+| Main sample | **120 clean/defect pairs** → 240 calls; 24 pairs per defect |
+| Main decision judges (120 pairs) | Gemini **115/120** (95.8%), Jev **111/120** (92.5%), mean **114/120** (95.0%) |
+| 40-pair subset | **40 clean/defect pairs** → 80 calls; 8 pairs per defect, used for local 4B and 3-model hybrid |
+| Full-call decision judges (40-pair subset) | Gemini **39/40**, delta **0.403**; Jev **37/40**, delta **0.470**; both-wrong **0/40**; `wrong_policy` near-invisible |
 | Human labeling batch | 40 calls → 157 tasks; 10 shared calibration tasks; labels pending |
 | Clean-call false positives | **0/123** call level; **0/426** task level |
 | Injected `missing_verification` recall | **20/21** calls |
