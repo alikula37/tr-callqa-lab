@@ -1,0 +1,135 @@
+# tr-callqa-lab — technical report (v0.1.0)
+
+## 1. Problem
+
+Turkish call centers evaluate only a small sample of calls manually. A useful AI QA layer must do more than transcribe: it must score observable behaviors, cite evidence, respect policy, abstain when uncertain, and avoid turning a noisy score into an employment decision.
+
+This repository is a **research and engineering scaffold** for that layer. It is not a validated production judge, and v0.1.0 makes no claim of real-world accuracy.
+
+## 2. Scope
+
+In scope:
+
+- reproducible synthetic Turkish calls with known defects,
+- Turkish ASR/diarization interfaces and WER/entity metrics,
+- a versioned empathy rubric and annotation tooling,
+- local/OpenCode judge adapters and calibration,
+- a QA scorecard with critical gates,
+- a synthetic policy corpus and compliance baseline,
+- prompt/RAG/preference/activation steering scaffolding,
+- a local API, dashboard, and MCP server.
+
+Out of scope for v0.1.0:
+
+- real customer calls or PII,
+- a validated human-labeled benchmark,
+- production HR decisions,
+- telephony/CTI integration,
+- a trained DPO/LoRA or activation-steered model.
+
+## 3. Data
+
+No raw audio or transcripts are committed. The manifest pins three sources:
+
+| Source | Role | License note |
+|---|---|---|
+| `atasoglu/turkish-emotional-speech-11h` | synthetic speech/emotion fixture | Apache-2.0 |
+| `emreseyhan/Turkish-customer-service-conversations` | text scenario seeds | CC BY 4.0 declared; provenance unverified |
+| `RsGoksel/turkish-asr-benchmark-public` | ASR evaluation | mixed per subset |
+
+Three sources are excluded after review: `issai/Turkish_Speech_Corpus` (YouTube-sourced), `veripazari/tr-full-dataset` (88-source re-license), and `Anilosan15/Synthetic_Turkish_TTS_Data` (TTS service terms/commercial ambiguity). See `DATA_LICENSES.md`.
+
+## 4. Architecture
+
+```text
+synthetic calls → ASR/diarization → turn-aligned transcript
+                                      │
+                     ┌────────────────┼────────────────┐
+                     ▼                ▼                ▼
+              empathy rubric     QA scorecard    compliance RAG
+                     │                │                │
+                     └──────────► evidence + gate ◄─────┘
+                                      │
+                         calibration / abstention
+                                      │
+                         API / dashboard / MCP
+```
+
+OpenCode can act as the experiment orchestrator through MCP. The judge can be a local OpenAI-compatible model or OpenCode's `generate/decisions` endpoint.
+
+## 5. Measurement layer
+
+### Empathy rubric
+
+Eight dimensions, 0–4 anchors, weights summing to 1.0:
+
+- emotion recognition (0.10),
+- validation (0.15),
+- compassionate tone (0.15),
+- actionable care (0.20),
+- personalization (0.10),
+- honesty and boundaries (0.15),
+- repair (0.05),
+- cultural appropriateness (0.10).
+
+Missing/NA dimensions are representable. Evidence is per dimension in the annotation schema. Human agreement uses QWK and ICC; constant scores return `None` rather than false-perfect agreement.
+
+### QA scorecard
+
+Eight criteria; identity verification and compliance require ≥ 3, resolution requires ≥ 2. Missing evidence fails a critical gate; **not applicable** does not, but reduces coverage. `display_label` becomes “inceleme gerekli” when the gate fails.
+
+### Compliance baseline
+
+A transparent rule-based checker over a synthetic, generic telecom policy corpus. It is role-aware and order-aware: customer utterances do not count as verification, and disclosure before verification is flagged. Flags carry `retrieval_support`, policy version, corpus hash, and retriever config.
+
+## 6. What has been measured
+
+These are **synthetic baseline** results, not real-world performance.
+
+| Check | Result |
+|---|---|
+| Unit/integration tests | 150+ passing |
+| CI | lint, format, tests, lockfile, build |
+| Compliance baseline, 60 synthetic calls (38 clean), call level | clean flagged **0/38**; `missing_verification` **5/6**; `wrong_policy` **3/3** |
+| Compliance baseline, 231 response tasks | clean flagged **0/152** |
+| E1 judge validation | harness only; mock status `plumbing`, `valid_for_inference=false` |
+| E2/E3 prompt/RAG | harness only; mock status `plumbing` |
+| Real ASR WER | not yet run |
+| Human empathy labels | not yet collected |
+| DPO/LoRA/activation steering | math/scaffold only; no model training |
+
+The compliance numbers come from the repository's own **injected defects**. They show that the baseline can recover the injector's signal; they are not evidence of performance on real calls.
+
+## 7. Reproducibility
+
+- Dataset revisions are pinned in `data/manifests/sources.yaml`.
+- Synthetic calls write `run.json` with config, package version, git commit, manifest hash.
+- E1 writes dataset/prompt hashes, per-task errors, a SQLite registry, and explicit `status`/`valid_for_inference`.
+- Raw data, generated audio, and results are gitignored.
+- CI runs `uv lock --check`, `uv sync --locked`, lint, format, tests, and build.
+
+## 8. Limitations
+
+- Synthetic dialogues are templates, not natural Turkish conversation.
+- Tone audio is not speech and cannot validate ASR.
+- The empathy rubric is a draft; native Turkish review, EFA/CFA, and weight sensitivity are pending.
+- The QA weights are face-valid, not empirically derived.
+- Rule-based compliance has limited coverage and morphology brittleness.
+- BM25 is a lexical baseline; Turkish suffix handling is heuristic.
+- The OpenCode `generate/decisions` path is an experimental API and was not run live in this environment.
+- No human labels means no real E1/E2/E3 effect can be reported.
+
+## 9. Roadmap
+
+1. Native Turkish review of both rubrics; 100–150 human labels; ICC/QWK gate.
+2. Real ASR baseline on licensed Turkish speech; entity WER.
+3. Real E1 with local and OpenCode judges; calibration and bias audit.
+4. Gold query→policy set; retrieval recall@k; claim-level LLM compliance judge.
+5. Frozen E2/E3 split with cluster bootstrap; human primary endpoint.
+6. DPO/LoRA on preference pairs; compliance non-inferiority.
+7. Activation steering with a norm-matched random-direction control.
+8. Production concerns: auth, audit logs, retention, KVKK/GDPR review.
+
+## 10. Ethics
+
+The system is decision support for coaching and QA triage, not automated employment action. Scores require evidence; uncertain cases abstain; protected attributes are never inferred from voice; real data stays outside the repository. See `ETHICS.md`.

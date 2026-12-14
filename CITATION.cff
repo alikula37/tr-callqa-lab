@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use this scaffold, cite the repository."
+title: "tr-callqa-lab: Turkish call center QA and empathy evaluation lab"
+version: 0.1.0
+date-released: 2026-12-14
+license: Apache-2.0
+repository-code: "https://github.com/alikula37/tr-callqa-lab"
+authors:
+  - name: "alikula37"

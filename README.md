@@ -13,7 +13,7 @@ A reproducible lab for measuring and steering the quality of Turkish call center
 - an empathy rubric with human annotation,
 - LLM judges with calibrated scores and abstention,
 - a QA scorecard with evidence-grounded compliance checks,
-- prompt / RAG / fine-tuning / activation-steering experiments,
+- prompt / RAG / preference / activation-steering experiments,
 - a small API, dashboard, and MCP server for experimentation.
 
 ## What this is not
@@ -34,10 +34,10 @@ A reproducible lab for measuring and steering the quality of Turkish call center
 | 4 | Judge validation (E1) | in progress (hardened tooling; real E1 pending) |
 | 5 | QA scorecard + compliance RAG | in progress (hardened baseline) |
 | 6 | Steering experiments (E2–E5) | in progress (harness + math) |
-| 7 | API + dashboard + MCP | in progress (local demo) |
-| 8 | Release + report | planned |
+| 7 | API + dashboard + MCP | done (local demo) |
+| 8 | Release + report | in progress (v0.1.0) |
 
-Phase notes live in [`docs/`](docs/). Start with [`docs/phase-0.md`](docs/phase-0.md), then [`docs/phase-1.md`](docs/phase-1.md), [`docs/phase-2.md`](docs/phase-2.md), [`docs/phase-3.md`](docs/phase-3.md), [`docs/phase-4.md`](docs/phase-4.md), [`docs/phase-5.md`](docs/phase-5.md), [`docs/phase-6.md`](docs/phase-6.md), and [`docs/phase-7.md`](docs/phase-7.md). The rater instructions are in [`docs/annotation-guide.md`](docs/annotation-guide.md).
+Phase notes live in [`docs/`](docs/). The technical report is [`docs/report.md`](docs/report.md). Start with [`docs/phase-0.md`](docs/phase-0.md) and follow the phases. Rater instructions are in [`docs/annotation-guide.md`](docs/annotation-guide.md).
 
 ## Quickstart
 
@@ -47,7 +47,7 @@ uv run pytest -q
 uv run ruff check .
 ```
 
-On Windows, if Application Control blocks the repo-local `.venv`, run the tests with the system Python instead:
+On Windows, if Application Control blocks the repo-local `.venv`:
 
 ```powershell
 python -m pytest -q
@@ -57,12 +57,42 @@ python -m ruff check .
 Optional extras:
 
 ```bash
-uv sync --extra data --extra audio --extra asr --extra mcp
+uv sync --extra data --extra audio --extra asr --extra mcp --extra app
 ```
 
-## Repository layout
+## Try it
 
-Current (Phase 0–1):
+```bash
+# API
+uv run uvicorn tr_callqa.api.app:app --reload --port 8000
+
+# Dashboard
+uv run streamlit run src/tr_callqa/dashboard/app.py
+
+# MCP server (for OpenCode)
+uv run python -m tr_callqa.mcp_server
+
+# E2/E3 harness with mock plumbing
+python scripts/generate_calls.py --n 4 --out /tmp/calls
+python scripts/export_annotation_tasks.py --calls /tmp/calls/calls.jsonl --out /tmp/tasks.jsonl
+python scripts/run_e2_prompt_steering.py --tasks /tmp/tasks.jsonl --judge mock --generator mock --limit 6
+python scripts/run_e3_rag_steering.py --tasks /tmp/tasks.jsonl --judge mock --generator mock --limit 6
+```
+
+## Results so far
+
+These are **synthetic baseline** numbers, not real-world performance:
+
+| Check | Result |
+|---|---|
+| Tests | 150+ passing; CI green |
+| Compliance baseline, 60 synthetic calls (38 clean), call level | clean flagged **0/38**; `missing_verification` **5/6**; `wrong_policy` **3/3** |
+| Compliance baseline, 231 response tasks | clean flagged **0/152** |
+| E1/E2/E3 | harness only; mock runs are marked `plumbing` and `valid_for_inference=false` |
+
+The compliance numbers come from injected defects; they show the baseline recovers the injector's signal, not that it works on real calls. See [`docs/report.md`](docs/report.md) for limitations.
+
+## Repository layout
 
 ```text
 src/tr_callqa/        Python package
@@ -78,34 +108,41 @@ src/tr_callqa/        Python package
   api/                FastAPI endpoints
   dashboard/          Streamlit demo
   mcp_server.py       MCP tools for OpenCode
-scripts/              Download and generation entry points
-configs/              Experiment configs (planned)
+scripts/              Download, generation, evaluation, and experiment entry points
 data/manifests/       Dataset registry and license metadata
-data/                 Downloaded data is gitignored
-experiments/          Per-experiment code and reports
-rubrics/              Versioned JSON rubrics (empathy v1 included)
-results/              Small metrics artifacts
-tests/                Unit, policy, and manifest tests
-docs/                 Architecture and phase notes
+data/policies/        Synthetic telecom policy corpus
+data/exemplars/       Synthetic empathy exemplars
+rubrics/              Versioned JSON rubrics
+results/              Generated metrics (gitignored)
+tests/                Unit, policy, manifest, API, and integration tests
+docs/                 Architecture, phase notes, and technical report
 ```
-
-Planned (Phase 8): release report and reproducibility pass.
 
 ## Data
 
 Raw audio and model weights are not committed. See [`DATA_LICENSES.md`](DATA_LICENSES.md) and [`data/manifests/sources.yaml`](data/manifests/sources.yaml).
 
-Download scripts pin dataset revisions and record provenance metadata. Checksums and a full dataset registry schema land in Phase 2. The current default sources are deliberately narrow:
+Download scripts pin dataset revisions and record provenance metadata. File-level checksums are a follow-up. The default sources are deliberately narrow:
 
 - `atasoglu/turkish-emotional-speech-11h` — Apache-2.0, synthetic.
 - `emreseyhan/Turkish-customer-service-conversations` — text only, license declared but provenance unverified.
 - `RsGoksel/turkish-asr-benchmark-public` — ASR evaluation, mixed per-subset licenses.
 
-Three sources are explicitly excluded after a license review: `issai/Turkish_Speech_Corpus`, `veripazari/tr-full-dataset`, and `Anilosan15/Synthetic_Turkish_TTS_Data`. The reasons are recorded in `DATA_LICENSES.md` and `data/manifests/sources.yaml`.
+Three sources are explicitly excluded after review: `issai/Turkish_Speech_Corpus`, `veripazari/tr-full-dataset`, and `Anilosan15/Synthetic_Turkish_TTS_Data`. Reasons are in `DATA_LICENSES.md`.
 
-## Local MCP (Phase 7)
+## Local MCP
 
-[`opencode.example.jsonc`](opencode.example.jsonc) is a target configuration for the MCP server. The `tr_callqa.mcp_server` module does not exist yet; do not enable it until Phase 7.
+[`opencode.example.jsonc`](opencode.example.jsonc) configures OpenCode to launch the local MCP server:
+
+```jsonc
+"callqa": {
+  "type": "local",
+  "command": ["uv", "run", "python", "-m", "tr_callqa.mcp_server"],
+  "cwd": "."
+}
+```
+
+Tools: `get_rubric`, `aggregate_empathy`, `score_empathy`, `evaluate_qa`, `check_compliance`.
 
 ## Ethics
 
