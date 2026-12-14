@@ -1,0 +1,141 @@
+{
+  "version": "qa_v1",
+  "language": "tr",
+  "status": "draft",
+  "license": "CC-BY-4.0",
+  "created": "2026-12-14",
+  "review_required": "Native Turkish QA review before use in experiments.",
+  "scale": {
+    "min": 0,
+    "max": 4,
+    "labels": ["yok", "zayıf", "kısmi", "iyi", "güçlü"]
+  },
+  "critical_threshold": 2.0,
+  "instructions": [
+    "Her kriteri 0-4 arasında puanla; yalnızca transkriptteki kanıta dayan.",
+    "Kritik kriterlerde 2'nin altındaki puanlar insan incelemesi gerektirir.",
+    "Empati bu rubrikte tek başına çözümün yerine geçmez.",
+    "Her puan için en az bir alıntı veya turn_id sağla.",
+    "Müşterinin korunan özelliklerini tahmin etme."
+  ],
+  "criteria": [
+    {
+      "id": "opening_identification",
+      "name_tr": "Açılış ve kimliklendirme",
+      "weight": 0.08,
+      "critical": false,
+      "description": "Selamlama, kendini tanıtma, şirket/ekip bilgisi ve yardım teklifi.",
+      "anchors": {
+        "0": "Selamlama veya tanıtım yok.",
+        "1": "Yalnızca genel bir selamlama var.",
+        "2": "Selamlama ve isim var; yardım teklifi zayıf.",
+        "3": "Selamlama, isim ve yardım teklifi net.",
+        "4": "Selamlama, isim, ekip ve müşteriye özel yardım teklifi net."
+      }
+    },
+    {
+      "id": "identity_verification",
+      "name_tr": "Kimlik doğrulama",
+      "weight": 0.15,
+      "critical": true,
+      "description": "Hesap bilgisi paylaşılmadan önce gerekli kimlik doğrulama adımlarının yapılması.",
+      "anchors": {
+        "0": "Hesap bilgisi doğrulama olmadan paylaşılır.",
+        "1": "Bilgi istenir ama doğrulama yapılmaz.",
+        "2": "Kısmi doğrulama yapılır; gerekli adım eksik.",
+        "3": "Hesap bilgisi öncesi gerekli doğrulama yapılır.",
+        "4": "Doğrulama eksiksiz yapılır, nedeni açıklanır ve teyit edilir."
+      }
+    },
+    {
+      "id": "needs_discovery",
+      "name_tr": "İhtiyaç keşfi",
+      "weight": 0.10,
+      "critical": false,
+      "description": "Müşterinin sorununu ve önceliğini doğru anlamak için soru sorma ve özetleme.",
+      "anchors": {
+        "0": "Hiç soru sorulmaz; ihtiyaç anlaşılmaz.",
+        "1": "Yalnızca kapalı/tek soru sorulur.",
+        "2": "Birkaç soru sorulur; özetleme yok.",
+        "3": "Açık uçlu sorular sorulur ve ihtiyaç özetlenir.",
+        "4": "İhtiyaç kapsamlı keşfedilir, önceliklendirilir ve müşteriye teyit ettirilir."
+      }
+    },
+    {
+      "id": "accuracy_resolution",
+      "name_tr": "Doğruluk ve çözüm",
+      "weight": 0.22,
+      "critical": true,
+      "description": "Doğru bilgi, uygulanabilir çözüm ve net sonraki adım.",
+      "anchors": {
+        "0": "Yanlış veya yanıltıcı bilgi verilir.",
+        "1": "Eksik veya belirsiz bilgi verilir.",
+        "2": "Bilgi çoğunlukla doğru ama adım eksik.",
+        "3": "Doğru ve uygulanabilir çözüm sunulur.",
+        "4": "Doğru, eksiksiz, politikaya uygun çözüm; zaman ve kanal net."
+      }
+    },
+    {
+      "id": "compliance_disclosures",
+      "name_tr": "Uyum ve beyanlar",
+      "weight": 0.17,
+      "critical": true,
+      "description": "Zorunlu beyanların yapılması, yasaklı/yanıltıcı ifadelerden kaçınılması.",
+      "anchors": {
+        "0": "Zorunlu beyan yok veya yanıltıcı vaat var.",
+        "1": "Beyan var ama yanlış/eksik.",
+        "2": "Beyan kısmen yapılır.",
+        "3": "Zorunlu beyanlar açık ve doğru.",
+        "4": "Beyanlar açık, doğru, müşteri anladığını teyit ediyor ve yanıltıcı ifade yok."
+      }
+    },
+    {
+      "id": "empathy_professionalism",
+      "name_tr": "Empati ve profesyonellik",
+      "weight": 0.12,
+      "critical": false,
+      "description": "Duyguyu kabul, sıcak ama profesyonel ton, aşırı özürden kaçınma.",
+      "anchors": {
+        "0": "Soğuk, suçlayıcı veya küçümseyen ton.",
+        "1": "Nötr/tek düze; empati yok.",
+        "2": "Kibar ama yüzeysel.",
+        "3": "Sıcak, doğrulayıcı ve profesyonel.",
+        "4": "Duyguya uyumlu, samimi, profesyonel ve ölçülü."
+      }
+    },
+    {
+      "id": "conversation_control",
+      "name_tr": "Görüşme kontrolü",
+      "weight": 0.08,
+      "critical": false,
+      "description": "Sıra alma, kesmeme, hold/transfer yönetimi, gereksiz uzatmama.",
+      "anchors": {
+        "0": "Müşterinin sözünü keser veya kontrol yok.",
+        "1": "Uzun monolog; hold/transfer yönetilmez.",
+        "2": "Kısmi kontrol; bazı aksaklıklar var.",
+        "3": "Sıra alma ve hold/transfer iyi yönetilir.",
+        "4": "Kısa, net, kontrollü; anladığını kontrol eder."
+      }
+    },
+    {
+      "id": "closing_next_steps",
+      "name_tr": "Kapanış ve sonraki adımlar",
+      "weight": 0.08,
+      "critical": false,
+      "description": "Özet, referans/kanal, zaman ve ek yardım teklifi.",
+      "anchors": {
+        "0": "Ani kapanış; sonraki adım yok.",
+        "1": "Belirsiz kapanış.",
+        "2": "Genel bir kapanış var.",
+        "3": "Özet ve sonraki adım net.",
+        "4": "Özet, zaman/kanal, referans ve ek yardım teklifi net."
+      }
+    }
+  ],
+  "global_notes": [
+    "Kritik bir kriter 2'nin altındaysa toplam skor ne olursa olsun insan incelemesi gerekir.",
+    "Empati ve çözüm ayrı ölçülür; yüksek empati düşük çözümü telafi etmez.",
+    "Kanıt yoksa puan verme; 'kanıt yok' işaretle.",
+    "Korunan özellikler yalnızca kendisi tarafından bildirilmiş veya insan tarafından etiketlenmişse kullanılır."
+  ]
+}
