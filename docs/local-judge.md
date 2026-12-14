@@ -85,6 +85,8 @@ docker run -d --name callqa-pusula -p 8081:8080 \
 
 The Docker Desktop VM has a 7.36 GiB memory limit, so the 4B server is stopped before loading the 9B. Pusula uses ~5.1 GiB at 4k context.
 
+A four-slot/parallel experiment (`-np 4`, concurrency 4) gave ~2.1× aggregate throughput on four tasks, but per-task latency was worse and scores were not identical to the single-slot configuration (pair_0000 clean moved 2.25 → 2.00). The 20-pair local comparison therefore uses the original single-slot `-c 4096` configuration for comparability.
+
 Artifacts:
 
 - `docs/results/local_judge_qwen35_4b_v0.1.3.json`

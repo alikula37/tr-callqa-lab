@@ -27,7 +27,7 @@ The mock run must produce `wer=0`, `cer=0`, `entity_recall=1` because the mock r
 
 ## First public ASR run
 
-Eight public Turkish utterances (`atasoglu/turkish-emotional-speech-11h`) were transcribed with `faster-whisper small` in Docker: wideband **WER 7.95% / CER 1.32%**, 8 kHz μ-law **WER 11.76% / CER 2.73%**. See `docs/asr-baseline.md` and `docs/results/asr_baseline_v0.1.3.json`. This is read speech, not call-center telephony.
+Eight public Turkish utterances (`atasoglu/turkish-emotional-speech-11h`) were transcribed with `faster-whisper small` and `large-v3-turbo` in Docker. `small`: wideband **WER 7.95% / CER 1.32%**, 8 kHz μ-law **WER 11.76% / CER 2.73%**. `large-v3-turbo`: wideband **WER 1.79% / CER 0.38%**, 8 kHz μ-law **WER 3.87% / CER 1.36%**. See `docs/asr-baseline.md`. This is read speech, not call-center telephony.
 
 ## Open items
 
