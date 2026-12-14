@@ -94,6 +94,8 @@ python scripts/create_labeling_batch.py --n-calls 40 --seed 14 --shared 10
 
 A self-contained, offline HTML dashboard is tracked at [`docs/interview-dashboard.html`](docs/interview-dashboard.html). Open it directly in a browser; no server or extra dependencies are needed. It includes model selectors, a pair explorer, stability/ASR/compliance panels, a presentation mode, and a 60-second interview pitch.
 
+Live: https://alikula37.github.io/tr-callqa-lab/
+
 ```bash
 python scripts/build_interview_dashboard.py
 ```
