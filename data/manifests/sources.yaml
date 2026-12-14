@@ -1,0 +1,193 @@
+# Dataset manifest. Raw data is never committed.
+# Licenses are recorded as declared by the publisher on 2026-12-14.
+# Always verify upstream terms before use.
+
+sources:
+  - id: atasoglu_turkish_emotional_speech_11h
+    title: Turkish Emotional Speech (11h, synthetic)
+    homepage: https://huggingface.co/datasets/atasoglu/turkish-emotional-speech-11h
+    access:
+      type: public
+      method: hf_hub
+      identifier: atasoglu/turkish-emotional-speech-11h
+      revision: 37bfa4852c47d03b90f1b7f2f751731144828eb5
+    content:
+      modality: audio+text
+      language: tr
+      rows: 9783
+      duration_hours: 11.06
+      audio_included: true
+      synthetic: true
+      contains_pii: false
+    license:
+      spdx: Apache-2.0
+      status: verified
+      commercial_use: allowed
+      redistribution: allowed_with_notice
+      attribution_required: true
+      attribution_text: "atasoglu; Ahenk TTS (CC BY 4.0, Özgür Güler); VoxCPM2"
+    download:
+      allow_patterns: ["data/*.parquet", "README.md", "LICENSE"]
+    usage:
+      intended: "synthetic speech and emotion fixtures"
+      allowed_in_public_repo: download_script_only
+      default: true
+    risk:
+      level: low
+      flags: [synthetic_audio, label_noise]
+
+  - id: emreseyhan_turkish_customer_service
+    title: Turkish customer service conversations (ChatML)
+    homepage: https://huggingface.co/datasets/emreseyhan/Turkish-customer-service-conversations
+    access:
+      type: public
+      method: hf_hub
+      identifier: emreseyhan/Turkish-customer-service-conversations
+      revision: a3700ed06aea4c1f53f7ceddf50180f21bb8f9ae
+    content:
+      modality: text
+      language: tr
+      rows: 2695
+      audio_included: false
+      synthetic: unknown
+      contains_pii: unknown
+    license:
+      spdx: CC-BY-4.0
+      status: declared_only
+      commercial_use: allowed_per_card
+      redistribution: allowed_with_attribution
+      attribution_required: true
+      attribution_text: "emreseyhan; original by Anıl Sevinç"
+    download:
+      allow_patterns: ["data/*.parquet", "README.md"]
+    usage:
+      intended: "scenario seeds and text-pattern exploration"
+      allowed_in_public_repo: download_script_only
+      default: true
+    risk:
+      level: medium
+      flags: [derivative, provenance_unverified, possible_translation]
+
+  - id: rsgoksel_turkish_asr_benchmark
+    title: Turkish ASR Benchmark (public test sets)
+    homepage: https://huggingface.co/datasets/RsGoksel/turkish-asr-benchmark-public
+    access:
+      type: public
+      method: hf_hub
+      identifier: RsGoksel/turkish-asr-benchmark-public
+      revision: 4f26bcba23bc0972397f2b747ca9102b184c6654
+    content:
+      modality: audio+text
+      language: tr
+      audio_included: true
+      synthetic: mixed
+      contains_pii: unknown
+    license:
+      spdx: mixed
+      status: mixed
+      commercial_use: per_subset
+      redistribution: per_subset
+      attribution_required: true
+      subsets:
+        - name: FLEURS
+          license: CC-BY-4.0
+        - name: Mozilla Common Voice
+          license: CC0
+          note: "do not attempt speaker identification"
+        - name: MediaSpeech
+          license: CC-BY-4.0
+        - name: TurkMedSTT
+          license: CC-BY-4.0
+        - name: eval scripts
+          license: MIT
+    download:
+      allow_patterns: ["sets/*", "eval/*", "README.md"]
+    usage:
+      intended: "ASR evaluation only"
+      allowed_in_public_repo: download_script_only
+      default: true
+    risk:
+      level: medium
+      flags: [mixed_licenses]
+
+  - id: issai_turkish_speech_corpus
+    title: ISSAI Turkish Speech Corpus
+    homepage: https://huggingface.co/datasets/issai/Turkish_Speech_Corpus
+    access:
+      type: public
+      method: hf_hub
+      identifier: issai/Turkish_Speech_Corpus
+      revision: null
+    content:
+      modality: audio+text
+      language: tr
+      duration_hours: 218.2
+      audio_included: true
+      synthetic: false
+    license:
+      spdx: MIT
+      status: conflicting
+      commercial_use: unclear
+      attribution_required: true
+    usage:
+      intended: "excluded"
+      allowed_in_public_repo: "no"
+      default: false
+    risk:
+      level: high
+      flags: [youtube_sourced, third_party_broadcast_rights, no_redistribution]
+
+  - id: veripazari_tr_full_dataset
+    title: TR-Full Dataset
+    homepage: https://huggingface.co/datasets/veripazari/tr-full-dataset
+    access:
+      type: public
+      method: hf_hub
+      identifier: veripazari/tr-full-dataset
+      revision: null
+    content:
+      modality: audio+text
+      language: tr
+      rows: 41427
+      audio_included: true
+      synthetic: mixed
+    license:
+      spdx: CC-BY-4.0
+      status: invalid
+      commercial_use: unclear
+      attribution_required: true
+    usage:
+      intended: "excluded"
+      allowed_in_public_repo: "no"
+      default: false
+    risk:
+      level: high
+      flags: [license_laundering, 88_source_merge, duplicate]
+
+  - id: anilosan15_synthetic_turkish_tts
+    title: Synthetic Turkish TTS Data
+    homepage: https://huggingface.co/datasets/Anilosan15/Synthetic_Turkish_TTS_Data
+    access:
+      type: public
+      method: hf_hub
+      identifier: Anilosan15/Synthetic_Turkish_TTS_Data
+      revision: f1d0e40efb27b5e78cdd6dbd6f6b601ab2ce9ae0
+    content:
+      modality: audio+text
+      language: tr
+      rows: 13000
+      duration_hours: 28.84
+      audio_included: true
+      synthetic: true
+    license:
+      spdx: unknown
+      status: conflicting
+      commercial_use: unclear
+      attribution_required: true
+    usage:
+      intended: "excluded by default; experimental non-commercial use only"
+      allowed_in_public_repo: "no"
+      default: false
+    risk:
+      level: high
+      flags: [tts_service_terms, non_commercial, invalid_spdx, watermarking]
