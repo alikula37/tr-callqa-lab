@@ -503,12 +503,14 @@ body.present .nav a{font-size:15px}
     <a href="#compliance" data-page="compliance"><span class="ico">✓</span> Compliance</a>
     <a href="#glossary" data-page="glossary"><span class="ico">≡</span> Kavramlar</a>
     <a href="#limits" data-page="limits"><span class="ico">◌</span> Sınırlar</a>
+    <a href="#sources" data-page="sources"><span class="ico">↗</span> Kaynaklar</a>
     <a href="#interview" data-page="interview"><span class="ico">✦</span> Mülakat Notları</a>
   </nav>
   <div class="side-foot">
     <b>Sentetik ground truth</b><br>
     İnsan validasyonu yok · <code>valid_for_inference=false</code><br><br>
-    <b>Kaynak:</b> docs/results<br>
+    <b>Kaynak:</b> <a href="https://github.com/alikula37/tr-callqa-lab/tree/main/docs/results" target="_blank" rel="noopener">docs/results</a><br>
+    <b>Repo:</b> <a href="https://github.com/alikula37/tr-callqa-lab" target="_blank" rel="noopener">GitHub</a><br>
     <b>Release:</b> v0.1.7
   </div>
 </aside>
@@ -544,6 +546,7 @@ body.present .nav a{font-size:15px}
       <div class="cta-row">
         <button class="cta-btn" id="tour-btn">Rehberli turu başlat</button>
         <a class="cta-link" href="#glossary">Kavramları aç →</a>
+        <a class="cta-link" href="#sources">Kaynaklar ve ham veri →</a>
       </div>
     </div>
     <div class="note big-note" id="one-liner"><b>Tek cümlede:</b> 120 temiz/hatalı çift, 2 karar modeli + kural; tek soru: <b>model hatalı cevabı temizden ayırabiliyor mu?</b> Yerel 4B 40 çiftlik alt kümede.</div>
@@ -865,6 +868,44 @@ body.present .nav a{font-size:15px}
     </div>
   </section>
 
+  <section class="page" id="page-sources">
+    <div class="note big-note"><b>Kaynaklar ve ham veri.</b> GitHub Pages yalnızca <code>/docs</code> klasörünü yayınlar; <code>src/tr_callqa/judge</code> gibi kaynak kod ve Markdown raporlar depoda durur. Aşağıdaki bağlantılar doğrudan GitHub’a gider. Ham sentetik veri ve ham judge satırları artık <code>docs/results</code> altında commit’li.</div>
+    <div class="grid two">
+      <div class="card">
+        <h3>Dokümantasyon ve kaynak kod</h3>
+        <p class="hint">GitHub deposunda açılır.</p>
+        <ul class="plain-list">
+          <li><a href="https://github.com/alikula37/tr-callqa-lab/blob/main/docs/report.md" target="_blank" rel="noopener">docs/report.md</a> — teknik rapor</li>
+          <li><a href="https://github.com/alikula37/tr-callqa-lab/blob/main/docs/hybrid-judges.md" target="_blank" rel="noopener">docs/hybrid-judges.md</a> — hibrit deney</li>
+          <li><a href="https://github.com/alikula37/tr-callqa-lab/blob/main/docs/results/README.md" target="_blank" rel="noopener">docs/results/README.md</a> — veri ve artefakt indeksi</li>
+          <li><a href="https://github.com/alikula37/tr-callqa-lab/tree/main/src/tr_callqa/judge" target="_blank" rel="noopener">src/tr_callqa/judge</a> — judge adaptörleri</li>
+          <li><a href="https://github.com/alikula37/tr-callqa-lab/blob/main/src/tr_callqa/judge/prompt.py" target="_blank" rel="noopener">src/tr_callqa/judge/prompt.py</a> — rubrik promptu</li>
+          <li><a href="https://github.com/alikula37/tr-callqa-lab/blob/main/scripts/evaluate_expanded_experiment.py" target="_blank" rel="noopener">scripts/evaluate_expanded_experiment.py</a> — 120 çift analizi</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Ham veri</h3>
+        <p class="hint">Sentetik veri ve ham judge satırları; müşteri verisi yok.</p>
+        <ul class="plain-list">
+          <li><a href="https://github.com/alikula37/tr-callqa-lab/blob/main/docs/results/synthetic_pairs_v2.jsonl" target="_blank" rel="noopener">synthetic_pairs_v2.jsonl</a> — 120 çift / 240 satır</li>
+          <li><a href="https://github.com/alikula37/tr-callqa-lab/blob/main/docs/results/synthetic_pairs_v1.jsonl" target="_blank" rel="noopener">synthetic_pairs_v1.jsonl</a> — 40 çift / 80 satır</li>
+          <li><a href="https://github.com/alikula37/tr-callqa-lab/blob/main/docs/results/expanded_decision_120pairs_v0.1.7_rows.jsonl" target="_blank" rel="noopener">expanded_decision_120pairs_v0.1.7_rows.jsonl</a> — 480 satır</li>
+          <li><a href="https://github.com/alikula37/tr-callqa-lab/blob/main/docs/results/expanded_decision_120pairs_v0.1.7.json" target="_blank" rel="noopener">expanded_decision_120pairs_v0.1.7.json</a> — özet</li>
+          <li><a href="https://alikula37.github.io/tr-callqa-lab/results/expanded_decision_120pairs_v0.1.7.json" target="_blank" rel="noopener">Canlı JSON özet</a> — Pages üzerinden</li>
+          <li><a href="https://github.com/alikula37/tr-callqa-lab/tree/main/docs/results" target="_blank" rel="noopener">docs/results/</a> — tüm artefaktlar</li>
+        </ul>
+      </div>
+    </div>
+    <div class="card" style="margin-top:16px">
+      <h3>Neler commit edilmedi?</h3>
+      <ul class="plain-list">
+        <li><b>Ham ASR sesleri:</b> public okuma sesleri; <code>scripts/prepare_asr_samples.py</code> ile yeniden indirilir.</li>
+        <li><b>Model ağırlıkları:</b> lisans/boyut nedeniyle repoda yok; kaynaklar <code>docs/local-judge.md</code> içinde.</li>
+        <li><b>Geçici çalışma klasörleri:</b> <code>results/</code> ve <code>data/processed/</code> gitignored; kullanılan kopyalar <code>docs/results/</code> altında.</li>
+      </ul>
+    </div>
+  </section>
+
   <section class="page" id="page-interview">
     <div class="grid two">
       <div class="card">
@@ -911,8 +952,8 @@ body.present .nav a{font-size:15px}
   </div>
 
   <div class="footer">
-    <div><b>tr-callqa-lab</b> · v0.1.7 · <span id="generated"></span></div>
-    <div>Sentetik ground truth · model-to-model · <b>insan validasyonu yok</b> · <code>valid_for_inference=false</code></div>
+    <div><b>tr-callqa-lab</b> · v0.1.7 · <span id="generated"></span> · <a href="https://github.com/alikula37/tr-callqa-lab" target="_blank" rel="noopener">GitHub</a></div>
+    <div>Sentetik ground truth · model-to-model · <b>insan validasyonu yok</b> · <code>valid_for_inference=false</code> · <a href="https://github.com/alikula37/tr-callqa-lab/blob/main/docs/results/README.md" target="_blank" rel="noopener">Ham veri indeksi</a></div>
   </div>
 </main>
 
@@ -1294,6 +1335,7 @@ function initTabs() {
     compliance: ["Compliance", "Empati değil, kural", "Kural tabanlı kimlik doğrulama ve policy denetimi; empati judge’ından ayrı katman."],
     glossary: ["Kavramlar", "Terimler, tek cümlede", "Clean/defect, judge, delta, WER, valid_for_inference ve diğer terimler."],
     limits: ["Sınırlar", "Neyi iddia etmiyoruz?", "İnsan etiketi, lisanslı çağrı merkezi sesi ve 9B donanımı: açık engeller."],
+    sources: ["Kaynaklar", "Doküman, kod ve ham veri", "GitHub'daki rapor, kaynak kod ve docs/results altındaki ham sentetik veri."],
     interview: ["Mülakat Notları", "Anlatım rehberi", "60 saniyelik pitch, olası sorular ve 5 dakikalık demo akışı."],
   };
   function show(page) {

@@ -153,7 +153,7 @@ The same summary is tracked in [`docs/results/compliance_v0.1.3.json`](results/c
 - Dataset revisions are pinned in `data/manifests/sources.yaml`.
 - Synthetic calls write `run.json` with config, package version, git commit, manifest hash.
 - E1 writes dataset/prompt hashes, per-task errors, a SQLite registry, and explicit `status`/`valid_for_inference`.
-- Raw data, generated audio, and results are gitignored.
+- Raw data, generated audio, and working results are gitignored; the tracked synthetic pairs, raw judge rows, and summaries are indexed in `docs/results/README.md`.
 - CI runs `uv lock --check`, `uv sync --locked`, lint, format, tests, and build.
 
 ## 8. Limitations

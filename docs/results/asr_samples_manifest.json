@@ -1,0 +1,65 @@
+{
+  "dataset": "atasoglu/turkish-emotional-speech-11h",
+  "license": "Apache-2.0",
+  "n": 8,
+  "audio_committed": false,
+  "note": "Audio is public read speech, not call-center telephony; regenerate with scripts/prepare_asr_samples.py.",
+  "samples": [
+    {
+      "sample_id": "sample_000",
+      "audio_filename": "sample_000.flac",
+      "text": "Pasaportta o damgayı görünce, yani aile izni birden onaylanınca şaşırdım.",
+      "emotion": "surprised",
+      "speaker": ""
+    },
+    {
+      "sample_id": "sample_001",
+      "audio_filename": "sample_001.flac",
+      "text": "Dışarıda hafif bir yağmur varmış, deniz kenarında bu hava serinletmez mi sizi?",
+      "emotion": "calm",
+      "speaker": ""
+    },
+    {
+      "sample_id": "sample_002",
+      "audio_filename": "sample_002.flac",
+      "text": "Kedi mırlıyor. Kalbim resmen yerinden çıkacak!",
+      "emotion": "happy",
+      "speaker": ""
+    },
+    {
+      "sample_id": "sample_003",
+      "audio_filename": "sample_003.flac",
+      "text": "Eczacı abla, şu adres bölümüne yapıştırdığım posta yine boş dönüyor, iğh, kutuları sayarken uğraştırdı.",
+      "emotion": "disgusted",
+      "speaker": ""
+    },
+    {
+      "sample_id": "sample_004",
+      "audio_filename": "sample_004.flac",
+      "text": "Sipariş fişleri neden yine yazıcıya gelmedi ki?",
+      "emotion": "angry",
+      "speaker": ""
+    },
+    {
+      "sample_id": "sample_005",
+      "audio_filename": "sample_005.flac",
+      "text": "Otuz yıl arkadaşım, benim düğünümü bile unuttun. Bir daha yüzüme bakma!",
+      "emotion": "angry",
+      "speaker": ""
+    },
+    {
+      "sample_id": "sample_006",
+      "audio_filename": "sample_006.flac",
+      "text": "Kontroller gevşedi. Yerel para tahvili işim açıldı!",
+      "emotion": "happy",
+      "speaker": ""
+    },
+    {
+      "sample_id": "sample_007",
+      "audio_filename": "sample_007.flac",
+      "text": "Bu karanlıkta fısıldanan sesler de neyin nesi böyle!",
+      "emotion": "fearful",
+      "speaker": ""
+    }
+  ]
+}

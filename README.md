@@ -159,7 +159,7 @@ docs/                 Architecture, phase notes, and technical report
 
 ## Data
 
-Raw audio and model weights are not committed. See [`DATA_LICENSES.md`](DATA_LICENSES.md) and [`data/manifests/sources.yaml`](data/manifests/sources.yaml).
+Raw audio and model weights are not committed. Tracked synthetic pairs, raw judge rows, and result summaries are indexed in [`docs/results/README.md`](docs/results/README.md). See [`DATA_LICENSES.md`](DATA_LICENSES.md) and [`data/manifests/sources.yaml`](data/manifests/sources.yaml).
 
 Download scripts pin dataset revisions and record provenance metadata. File-level checksums are a follow-up. The default sources are deliberately narrow:
 
