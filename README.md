@@ -40,6 +40,7 @@ A reproducible lab for measuring and steering the quality of Turkish call center
 | 10 | v0.1.5 extensions | done (v0.1.5) |
 | 11 | v0.1.6 hybrid + dashboard | done (v0.1.6) |
 | 12 | v0.1.7 expanded 120-pair sample | done (v0.1.7) |
+| 13 | v0.1.8 raw data + source access | done (v0.1.8) |
 
 Phase notes live in [`docs/`](docs/). The technical report is [`docs/report.md`](docs/report.md). Start with [`docs/phase-0.md`](docs/phase-0.md) and follow the phases. Open blockers (human labels, licensed ASR, 9B hardware) are tracked in [`docs/open-blockers.md`](docs/open-blockers.md). Rater instructions are in [`docs/annotation-guide.md`](docs/annotation-guide.md).
 

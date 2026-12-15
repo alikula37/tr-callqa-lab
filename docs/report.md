@@ -1,10 +1,10 @@
-# tr-callqa-lab — technical report (v0.1.7)
+# tr-callqa-lab — technical report (v0.1.8)
 
 ## 1. Problem
 
 Turkish call centers evaluate only a small sample of calls manually. A useful AI QA layer must do more than transcribe: it must score observable behaviors, cite evidence, respect policy, abstain when uncertain, and avoid turning a noisy score into an employment decision.
 
-This repository is a **research and engineering scaffold** for that layer. It is not a validated production judge, and v0.1.7 makes no claim of real-world accuracy.
+This repository is a **research and engineering scaffold** for that layer. It is not a validated production judge, and v0.1.8 makes no claim of real-world accuracy.
 
 ## 2. Scope
 
@@ -19,7 +19,7 @@ In scope:
 - prompt/RAG/preference/activation steering scaffolding,
 - a local API, dashboard, and MCP server.
 
-Out of scope for v0.1.7:
+Out of scope for v0.1.8:
 
 - real customer calls or PII,
 - a validated human-labeled benchmark,
@@ -164,7 +164,7 @@ The same summary is tracked in [`docs/results/compliance_v0.1.3.json`](results/c
 - The QA weights are face-valid, not empirically derived.
 - Rule-based compliance has limited coverage and morphology brittleness.
 - BM25 is a lexical baseline; Turkish suffix handling is heuristic.
-- The OpenCode `generate/decisions` path is an experimental API. The v0.1.3–v0.1.7 runs use it through the local OpenCode CLI against the background server; results are recorded, but the API may change.
+- The OpenCode `generate/decisions` path is an experimental API. The v0.1.3–v0.1.8 runs use it through the local OpenCode CLI against the background server; results are recorded, but the API may change.
 - No human labels means no real E1/E2/E3 effect can be reported. See `docs/open-blockers.md` for the human-label, licensed-ASR, and 9B hardware blockers.
 
 ## 9. Roadmap

@@ -260,7 +260,7 @@ def build_data() -> dict:
 
     return {
         "meta": {
-            "version": "0.1.7",
+            "version": "0.1.8",
             "generated_at": datetime.now(UTC).strftime("%Y-%m-%d %H:%M UTC"),
             "pairs": len(pairs),
             "calls": len(pairs) * 2,
@@ -490,7 +490,7 @@ body.present .nav a{font-size:15px}
 <aside class="sidebar">
   <div class="brand">
     <div class="logo">QA</div>
-    <div><h1>tr-callqa-lab</h1><p>Mülakat panosu · v0.1.7</p></div>
+    <div><h1>tr-callqa-lab</h1><p>Mülakat panosu · v0.1.8</p></div>
   </div>
   <nav class="nav" id="nav">
     <a href="#overview" data-page="overview"><span class="ico">◎</span> Genel Bakış</a>
@@ -511,7 +511,7 @@ body.present .nav a{font-size:15px}
     İnsan validasyonu yok · <code>valid_for_inference=false</code><br><br>
     <b>Kaynak:</b> <a href="https://github.com/alikula37/tr-callqa-lab/tree/main/docs/results" target="_blank" rel="noopener">docs/results</a><br>
     <b>Repo:</b> <a href="https://github.com/alikula37/tr-callqa-lab" target="_blank" rel="noopener">GitHub</a><br>
-    <b>Release:</b> v0.1.7
+    <b>Release:</b> v0.1.8
   </div>
 </aside>
 
@@ -952,7 +952,7 @@ body.present .nav a{font-size:15px}
   </div>
 
   <div class="footer">
-    <div><b>tr-callqa-lab</b> · v0.1.7 · <span id="generated"></span> · <a href="https://github.com/alikula37/tr-callqa-lab" target="_blank" rel="noopener">GitHub</a></div>
+    <div><b>tr-callqa-lab</b> · v0.1.8 · <span id="generated"></span> · <a href="https://github.com/alikula37/tr-callqa-lab" target="_blank" rel="noopener">GitHub</a></div>
     <div>Sentetik ground truth · model-to-model · <b>insan validasyonu yok</b> · <code>valid_for_inference=false</code> · <a href="https://github.com/alikula37/tr-callqa-lab/blob/main/docs/results/README.md" target="_blank" rel="noopener">Ham veri indeksi</a></div>
   </div>
 </main>

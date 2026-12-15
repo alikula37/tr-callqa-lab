@@ -1,5 +1,20 @@
 # Changelog
 
+## v0.1.8 — 2026-12-15
+
+### Added
+
+- Tracked raw synthetic pair datasets: `docs/results/synthetic_pairs_v1.jsonl` (80 rows) and `synthetic_pairs_v2.jsonl` (240 rows).
+- Tracked raw expanded judge rows: `docs/results/expanded_decision_120pairs_v0.1.7_rows.jsonl` (480 rows).
+- `docs/results/README.md` index, `docs/results/asr_samples_manifest.json`, and `tests/test_results_raw.py`.
+- Dashboard **Kaynaklar** page with absolute GitHub links to the report, hybrid doc, judge source, raw data, and live JSON.
+- README/report source map; raw ASR audio and model weights remain intentionally uncommitted.
+
+### Fixed
+
+- Clarified that GitHub Pages only serves `/docs`; `src/` and Markdown sources are on GitHub.
+- Added raw data that was previously only in gitignored working directories.
+
 ## v0.1.7 — 2026-12-14
 
 ### Added
